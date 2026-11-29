@@ -51,7 +51,7 @@
 
 	.home-page {
 		.home-hero {
-			--hero-wave-height: 90px;
+			--hero-wave-height: 52px;
 			--hero-background-position: 54% center;
 			min-height: 0;
 			padding: 116px 0 180px;
@@ -78,10 +78,6 @@
 					padding-inline: 18px;
 					font-size: 13px;
 				}
-			}
-
-			.home-hero__wave {
-				height: 90px;
 			}
 		}
 
