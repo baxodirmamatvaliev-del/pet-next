@@ -3,7 +3,6 @@ import type { Dictionary } from './en';
 const ko: Dictionary = {
 	"services.chatTitle": "실시간 채팅",
 	"services.heading": "PetNest 서비스",
-	"services.description": "반려동물과의 일상을 위한 쇼핑, 커뮤니티, 고객 지원을 만나보세요.",
 	"services.shopping": "쇼핑",
 	"services.community": "커뮤니티",
 	"services.support": "고객 지원",

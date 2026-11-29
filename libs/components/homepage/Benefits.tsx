@@ -110,9 +110,7 @@ const Benefits = () => {
 	return (
 		<section className="petnest-services container" aria-labelledby="petnest-services-heading">
 			<header className="petnest-services__header">
-				<span className="petnest-services__badge"><PetsRoundedIcon aria-hidden="true" />PetNest</span>
 				<h2 id="petnest-services-heading">{t('services.heading')}</h2>
-				<p>{t('services.description')}</p>
 			</header>
 			<Tabs value={category} onChange={(_, value: Category) => setCategory(value)}
 				selectionFollowsFocus className="petnest-services__tabs" aria-labelledby="petnest-services-heading">

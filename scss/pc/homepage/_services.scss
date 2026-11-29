@@ -10,39 +10,12 @@
 	text-align: center;
 
 	h2 {
-		margin-top: 16px;
 		font-family: Georgia, 'Times New Roman', serif;
 		font-size: 36px;
 		font-weight: 600;
 		line-height: 1.2;
 		letter-spacing: -0.025em;
 		text-wrap: balance;
-	}
-
-	p {
-		margin-top: 12px;
-		color: var(--pet-muted);
-		line-height: 1.5;
-		text-wrap: pretty;
-	}
-}
-
-.petnest-services__badge {
-	display: inline-flex;
-	align-items: center;
-	gap: 6px;
-	padding: 2px 10px;
-	border: 1px solid transparent;
-	border-radius: 999px;
-	background: var(--pet-cream);
-	color: var(--pet-primary);
-	font-size: 12px;
-	font-weight: 600;
-	line-height: 1.5;
-	transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
-
-	svg {
-		font-size: 14px;
 	}
 }
 
@@ -194,7 +167,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.petnest-services__badge,
 	.petnest-services__tabs.MuiTabs-root .MuiTab-root,
 	.petnest-services__card,
 	.petnest-services__icon {

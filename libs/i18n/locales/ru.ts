@@ -3,7 +3,6 @@ import type { Dictionary } from './en';
 const ru: Dictionary = {
 	"services.chatTitle": "Онлайн-чат",
 	"services.heading": "Сервисы PetNest",
-	"services.description": "Покупки, сообщество и поддержка для повседневной жизни с питомцем.",
 	"services.shopping": "Покупки",
 	"services.community": "Сообщество",
 	"services.support": "Поддержка клиентов",

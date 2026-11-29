@@ -3,7 +3,6 @@ import type { Dictionary } from './en';
 const uz: Dictionary = {
 	"services.chatTitle": "Jonli chat",
 	"services.heading": "PetNest xizmatlari",
-	"services.description": "Jonivoringiz bilan kundalik hayot uchun xaridlar, hamjamiyat va yordam.",
 	"services.shopping": "Xaridlar",
 	"services.community": "Hamjamiyat",
 	"services.support": "Mijozlarga yordam",

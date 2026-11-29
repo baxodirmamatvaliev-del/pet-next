@@ -2,7 +2,6 @@
 const en = {
 	"services.chatTitle": "Live Chat",
 	"services.heading": "PetNest services",
-	"services.description": "Shopping, community and support for everyday life with your pet.",
 	"services.shopping": "Shopping",
 	"services.community": "Community",
 	"services.support": "Customer Support",
