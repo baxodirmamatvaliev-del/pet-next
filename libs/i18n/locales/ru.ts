@@ -1,6 +1,24 @@
 import type { Dictionary } from './en';
 
 const ru: Dictionary = {
+	"services.chatTitle": "Онлайн-чат",
+	"services.heading": "Сервисы PetNest",
+	"services.description": "Покупки, сообщество и поддержка для повседневной жизни с питомцем.",
+	"services.shopping": "Покупки",
+	"services.community": "Сообщество",
+	"services.support": "Поддержка клиентов",
+	"services.petsTitle": "Объявления о питомцах",
+	"services.petsDescription": "Смотрите объявления о питомцах, которыми делятся участники PetNest.",
+	"services.sellersTitle": "Продавцы",
+	"services.sellersDescription": "Познакомьтесь с представленными на PetNest продавцами и их профилями.",
+	"services.favoritesDescription": "Находите питомцев и товары, сохранённые в вашем аккаунте.",
+	"services.helpDescription": "Читайте ответы на частые вопросы или отправьте обращение команде PetNest.",
+	"services.chatDescription": "Откройте общий чат сообщества. Гости тоже могут участвовать в беседе.",
+	"services.accountTitle": "Мой аккаунт",
+	"services.accountDescription": "Управляйте профилем, проверяйте заказы и сохранённые объявления.",
+	"services.viewDetails": "Подробнее",
+	"services.openChat": "Открыть чат",
+
 	"footer.navigation": "Навигация внизу страницы",
 	"footer.dropAgain": "Сбросить ещё раз",
 	"footer.critterInstructions": "Внизу страницы сидят шесть пушистых персонажей. Перетаскивайте их или нажмите, чтобы они подпрыгнули. Кнопка повторяет падение; при уменьшении движения они остаются неподвижными.",

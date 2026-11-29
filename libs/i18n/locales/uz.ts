@@ -1,6 +1,24 @@
 import type { Dictionary } from './en';
 
 const uz: Dictionary = {
+	"services.chatTitle": "Jonli chat",
+	"services.heading": "PetNest xizmatlari",
+	"services.description": "Jonivoringiz bilan kundalik hayot uchun xaridlar, hamjamiyat va yordam.",
+	"services.shopping": "Xaridlar",
+	"services.community": "Hamjamiyat",
+	"services.support": "Mijozlarga yordam",
+	"services.petsTitle": "Jonivor e’lonlari",
+	"services.petsDescription": "PetNest a’zolari ulashgan jonivor e’lonlarini ko‘ring.",
+	"services.sellersTitle": "Sotuvchilar",
+	"services.sellersDescription": "PetNest’da tanishtirilgan sotuvchilar va ularning profillarini ko‘ring.",
+	"services.favoritesDescription": "Hisobingizda saqlangan jonivorlar va mahsulotlarni toping.",
+	"services.helpDescription": "Ko‘p so‘raladigan savollarni o‘qing yoki PetNest jamoasiga murojaat yuboring.",
+	"services.chatDescription": "Ochiq hamjamiyat chatini oching. Mehmonlar ham suhbatga qo‘shilishi mumkin.",
+	"services.accountTitle": "Mening hisobim",
+	"services.accountDescription": "Profilingizni boshqaring, buyurtmalar va saqlangan narsalarni ko‘ring.",
+	"services.viewDetails": "Batafsil ko‘rish",
+	"services.openChat": "Chatni ochish",
+
 	"footer.navigation": "Sahifa pastidagi menyu",
 	"footer.dropAgain": "Yana tushirish",
 	"footer.critterInstructions": "Sahifa pastida oltita yumshoq qahramon bor. Ularni sudrang yoki sakratish uchun bosing. Tugma orqali qayta tushiring; kamaytirilgan harakat rejimida ular qimirlamaydi.",

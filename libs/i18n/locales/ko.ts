@@ -1,6 +1,24 @@
 import type { Dictionary } from './en';
 
 const ko: Dictionary = {
+	"services.chatTitle": "실시간 채팅",
+	"services.heading": "PetNest 서비스",
+	"services.description": "반려동물과의 일상을 위한 쇼핑, 커뮤니티, 고객 지원을 만나보세요.",
+	"services.shopping": "쇼핑",
+	"services.community": "커뮤니티",
+	"services.support": "고객 지원",
+	"services.petsTitle": "반려동물 게시글",
+	"services.petsDescription": "PetNest 회원들이 공유한 반려동물 게시글을 둘러보세요.",
+	"services.sellersTitle": "판매자",
+	"services.sellersDescription": "PetNest에 소개된 판매자와 프로필을 만나보세요.",
+	"services.favoritesDescription": "내 계정에 저장한 반려동물과 상품을 확인하세요.",
+	"services.helpDescription": "자주 묻는 질문을 확인하거나 PetNest 팀에 문의를 보내세요.",
+	"services.chatDescription": "공개 커뮤니티 채팅을 열어보세요. 비회원도 대화에 참여할 수 있어요.",
+	"services.accountTitle": "내 계정",
+	"services.accountDescription": "프로필을 관리하고 주문 내역과 저장한 항목을 확인하세요.",
+	"services.viewDetails": "자세히 보기",
+	"services.openChat": "채팅 열기",
+
 	"footer.navigation": "푸터 메뉴",
 	"footer.dropAgain": "다시 내려오기",
 	"footer.critterInstructions": "푸터 아래에 여섯 털복숭이 친구가 있어요. 드래그하거나 클릭해서 뛰게 해 보세요. 다시 내려오기 버튼으로 재생할 수 있으며, 움직임 줄이기 설정에서는 정지 상태로 표시됩니다.",

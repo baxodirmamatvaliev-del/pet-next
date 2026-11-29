@@ -161,60 +161,6 @@
 			}
 		}
 	}
-
-	.shopping-benefits {
-		margin-top: 64px;
-		display: grid;
-		grid-template-columns: repeat(4, minmax(0, 1fr));
-		gap: 28px;
-		padding-block: 30px;
-		border-block: 1px solid $border;
-
-		.benefit {
-			min-width: 0;
-			display: flex;
-			align-items: flex-start;
-			gap: 14px;
-			color: $ink;
-			text-decoration: none;
-
-			&:hover h3 {
-				color: $primary;
-			}
-
-			&:focus-visible {
-				outline: 2px solid $primary;
-				outline-offset: 6px;
-			}
-		}
-
-		.benefit__icon {
-			display: inline-flex;
-			flex-shrink: 0;
-			padding-top: 2px;
-			color: $primary;
-
-			svg {
-				font-size: 34px;
-			}
-		}
-
-		.benefit__content {
-			gap: 7px;
-
-			h3 {
-				font-size: 15px;
-				font-weight: 700;
-				line-height: 1.4;
-			}
-
-			p {
-				color: $muted;
-				font-size: 12px;
-				line-height: 1.7;
-			}
-		}
-	}
 }
 
 .home-page .home-agents {

@@ -1,5 +1,23 @@
 // Yangi kalit avval shu yerga, keyin qolgan uchta lug‘atga qo‘shiladi.
 const en = {
+	"services.chatTitle": "Live Chat",
+	"services.heading": "PetNest services",
+	"services.description": "Shopping, community and support for everyday life with your pet.",
+	"services.shopping": "Shopping",
+	"services.community": "Community",
+	"services.support": "Customer Support",
+	"services.petsTitle": "Pet listings",
+	"services.petsDescription": "Browse pets shared by members of the PetNest community.",
+	"services.sellersTitle": "Sellers",
+	"services.sellersDescription": "Meet the sellers featured on PetNest and explore their profiles.",
+	"services.favoritesDescription": "Find the pets and products you have saved in your account.",
+	"services.helpDescription": "Browse frequently asked questions or send an inquiry to the PetNest team.",
+	"services.chatDescription": "Open the public community chat. Guests can join the conversation.",
+	"services.accountTitle": "My Account",
+	"services.accountDescription": "Manage your profile and find your orders and saved items.",
+	"services.viewDetails": "View details",
+	"services.openChat": "Open chat",
+
 	"footer.navigation": "Footer navigation",
 	"footer.dropAgain": "Drop them again",
 	"footer.critterInstructions": "Six fuzzy creatures sit along the bottom of the footer. Drag them around, or click one to make it hop. Use the drop button to replay; reduced motion keeps them still.",
