@@ -1,4 +1,3 @@
-import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
 import { Box, Button, Stack, Typography } from '@mui/material';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
@@ -31,13 +30,11 @@ const Hero = () => {
 					{t('ui.theyLove')}
 				</Typography>
 				<Box className="home-hero__actions">
-					<Button component={Link} href="/product?category=DOG" className="button button--primary">
+					<Button component={Link} href="/product?category=DOG" className="button home-hero__cta home-hero__cta--primary">
 						{t('ui.shopDogs')}
-						<ArrowForwardRoundedIcon />
 					</Button>
-					<Button component={Link} href="/product?category=CAT" className="button button--secondary">
+					<Button component={Link} href="/product?category=CAT" className="button home-hero__cta">
 						{t('ui.shopCats')}
-						<ArrowForwardRoundedIcon />
 					</Button>
 				</Box>
 			</Stack>
