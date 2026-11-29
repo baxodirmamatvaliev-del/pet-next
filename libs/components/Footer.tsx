@@ -1,88 +1,40 @@
-import PetsRoundedIcon from '@mui/icons-material/PetsRounded';
-import { Box, Stack, Typography } from '@mui/material';
-import Link from 'next/link';
-import useDeviceDetect from '../hooks/useDeviceDetect';
+import dynamic from 'next/dynamic';
 import { useTranslation } from '../i18n';
+
+const FuzzyCritterFooter = dynamic(() => import('./common/FuzzyCritterFooter'));
 
 const Footer = () => {
 	const { t } = useTranslation();
-	const device = useDeviceDetect();
 
-	if (device === 'mobile') {
-		/** RENDER MOBILE **/
-		return (
-			<Stack component="footer" className="site-footer site-footer--mobile">
-				<Box className="container site-footer__inner">
-					<Stack className="footer-brand">
-						<Stack direction="row" className="brand brand--footer">
-							<PetsRoundedIcon className="brand__mark" />
-							<Stack component="span" className="brand__text">
-								<Typography component="strong">PetNest</Typography>
-								<Typography component="small">Korea</Typography>
-							</Stack>
-						</Stack>
-						<Typography>{t('ui.everythingTheyLoveHappyPetsHappyFamilies')}</Typography>
-					</Stack>
-					<Stack className="footer-links">
-						<Typography component="strong">{t('ui.shop')}</Typography>
-						<Link href="/product?category=DOG">{t('nav.dogs')}</Link>
-						<Link href="/product?category=CAT">{t('nav.cats')}</Link>
-						<Link href="/product?sort=productSold">{t('nav.best')}</Link>
-					</Stack>
-					<Stack className="footer-links">
-						<Typography component="strong">{t('ui.explore')}</Typography>
-						<Link href="/pet">{t('nav.community')}</Link>
-						<Link href="/#agents">{t('ui.seller')}</Link>
-						<Link href="/cs">{t('nav.help')}</Link>
-						<Link href="/pet/create">{t('ui.createListing')}</Link>
-						<Link href="/mypage?category=myOrders">{t('ui.myOrders')}</Link>
-					</Stack>
-				</Box>
-				<Box className="container site-footer__bottom">{t('ui.2026PetnestKoreaAllRightsReserved')}</Box>
-			</Stack>
-		);
-	} else {
-		/** RENDER PC **/
-		return (
-			<Stack component="footer" className="site-footer site-footer--pc">
-				<Box className="container site-footer__inner">
-					<Stack className="footer-brand">
-						<Stack direction="row" className="brand brand--footer">
-							<PetsRoundedIcon className="brand__mark" />
-							<Stack component="span" className="brand__text">
-								<Typography component="strong">PetNest</Typography>
-								<Typography component="small">Korea</Typography>
-							</Stack>
-						</Stack>
-						<Typography>
-							{t('ui.everythingTheyLove')}<br />
-							{t('ui.happyPetsHappyFamilies')}
-						</Typography>
-					</Stack>
-					<Stack className="footer-links">
-						<Typography component="strong">{t('ui.shop')}</Typography>
-						<Link href="/product?category=DOG">{t('nav.dogs')}</Link>
-						<Link href="/product?category=CAT">{t('nav.cats')}</Link>
-						<Link href="/product?sort=productSold">{t('nav.best')}</Link>
-					</Stack>
-					<Stack className="footer-links">
-						<Typography component="strong">{t('ui.yourAccount')}</Typography>
-						<Link href="/mypage?category=myOrders">{t('ui.myOrders')}</Link>
-						<Link href="/mypage?category=myFavorites">{t('nav.favorites')}</Link>
-						<Link href="/mypage?category=myProfile">{t('ui.myProfile')}</Link>
-					</Stack>
-					<Stack className="footer-links">
-						<Typography component="strong">{t('ui.explore')}</Typography>
-						<Link href="/pet">{t('nav.community')}</Link>
-						<Link href="/#agents">{t('ui.seller')}</Link>
-						<Link href="/cs">{t('nav.help')}</Link>
-						<Link href="/pet/create">{t('ui.createListing')}</Link>
-					</Stack>
-				</Box>
-				<Box className="container site-footer__bottom">{t('ui.2026PetnestKoreaAllRightsReserved')}</Box>
-			</Stack>
-		);
-	}
+	return (
+		<FuzzyCritterFooter
+			wordmark="PetNest"
+			name="PetNest Korea"
+			tagline={`${t('ui.everythingTheyLove')} ${t('ui.happyPetsHappyFamilies')}`}
+			copyright={t('ui.2026PetnestKoreaAllRightsReserved')}
+			footerLabel={t('footer.navigation')}
+			instructions={t('footer.critterInstructions')}
+			dropLabel={t('footer.dropAgain')}
+			columns={[
+				{ title: t('ui.shop'), links: [
+					{ label: t('nav.dogs'), href: '/product?category=DOG' },
+					{ label: t('nav.cats'), href: '/product?category=CAT' },
+					{ label: t('nav.best'), href: '/product?sort=productSold' },
+				] },
+				{ title: t('ui.yourAccount'), links: [
+					{ label: t('ui.myOrders'), href: '/mypage?category=myOrders' },
+					{ label: t('nav.favorites'), href: '/mypage?category=myFavorites' },
+					{ label: t('ui.myProfile'), href: '/mypage?category=myProfile' },
+				] },
+				{ title: t('ui.explore'), links: [
+					{ label: t('nav.community'), href: '/pet' },
+					{ label: t('ui.seller'), href: '/#agents' },
+					{ label: t('nav.help'), href: '/cs' },
+					{ label: t('ui.createListing'), href: '/pet/create' },
+				] },
+			]}
+		/>
+	);
 };
 
 export default Footer;

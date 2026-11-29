@@ -1,6 +1,10 @@
 import type { Dictionary } from './en';
 
 const uz: Dictionary = {
+	"footer.navigation": "Sahifa pastidagi menyu",
+	"footer.dropAgain": "Yana tushirish",
+	"footer.critterInstructions": "Sahifa pastida oltita yumshoq qahramon bor. Ularni sudrang yoki sakratish uchun bosing. Tugma orqali qayta tushiring; kamaytirilgan harakat rejimida ular qimirlamaydi.",
+
 	"about.heading": "PetNest haqida",
 	"about.intro": "Ozgina g‘amxo‘rlik — har kuni ko‘proq quvonch.",
 	"about.description": "PetNest uy hayvonlari uchun mahsulotlar va hayvonsevarlar hamjamiyatini birlashtiradi. It va mushuklar uchun mahsulotlarni ko‘ring, boshqa hayvon egalari bilan tanishing va jonivoringiz bilan kundalik hayot uchun foydali parvarish maslahatlarini toping.",

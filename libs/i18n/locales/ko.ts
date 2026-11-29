@@ -1,6 +1,10 @@
 import type { Dictionary } from './en';
 
 const ko: Dictionary = {
+	"footer.navigation": "푸터 메뉴",
+	"footer.dropAgain": "다시 내려오기",
+	"footer.critterInstructions": "푸터 아래에 여섯 털복숭이 친구가 있어요. 드래그하거나 클릭해서 뛰게 해 보세요. 다시 내려오기 버튼으로 재생할 수 있으며, 움직임 줄이기 설정에서는 정지 상태로 표시됩니다.",
+
 	"about.heading": "PetNest 소개",
 	"about.intro": "작은 관심이 모여, 더 행복한 반려 생활로.",
 	"about.description": "PetNest는 반려동물 용품과 동물을 사랑하는 사람들을 연결합니다. 강아지와 고양이를 위한 상품을 둘러보고, 다른 보호자들과 소통하며, 반려동물과의 일상에 도움이 되는 관리 팁을 만나보세요.",

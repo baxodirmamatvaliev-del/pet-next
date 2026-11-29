@@ -3,7 +3,7 @@
 - `app.scss` loads the global reset and theme controls.
 - `_variables.scss` exposes semantic theme colors and shared dimensions.
 - `pc/main.scss` loads desktop shared styles, page styles and chat.
-- `pc/shared/` contains header, notifications and storefront navigation/buttons/footer.
+- `pc/shared/` contains header, notifications and storefront navigation/buttons/footer. `_fuzzy-critter-footer.scss` owns the original 3D footer layout/theme/state styles; mobile layout overrides live in `mobile/_footer.scss`.
 - `pc/admin/` separates admin layout, lists and dashboard styles.
 - `pc/homepage/` contains homepage base/tablet styles and animations, including About and Pet Care Tips partials.
 - `mobile/_homepage.scss` contains the About and Pet Care Tips overrides at the existing 760px breakpoint.

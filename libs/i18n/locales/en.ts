@@ -1,5 +1,9 @@
 // Yangi kalit avval shu yerga, keyin qolgan uchta lug‘atga qo‘shiladi.
 const en = {
+	"footer.navigation": "Footer navigation",
+	"footer.dropAgain": "Drop them again",
+	"footer.critterInstructions": "Six fuzzy creatures sit along the bottom of the footer. Drag them around, or click one to make it hop. Use the drop button to replay; reduced motion keeps them still.",
+
 	"about.heading": "About PetNest",
 	"about.intro": "A little care. A happier everyday.",
 	"about.description": "PetNest brings pet essentials and a community of animal lovers together. Explore products for dogs and cats, meet fellow pet parents, and find practical care tips for life with your companion.",
