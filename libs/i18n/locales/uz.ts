@@ -1,6 +1,11 @@
 import type { Dictionary } from './en';
 
 const uz: Dictionary = {
+	"about.heading": "PetNest haqida",
+	"about.intro": "Ozgina g‘amxo‘rlik — har kuni ko‘proq quvonch.",
+	"about.description": "PetNest uy hayvonlari uchun mahsulotlar va hayvonsevarlar hamjamiyatini birlashtiradi. It va mushuklar uchun mahsulotlarni ko‘ring, boshqa hayvon egalari bilan tanishing va jonivoringiz bilan kundalik hayot uchun foydali parvarish maslahatlarini toping.",
+	"about.dogAlt": "Old panjalarini chetga qo‘yib, to‘q sariq chiziq ortidan qarayotgan jigarrang va oq it",
+
 	"petCare.heading": "Uy hayvonlarini parvarishlash maslahatlari",
 	"petCare.readMore": "Batafsil",
 	"petCare.category.daily": "KUNDALIK PARVARISH",

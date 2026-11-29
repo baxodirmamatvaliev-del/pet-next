@@ -4,7 +4,6 @@ import { Button, Dialog, DialogActions, DialogContent, DialogTitle, useMediaQuer
 import Image from 'next/image';
 
 import { useTranslation } from '../../i18n';
-import styles from './PetCareTips.module.scss';
 
 const tips = [
 	{ id: 'walk', category: 'daily', image: 'daily-walk.jpg' },
@@ -20,26 +19,26 @@ const PetCareTips = () => {
 	const [open, setOpen] = useState(false);
 
 	return (
-		<section className={`${styles.root} container`} aria-labelledby="pet-care-heading">
+		<section className="pet-care-tips container" aria-labelledby="pet-care-heading">
 			<h2 id="pet-care-heading">{t('petCare.heading')}</h2>
-			<div className={styles.grid}>
+			<div className="pet-care-tips__grid">
 				{tips.map(tip => (
-					<article key={tip.id} className={styles.card} aria-labelledby={`pet-care-${tip.id}`}>
-						<div className={styles.visual}>
+					<article key={tip.id} className="pet-care-tips__card" aria-labelledby={`pet-care-${tip.id}`}>
+						<div className="pet-care-tips__visual">
 							<Image
 								src={`/img/pet-care/${tip.image}`}
 								alt={t(`petCare.${tip.id}.alt`)}
 								fill
 								unoptimized
-								className={styles.image}
+								className="pet-care-tips__image"
 								sizes="(max-width: 1100px) 50vw, 320px"
 							/>
 						</div>
-						<div className={styles.content}>
-							<span className={styles.category}>{t(`petCare.category.${tip.category}`)}</span>
+						<div className="pet-care-tips__content">
+							<span className="pet-care-tips__category">{t(`petCare.category.${tip.category}`)}</span>
 							<h3 id={`pet-care-${tip.id}`}>{t(`petCare.${tip.id}.title`)}</h3>
 							<Button
-								className={styles.more}
+								className="pet-care-tips__more"
 								endIcon={<ArrowForwardRoundedIcon />}
 								aria-label={`${t(`petCare.${tip.id}.title`)}: ${t('petCare.readMore')}`}
 								aria-haspopup="dialog"
@@ -59,11 +58,11 @@ const PetCareTips = () => {
 				fullWidth
 				aria-labelledby="pet-care-dialog-title"
 				aria-describedby="pet-care-dialog-intro"
-				slotProps={{ paper: { className: styles.dialog } }}
+				slotProps={{ paper: { className: 'pet-care-tips__dialog' } }}
 			>
 				<DialogTitle id="pet-care-dialog-title">{t(`petCare.${selected.id}.title`)}</DialogTitle>
-				<DialogContent dividers className={styles.dialogContent}>
-					<span className={styles.category}>{t(`petCare.category.${selected.category}`)}</span>
+				<DialogContent dividers className="pet-care-tips__dialog-content">
+					<span className="pet-care-tips__category">{t(`petCare.category.${selected.category}`)}</span>
 					<p id="pet-care-dialog-intro">{t(`petCare.${selected.id}.intro`)}</p>
 					<ul>
 						{(['one', 'two', 'three'] as const).map(step => (
@@ -72,7 +71,7 @@ const PetCareTips = () => {
 					</ul>
 				</DialogContent>
 				<DialogActions>
-					<Button onClick={() => setOpen(false)} className={styles.close}>{t('ui.close')}</Button>
+					<Button onClick={() => setOpen(false)} className="pet-care-tips__close">{t('ui.close')}</Button>
 				</DialogActions>
 			</Dialog>
 		</section>

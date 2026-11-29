@@ -2,6 +2,7 @@ import type { NextPage } from 'next';
 import { Stack } from '@mui/material';
 
 import Agents from '../libs/components/homepage/Agents';
+import AboutPetNest from '../libs/components/homepage/AboutPetNest';
 import BestSellers from '../libs/components/homepage/BestSellers';
 import Benefits from '../libs/components/homepage/Benefits';
 import CommunityPets from '../libs/components/homepage/CommunityPets';
@@ -17,6 +18,7 @@ const Home: NextPage = () => {
 	return (
 		<Stack component="main" className={`home-page home-page--${device === 'mobile' ? 'mobile' : 'pc'}`}>
 			<Hero />
+			<AboutPetNest />
 			<PetCareTips />
 			<BestSellers />
 			<CommunityPets />

@@ -1,4 +1,4 @@
-.root {
+.pet-care-tips {
 	margin-top: 24px;
 	color: var(--pet-ink);
 
@@ -12,13 +12,13 @@
 	}
 }
 
-.grid {
+.pet-care-tips__grid {
 	display: grid;
 	grid-template-columns: repeat(4, minmax(0, 1fr));
 	gap: 24px;
 }
 
-.card {
+.pet-care-tips__card {
 	display: flex;
 	flex-direction: column;
 	min-width: 0;
@@ -36,24 +36,24 @@
 	}
 }
 
-.visual {
+.pet-care-tips__visual {
 	position: relative;
 	aspect-ratio: 4 / 3;
 	overflow: hidden;
 	background: var(--pet-surface-muted);
 }
 
-.image {
+.pet-care-tips__image {
 	object-fit: cover;
 	object-position: center 35%;
 	transition: transform 350ms ease;
 }
 
-.card:hover .image {
+.pet-care-tips__card:hover .pet-care-tips__image {
 	transform: scale(1.035);
 }
 
-.content {
+.pet-care-tips__content {
 	display: flex;
 	flex: 1;
 	flex-direction: column;
@@ -69,7 +69,7 @@
 	}
 }
 
-.category {
+.pet-care-tips__category {
 	color: var(--pet-secondary);
 	font-size: 10px;
 	font-weight: 700;
@@ -77,7 +77,7 @@
 	letter-spacing: 0.14em;
 }
 
-.more:global(.MuiButton-root) {
+.pet-care-tips__more.MuiButton-root {
 	justify-content: space-between;
 	width: 100%;
 	min-height: 44px;
@@ -93,14 +93,14 @@
 	}
 }
 
-.dialog:global(.MuiDialog-paper) {
+.pet-care-tips__dialog.MuiDialog-paper {
 	border: 1px solid var(--pet-border);
 	border-radius: 20px;
 	background: var(--pet-surface);
 	color: var(--pet-ink);
 }
 
-.dialogContent {
+.pet-care-tips__dialog-content {
 	font-size: 15px;
 	line-height: 1.8;
 
@@ -119,59 +119,28 @@
 	}
 }
 
-.close:global(.MuiButton-root) {
+.pet-care-tips__close.MuiButton-root {
 	min-height: 44px;
 }
 
 @media (max-width: 1100px) {
-	.grid {
+	.pet-care-tips__grid {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 20px;
 	}
 }
 
-@media (max-width: 760px) {
-	.root > h2 {
-		margin-bottom: 18px;
-		font-size: 28px;
-	}
 
-	.grid {
-		gap: 12px;
-	}
-
-	.card {
-		border-radius: 16px;
-	}
-
-	.content {
-		padding: 16px 12px 8px;
-
-		h3 {
-			margin-block: 8px;
-			font-size: 16px;
-		}
-	}
-
-	.category {
-		font-size: 9px;
-		letter-spacing: 0.1em;
-	}
-
-	.more:global(.MuiButton-root) {
-		font-size: 12px;
-	}
-}
 
 @media (prefers-reduced-motion: reduce) {
-	.card,
-	.image {
+	.pet-care-tips__card,
+	.pet-care-tips__image {
 		transition: none;
 	}
 
-	.card:hover,
-	.card:focus-within,
-	.card:hover .image {
+	.pet-care-tips__card:hover,
+	.pet-care-tips__card:focus-within,
+	.pet-care-tips__card:hover .pet-care-tips__image {
 		transform: none;
 	}
 }

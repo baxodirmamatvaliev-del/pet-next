@@ -1,6 +1,11 @@
 import type { Dictionary } from './en';
 
 const ko: Dictionary = {
+	"about.heading": "PetNest 소개",
+	"about.intro": "작은 관심이 모여, 더 행복한 반려 생활로.",
+	"about.description": "PetNest는 반려동물 용품과 동물을 사랑하는 사람들을 연결합니다. 강아지와 고양이를 위한 상품을 둘러보고, 다른 보호자들과 소통하며, 반려동물과의 일상에 도움이 되는 관리 팁을 만나보세요.",
+	"about.dogAlt": "앞발을 가장자리에 올리고 주황색 선 너머로 바라보는 갈색과 흰색 강아지",
+
 	"petCare.heading": "반려동물 관리 팁",
 	"petCare.readMore": "자세히 보기",
 	"petCare.category.daily": "DAILY CARE",

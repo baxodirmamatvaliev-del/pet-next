@@ -1,5 +1,10 @@
 // Yangi kalit avval shu yerga, keyin qolgan uchta lug‘atga qo‘shiladi.
 const en = {
+	"about.heading": "About PetNest",
+	"about.intro": "A little care. A happier everyday.",
+	"about.description": "PetNest brings pet essentials and a community of animal lovers together. Explore products for dogs and cats, meet fellow pet parents, and find practical care tips for life with your companion.",
+	"about.dogAlt": "A brown and white dog peeking over an orange line with its front paws resting on the edge",
+
 	"petCare.heading": "Pet Care Tips",
 	"petCare.readMore": "Read more",
 	"petCare.category.daily": "DAILY CARE",

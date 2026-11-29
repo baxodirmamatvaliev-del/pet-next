@@ -16,7 +16,7 @@ Verified from local source on 2026-11-24. This describes implementation, not a l
 | `libs/theme/` | Shared semantic light/dark colors | [tokens](../../libs/theme/colors.ts) |
 | `libs/types/`, `libs/enums/` | Hand-maintained API result/input types and enums | [results](../../libs/types/common.ts), [direction enum](../../libs/enums/common.enum.ts) |
 | `apollo/` | Client links/cache, reactive variables and user/admin operations | [client](../../apollo/client.ts), [store](../../apollo/store.ts) |
-| `scss/` | Global/desktop/mobile styles and MUI theme factory | [style guide](../../scss/README.md), [theme](../../scss/MaterialTheme/index.ts) |
+| `scss/` | Required home for application SCSS/CSS; global/desktop/mobile styles and MUI theme factory | [style guide](../../scss/README.md), [theme](../../scss/MaterialTheme/index.ts) |
 | `public/` | Static images/icons/videos, social image and robots file | [robots](../../public/robots.txt) |
 | `types/` | Upload-client type declarations | [declaration](../../types/apollo-upload-client.d.ts) |
 | `tests/` | Node-based regression tests | [auth tests](../../tests/auth.test.mjs) |
@@ -72,3 +72,15 @@ Function components, hooks, `Handler` suffixes and STATES/APOLLO REQUESTS/HANDLE
 ## Liquid navigation implementation
 
 `libs/components/navigation/` contains the shared Nimbus Waterline navbar and desktop active-route projection. `Top` mounts its desktop presentation and `MobileBottomNav` its mobile presentation through the existing 760px layout branches. Their shader is independent from checkout; only `libs/components/common/waterGL.ts` is shared for context/resource setup. The layout wrappers remain unchanged. See [UI/UX rules](UI_UX_RULES.md#liquid-glass-navigation) for animation lifecycle and [completed work](COMPLETED_TASKS.md) for actual verification.
+
+## Local About preview utility (2026-11-30)
+
+The earlier observation that `pages/api` was empty is superseded by [local-about-dog.ts](../../pages/api/local-about-dog.ts), a development/loopback-only file response for the user-authorized About preview. It reads one fixed temporary PNG outside the repository, uses no-store/noindex headers, rejects production/nonlocal requests and does not touch GraphQL/backend contracts. `AboutPetNest` is positioned between Hero and Pet Care Tips, but omits itself outside local development or when the image is unavailable. Production tracing explicitly excludes both temporary path aliases.
+
+## Strict SCSS architecture
+
+[AGENTS.md](../../AGENTS.md#strict-scss-architecture) requires all application SCSS/CSS under `scss/`; never create stylesheets in `pages/` or `libs/components/`. Review the rules before creating files and verify their locations before completing a task. Preserve underscore-prefixed Sass partial names and `@use` loading conventions. React components own rendering/state/behavior and use scoped class names; avoid unnecessary inline styles. Adapt external component styles into this structure.
+
+Homepage About and Pet Care Tips use section-specific classes in [desktop About](../../scss/pc/homepage/_about-petnest.scss) and [desktop care tips](../../scss/pc/homepage/_pet-care-tips.scss), loaded once through `scss/pc/main.scss`. These partials own base, tablet, animation and reduced-motion rules. Their ≤760px overrides live in [mobile homepage](../../scss/mobile/_homepage.scss), loaded once through `scss/mobile/main.scss`. `_app.tsx` preserves global → desktop → mobile loading order. Portaled care-dialog selectors retain the `pet-care-tips__` prefix and MUI state classes without relying on a homepage ancestor. The obsolete component-local modules/imports are removed.
+
+Other pre-existing component-local modules (checkout, agent rail and navbar) remain outside this focused migration; their presence is existing debt, not the pattern for new stylesheet files. No application-wide stylesheet migration is claimed.

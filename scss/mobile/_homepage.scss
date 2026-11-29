@@ -1,0 +1,49 @@
+@media (max-width: 760px) {
+	.about-petnest {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 24px;
+		padding-block: 20px;
+		margin-bottom: 16px;
+	}
+
+	.about-petnest__copy p {
+		font-size: 15px;
+	}
+
+	.about-petnest__visual {
+		max-width: 360px;
+	}
+}
+
+@media (max-width: 760px) {
+	.pet-care-tips > h2 {
+		margin-bottom: 18px;
+		font-size: 28px;
+	}
+
+	.pet-care-tips__grid {
+		gap: 12px;
+	}
+
+	.pet-care-tips__card {
+		border-radius: 16px;
+	}
+
+	.pet-care-tips__content {
+		padding: 16px 12px 8px;
+
+		h3 {
+			margin-block: 8px;
+			font-size: 16px;
+		}
+	}
+
+	.pet-care-tips__category {
+		font-size: 9px;
+		letter-spacing: 0.1em;
+	}
+
+	.pet-care-tips__more.MuiButton-root {
+		font-size: 12px;
+	}
+}

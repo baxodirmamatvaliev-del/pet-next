@@ -89,6 +89,18 @@ Backend: `/Users/user/Desktop/pet-nest`. Local API default: `http://localhost:30
 - Preserve handlers, state, business logic, functional inputs/buttons and loading, disabled, empty, error and success states during visual changes.
 - Preserve keyboard accessibility and visible focus. Do not replace working functionality with static mockups.
 
+### Strict SCSS Architecture
+
+- All application SCSS and CSS files must be organized inside the existing `scss/` directory.
+- Never create stylesheet files inside `pages/` or `libs/components/`.
+- Preserve the existing desktop, mobile and shared stylesheet architecture.
+- Follow the existing SCSS naming and import conventions.
+- Keep React components focused on rendering, state and functionality.
+- Avoid unnecessary inline styles.
+- When integrating external UI components, adapt their styles to the existing SCSS architecture.
+- Always review `AGENTS.md` before creating new files.
+- Verify that new files follow the existing folder structure before completing any task.
+
 ## 8. External UI Components and Animations
 
 For authorized 21st.dev or other external UI, inspect the original implementation, dependencies and applicable license. Preserve required attribution/notices, requested appearance, interactions, animations, transitions, hover/focus and 3D effects. Adapt to existing MUI/SCSS; do not install unnecessary animation/style libraries or substitute static approximations.
