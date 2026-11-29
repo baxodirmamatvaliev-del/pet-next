@@ -1,5 +1,4 @@
 import type { NextConfig } from 'next';
-import { relative } from 'node:path';
 import { defaultLocale, locales } from './libs/i18n/config';
 import { noindexSources } from './libs/seo';
 
@@ -9,12 +8,6 @@ const nextConfig: NextConfig = {
 	poweredByHeader: false,
 	compress: true,
 	output: 'standalone',
-	outputFileTracingExcludes: {
-		'/api/local-about-dog': [
-			relative(process.cwd(), '/tmp/petnest-about-dog-candidate.png'),
-			relative(process.cwd(), '/private/tmp/petnest-about-dog-candidate.png'),
-		],
-	},
 	// Til prefiksi va NEXT_LOCALE cookie’sini Next.js boshqaradi.
 	i18n: { locales, defaultLocale },
 	async headers() {

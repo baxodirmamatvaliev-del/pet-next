@@ -73,9 +73,9 @@ Function components, hooks, `Handler` suffixes and STATES/APOLLO REQUESTS/HANDLE
 
 `libs/components/navigation/` contains the shared Nimbus Waterline navbar and desktop active-route projection. `Top` mounts its desktop presentation and `MobileBottomNav` its mobile presentation through the existing 760px layout branches. Their shader is independent from checkout; only `libs/components/common/waterGL.ts` is shared for context/resource setup. The layout wrappers remain unchanged. See [UI/UX rules](UI_UX_RULES.md#liquid-glass-navigation) for animation lifecycle and [completed work](COMPLETED_TASKS.md) for actual verification.
 
-## Local About preview utility (2026-11-30)
+## About PetNest image (2026-11-30)
 
-The earlier observation that `pages/api` was empty is superseded by [local-about-dog.ts](../../pages/api/local-about-dog.ts), a development/loopback-only file response for the user-authorized About preview. It reads one fixed temporary PNG outside the repository, uses no-store/noindex headers, rejects production/nonlocal requests and does not touch GraphQL/backend contracts. `AboutPetNest` is positioned between Hero and Pet Care Tips, but omits itself outside local development or when the image is unavailable. Production tracing explicitly excludes both temporary path aliases.
+AboutPetNest renders between Hero and Pet Care Tips in development and production, including server HTML. It uses the user-supplied original [about-dog.png](../../public/img/about-dog.png), a 1536×1024 PNG with alpha, served directly from `public/` without optimization/re-encoding. The image includes its orange bar. The old local-only Pages API, temporary PNG, preload/render gating and output-tracing exclusions were removed. IntersectionObserver still triggers the existing entrance/peek animation with cleanup; reduced motion remains static. No backend contracts changed.
 
 ## Strict SCSS architecture
 

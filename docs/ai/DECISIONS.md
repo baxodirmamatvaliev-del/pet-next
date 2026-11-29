@@ -132,3 +132,7 @@ The user authorized a temporary local preview with the exact downloaded 2754×21
 ## 2026-11-30 — Enforce SCSS ownership for homepage sections
 
 The user required permanent strict SCSS architecture in AGENTS.md and migration of AboutPetNest/PetCareTips styles into the existing desktop/mobile tree. Their former component-local modules are removed. Desktop/base/tablet/animation rules now live in `scss/pc/homepage/_about-petnest.scss` and `_pet-care-tips.scss`; ≤760px overrides live in `scss/mobile/_homepage.scss`. Entry points load each once via `@use`; React uses section-specific classes, with prefixed About keyframes and portal-safe care-dialog selectors. Preserve the existing appearance/behavior. The three other legacy component-local modules remain outside this scoped migration and are documented as debt, not a precedent for new files.
+
+## 2026-11-30 — Replace the temporary About dog with the user’s original image
+
+The user supplied a newly generated original dog image and authorized normal development/production integration and Git tracking. This supersedes the local-only About preview decision. Copy the PNG bytes to `public/img/about-dog.png` (1536×1024, alpha preserved), render it without re-encoding, and use the orange bar already included in the image. Remove the old `/tmp` PNG, local-only API route, development/hostname gating and tracing exclusions. Preserve text, layout, SCSS ownership and the existing entrance/two-cycle peeking animation. No publication/deployment is performed by this task.
