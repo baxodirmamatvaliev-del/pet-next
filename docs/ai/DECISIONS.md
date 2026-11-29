@@ -116,3 +116,11 @@ The user superseded the category-marquee decision above: remove the marquee and 
 ## 2026-11-25 — Pet Care Tips below Hero
 
 The user requested a new four-card educational section immediately below Hero. Keep the earlier category cards and marquee removed. Use the four supplied photographs in the specified order, store their downloaded JPEG bytes locally and render uniform cover crops. A single existing MUI Dialog displays localized general-care content; no new library or backend integration is needed. This supersedes the earlier direct Hero-to-Best-Sellers spacing rule.
+
+## 2026-11-30 — Local-only reference Hero preview
+
+The user authorized a temporary preview of the exact Nicepage Cat Shop photograph while usage permission remains unverified. Keep its original 1980×1009 JPEG at `/tmp/petnest-cat-original.jpg`, outside the repository, public assets and Docker context. Do not publish or deploy it. The homepage uses it only with `?heroPreview=cat` in development on a loopback hostname, after the image loads. The Pages API utility `/api/local-hero-preview` rejects production and nonlocal requests, uses no-store/noindex response headers, and serves unchanged bytes. Explicit output-tracing exclusions cover both macOS temporary path aliases. This utility does not change the GraphQL/backend contract. Normal homepage styling remains the fallback; permission verification is required before any production asset integration.
+
+## 2026-11-30 — Supplied PNG supersedes the temporary CDN photograph
+
+The user supplied a PNG and explicitly requested `public/img/hero-cat.png` for a local-only Hero preview. This supersedes the temporary `/tmp` JPEG/API utility above: that route and its tracing exclusions were removed. The exact attachment bytes are copied to the requested public path, with Git and Docker exclusions while rights remain unconfirmed. Hero automatically applies the cat background after it loads, only on loopback hostnames in development; no query is needed. Production Hero retains its existing background. The asset is still a local public file, so these exclusions and the development gate do not authorize publication or replace a future rights check. No production build/deployment is authorized by this preview task.
