@@ -660,6 +660,12 @@ const ru: Dictionary = {
 	'counts.inStock': 'В наличии: {count}',
 	'counts.newNotifications': 'Новых: {count}',
 
+	'notification.markAll': "Прочитать все",
+	'notification.markingAll': "Отмечаем прочитанными…",
+	'notification.loadError': "Не удалось загрузить уведомления.",
+	'notification.readError': "Не удалось отметить некоторые уведомления прочитанными. Повторите попытку.",
+	'notification.retry': "Повторить",
+	'notification.loading': "Загрузка уведомлений",
 	'notification.unread': 'Уведомления, не прочитано: {count}',
 	'notification.review': 'Новый отзыв о вашем товаре',
 	'notification.rating': 'Оценка: {rating} / 5',

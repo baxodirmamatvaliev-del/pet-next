@@ -659,6 +659,12 @@ const en = {
 	'counts.inStock': 'In stock: {count}',
 	'counts.newNotifications': 'New: {count}',
 
+	'notification.markAll': "Mark all as read",
+	'notification.markingAll': "Marking as read…",
+	'notification.loadError': "Could not load notifications.",
+	'notification.readError': "Some notifications could not be marked as read. Please try again.",
+	'notification.retry': "Retry",
+	'notification.loading': "Loading notifications",
 	'notification.unread': 'Notifications, {count} unread',
 	'notification.review': 'Your product received a new review',
 	'notification.rating': 'Rating: {rating} / 5',

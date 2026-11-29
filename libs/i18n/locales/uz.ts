@@ -660,6 +660,12 @@ const uz: Dictionary = {
 	'counts.inStock': 'Mavjud: {count}',
 	'counts.newNotifications': 'Yangi: {count}',
 
+	'notification.markAll': "Barchasini o‘qilgan deb belgilash",
+	'notification.markingAll': "Belgilanmoqda…",
+	'notification.loadError': "Bildirishnomalarni yuklab bo‘lmadi.",
+	'notification.readError': "Ayrim bildirishnomalarni o‘qilgan deb belgilab bo‘lmadi. Qayta urinib ko‘ring.",
+	'notification.retry': "Qayta urinish",
+	'notification.loading': "Bildirishnomalar yuklanmoqda",
 	'notification.unread': 'Bildirishnomalar, {count} ta o‘qilmagan',
 	'notification.review': 'Mahsulotingizga yangi sharh yozildi',
 	'notification.rating': 'Baho: {rating} / 5',

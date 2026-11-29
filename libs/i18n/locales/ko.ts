@@ -660,6 +660,12 @@ const ko: Dictionary = {
 	'counts.inStock': '재고: {count}',
 	'counts.newNotifications': '새 알림: {count}',
 
+	'notification.markAll': "모두 읽음으로 표시",
+	'notification.markingAll': "읽음으로 표시 중…",
+	'notification.loadError': "알림을 불러오지 못했습니다.",
+	'notification.readError': "일부 알림을 읽음으로 표시하지 못했습니다. 다시 시도해 주세요.",
+	'notification.retry': "다시 시도",
+	'notification.loading': "알림 불러오는 중",
 	'notification.unread': '알림, 읽지 않은 알림 {count}개',
 	'notification.review': '내 상품에 새 리뷰가 등록되었습니다',
 	'notification.rating': '평점: {rating} / 5',

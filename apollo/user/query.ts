@@ -617,3 +617,10 @@ export const GET_MY_ORDERS = gql`
 		}
 	}
 `;
+
+// Public sender fields only; notification rows do not need private profile data.
+export const GET_NOTIFICATION_SENDER = gql`
+	query GetNotificationSender($memberId: String!) {
+		getMember(memberId: $memberId) { _id memberNick memberImage }
+	}
+`;
