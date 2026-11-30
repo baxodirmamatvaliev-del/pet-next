@@ -8,6 +8,3 @@ yarn-debug.log*
 yarn-error.log*
 Dockerfile*
 README.md
-
-# Local Hero preview; usage rights pending
-public/img/hero-cat.png

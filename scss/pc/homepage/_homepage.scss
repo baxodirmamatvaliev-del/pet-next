@@ -3,7 +3,10 @@
 .home-page {
 	.home-hero {
 		--hero-wave-height: 116px;
-		--hero-background-position: center 32%;
+		--hero-background-position: right center;
+		--hero-scrim: 14%;
+		--hero-mid: 4%;
+		--hero-top: 0%;
 		position: relative;
 		isolation: isolate;
 		min-height: 650px;
@@ -18,7 +21,7 @@
 			position: absolute;
 			inset: 0 0 -1px;
 			z-index: 1;
-			background-image: linear-gradient(180deg, rgb(var(--pet-surface-rgb) / 84%) 72px, transparent 180px), linear-gradient(90deg, rgb(var(--pet-surface-rgb) / 88%), rgb(var(--pet-surface-rgb) / 48%) 45%, rgb(var(--pet-surface-rgb) / 8%) 75%), url('/img/petnest-hero-original.png');
+			background-image: linear-gradient(180deg, rgb(var(--pet-surface-rgb) / var(--hero-top)) 72px, transparent 180px), linear-gradient(90deg, rgb(var(--pet-surface-rgb) / var(--hero-scrim)), rgb(var(--pet-surface-rgb) / var(--hero-mid)) 40%, transparent 72%), url('/img/hero-cat.png');
 			background-size: cover;
 			background-position: var(--hero-background-position);
 			background-repeat: no-repeat;
@@ -36,7 +39,7 @@
 		}
 
 		h1 {
-			max-width: 720px;
+			max-width: 55%;
 			color: inherit;
 			font-family: Georgia, 'Times New Roman', serif;
 			font-size: clamp(48px, 5.5vw, 80px);
@@ -241,26 +244,7 @@
 	}
 }
 
-@media (min-width: 761px) and (max-width: 1024px) {
-	.home-page .home-hero {
-		--hero-background-position: 58% 45%;
-	}
-}
-
-.home-page .home-hero.home-hero--local-preview {
-	--hero-background-position: right center;
-	--hero-preview-scrim: 14%;
-	--hero-preview-mid: 4%;
-	--hero-preview-top: 0%;
-
-	&::before {
-		background-image: linear-gradient(180deg, rgb(var(--pet-surface-rgb) / var(--hero-preview-top)) 72px, transparent 180px), linear-gradient(90deg, rgb(var(--pet-surface-rgb) / var(--hero-preview-scrim)), rgb(var(--pet-surface-rgb) / var(--hero-preview-mid)) 40%, transparent 72%), url('/img/hero-cat.png');
-	}
-
-	h1 {
-		max-width: 55%;
-	}
-
+.home-page .home-hero {
 	@media (min-width: 761px) and (max-width: 1024px) {
 		--hero-background-position: 65% center;
 
@@ -269,35 +253,12 @@
 		}
 	}
 
-	@media (max-width: 760px) {
-		min-height: 650px;
-		padding-bottom: 330px;
-
-		&::before {
-			background-image: linear-gradient(180deg, var(--pet-surface) 50%, transparent 72%), linear-gradient(90deg, rgb(var(--pet-surface-rgb) / var(--hero-preview-mid)), transparent), url('/img/hero-cat.png');
-			background-size: cover, cover, auto 340px;
-			background-position: center, center, right bottom;
-		}
-
-		.home-hero__content {
-			align-items: flex-start;
-			text-align: left;
-		}
-
-		h1 {
-			max-width: 100%;
-		}
-
-		.home-hero__actions {
-			justify-content: flex-start;
-		}
-	}
 }
 
-[data-mui-color-scheme="dark"] .home-page .home-hero--local-preview {
-	--hero-preview-scrim: 98%;
-	--hero-preview-mid: 82%;
-	--hero-preview-top: 84%;
+[data-mui-color-scheme="dark"] .home-page .home-hero {
+	--hero-scrim: 98%;
+	--hero-mid: 82%;
+	--hero-top: 84%;
 }
 
 @property --home-hero-trace-angle {

@@ -52,25 +52,27 @@
 	.home-page {
 		.home-hero {
 			--hero-wave-height: 52px;
-			--hero-background-position: 54% center;
-			min-height: 0;
-			padding: 116px 0 180px;
+			min-height: 650px;
+			padding: 116px 0 330px;
 
 			&::before {
-				background-image: linear-gradient(180deg, rgb(var(--pet-surface-rgb) / 84%), rgb(var(--pet-surface-rgb) / 60%) 52%, rgb(var(--pet-surface-rgb) / 8%) 82%), url('/img/petnest-hero-original.png');
+				background-image: linear-gradient(180deg, var(--pet-surface) 50%, transparent 72%), linear-gradient(90deg, rgb(var(--pet-surface-rgb) / var(--hero-mid)), transparent), url('/img/hero-cat.png');
+				background-size: cover, cover, auto 340px;
+				background-position: center, center, right bottom;
 			}
 
 			.home-hero__content {
-				align-items: center;
-				text-align: center;
+				align-items: flex-start;
+				text-align: left;
 			}
 
 			h1 {
+				max-width: 100%;
 				font-size: clamp(38px, 10vw, 54px);
 			}
 
 			.home-hero__actions {
-				justify-content: center;
+				justify-content: flex-start;
 				margin-top: 24px;
 
 				.button {
