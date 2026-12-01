@@ -11,7 +11,6 @@ const PetVideo = () => {
 			<div className="pet-video__heading">
 				<span className="pet-video__eyebrow"><PetsRoundedIcon aria-hidden="true" />{t('video.eyebrow')}</span>
 				<h2 id="pet-video-heading">{t('video.heading')}</h2>
-				<p>{t('video.description')}</p>
 			</div>
 			<div className="pet-video__player">
 				<iframe
