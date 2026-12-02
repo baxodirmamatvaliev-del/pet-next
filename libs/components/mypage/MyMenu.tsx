@@ -56,6 +56,7 @@ const MyMenu = () => {
 		</Stack>
 	);
 
+	
 	/** HANDLERS **/
 	const logoutHandler = async () => {
 		const isConfirmed = await sweetConfirmAlert(
