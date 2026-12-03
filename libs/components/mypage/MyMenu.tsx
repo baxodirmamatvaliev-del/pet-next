@@ -40,6 +40,8 @@ const MyMenu = () => {
 		skip: !user?.sub,
 	});
 
+	
+
 	/** COMPUTED VALUES **/
 	const member = (getMemberData as T | undefined)?.getMember;
 	const canManageProducts = member?.memberType === MemberType.ADMIN || member?.memberType === MemberType.AGENT;
@@ -56,7 +58,7 @@ const MyMenu = () => {
 		</Stack>
 	);
 
-	
+
 	/** HANDLERS **/
 	const logoutHandler = async () => {
 		const isConfirmed = await sweetConfirmAlert(
