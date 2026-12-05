@@ -95,8 +95,6 @@ const Top = () => {
 				active={desktopNavigationActive(router.pathname, router.query)}
 				items={[
 					{ label: t('nav.products'), href: '/product' },
-					{ label: t('nav.dogs'), href: '/product?category=DOG' },
-					{ label: t('nav.cats'), href: '/product?category=CAT' },
 					{ label: t('nav.new'), href: '/product?sort=createdAt' },
 					{ label: t('nav.best'), href: '/product?sort=productSold' },
 					{ label: t('nav.community'), href: '/pet' },
