@@ -92,7 +92,7 @@
 	.product-create-page__heading {
 		margin-bottom: 30px;
 		h1 {
-			font-family: Georgia, 'Times New Roman', serif;
+			font-family: var(--pet-font-heading);
 			font-size: 38px;
 		}
 
@@ -221,7 +221,7 @@
 		}
 
 		h1 {
-			font-family: Georgia, 'Times New Roman', serif;
+			font-family: var(--pet-font-heading);
 			font-size: 38px;
 		}
 
@@ -446,7 +446,7 @@
 
 		h1 {
 			margin-top: 12px;
-			font-family: Georgia, 'Times New Roman', serif;
+			font-family: var(--pet-font-heading);
 			font-size: 38px;
 			line-height: 1.15;
 		}
@@ -597,7 +597,7 @@
 			gap: 16px;
 			margin-bottom: 24px;
 			h2 {
-				font-family: Georgia, 'Times New Roman', serif;
+				font-family: var(--pet-font-heading);
 				font-size: 28px;
 			}
 
@@ -630,7 +630,7 @@
 			justify-content: space-between;
 			gap: 18px;
 			h2 {
-				font-family: Georgia, 'Times New Roman', serif;
+				font-family: var(--pet-font-heading);
 				font-size: 28px;
 			}
 

@@ -16,3 +16,5 @@ Keep one declaration per line, use tabs for indentation, and leave a blank line 
 Theme colors belong in the existing semantic CSS variables. Component-specific accents, such as the chat palette, stay scoped to that component.
 
 Follow [AGENTS.md Strict SCSS Architecture](../AGENTS.md#strict-scss-architecture): application SCSS/CSS belongs under `scss/`. Do not create stylesheets in routes or component folders. Load homepage partials once with `@use` through the desktop/mobile entry points and keep section/animation names scoped.
+
+Premium storefront: `_design-tokens.scss` loads before the reset; `pc/shared/_premium.scss` and `mobile/_premium.scss` apply the unified storefront typography, controls and surfaces after existing domain styles. Shared light/dark colors remain in `libs/theme/colors.ts`.

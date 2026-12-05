@@ -1,0 +1,12 @@
+### Result
+{"search":"http://localhost:3000/ko/product?text=%EC%82%AC%EB%A3%8C"}
+### Ran Playwright code
+```js
+await (async(page)=>{await page.goto("http://localhost:3000/ko");await page.locator(".storefront-search input").fill("사료");await Promise.all([page.waitForURL("**/product?text=**"),page.locator(".storefront-search button").click()]);return {search:page.url()};})(page);
+```
+### Page
+- Page URL: http://localhost:3000/ko/product?text=%EC%82%AC%EB%A3%8C
+- Page Title: 쇼핑 | PetNest Korea
+- Console: 7 errors, 0 warnings
+### Events
+- New console entries: .playwright-cli/console-2026-12-05T17-57-03-639Z.log#L1412-L1424

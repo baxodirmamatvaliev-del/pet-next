@@ -14,7 +14,7 @@
 		}
 
 		h1 {
-			font-family: Georgia, 'Times New Roman', serif;
+			font-family: var(--pet-font-heading);
 			font-size: 38px;
 		}
 
@@ -36,7 +36,7 @@
 
 		h2 {
 			margin-top: 18px;
-			font-family: Georgia, 'Times New Roman', serif;
+			font-family: var(--pet-font-heading);
 			font-size: 28px;
 		}
 
@@ -157,7 +157,7 @@
 		background: $cream;
 		h2 {
 			margin-bottom: 7px;
-			font-family: Georgia, 'Times New Roman', serif;
+			font-family: var(--pet-font-heading);
 			font-size: 23px;
 		}
 

@@ -26,7 +26,7 @@
 	}
 
 	.pet-care-tips__card {
-		border-radius: 16px;
+		border-radius: var(--pet-radius-card);
 	}
 
 	.pet-care-tips__content {
@@ -39,7 +39,7 @@
 	}
 
 	.pet-care-tips__category {
-		font-size: 9px;
+		font-size: 12px;
 		letter-spacing: 0.1em;
 	}
 

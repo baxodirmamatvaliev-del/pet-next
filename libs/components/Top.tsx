@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
+import { FormEvent, useEffect, useRef, useState } from 'react';
+import SearchRoundedIcon from '@mui/icons-material/SearchRounded';
 import FavoriteBorderRoundedIcon from '@mui/icons-material/FavoriteBorderRounded';
 import ShoppingCartOutlinedIcon from '@mui/icons-material/ShoppingCartOutlined';
 import MenuRoundedIcon from '@mui/icons-material/MenuRounded';
@@ -79,6 +80,16 @@ const Top = () => {
 		setMobileMenuOpen(false);
 	};
 
+	const searchForm = (
+		<form className="storefront-search" role="search" onSubmit={(event: FormEvent<HTMLFormElement>) => {
+			event.preventDefault();
+			searchProductsHandler(String(new FormData(event.currentTarget).get('search') ?? ''));
+		}}>
+			<input name="search" type="search" aria-label={t('nav.search')} placeholder={t('nav.search')} />
+			<button type="submit" aria-label={t('nav.submitSearch')}><SearchRoundedIcon /></button>
+		</form>
+	);
+
 	const categoryNavigation = (
 		<Box className="header-liquid-nav">
 			<LiquidNavbar
@@ -116,6 +127,7 @@ const Top = () => {
 						<MenuRoundedIcon />
 					</IconButton>
 				</Box>
+				{searchForm}
 				<MobileMenu
 					open={mobileMenuOpen}
 					authenticated={Boolean(user?.sub)}
@@ -150,6 +162,7 @@ const Top = () => {
 							<Typography component="small">Korea</Typography>
 						</Stack>
 					</Stack>
+					{searchForm}
 					{categoryNavigation}
 					<Stack direction="row" component="nav" className="header-actions" aria-label={t('nav.accountNavigation')}>
 						<ThemeToggle />

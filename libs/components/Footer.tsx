@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import { useTranslation } from '../i18n';
 
@@ -7,6 +8,12 @@ const Footer = () => {
 	const { t } = useTranslation();
 
 	return (
+		<>
+		<nav className="footer-support" aria-label={t('nav.help')}>
+			<Link href="/cs?tab=ask">{t('benefits.deliveryTitle')}</Link>
+			<Link href="/cs?tab=ask">{t('benefits.returnsTitle')}</Link>
+			<Link href="/cs">{t('nav.help')}</Link>
+		</nav>
 		<FuzzyCritterFooter
 			wordmark="PetNest"
 			name="PetNest Korea"
@@ -34,6 +41,7 @@ const Footer = () => {
 				] },
 			]}
 		/>
+		</>
 	);
 };
 

@@ -18,13 +18,13 @@ const Home: NextPage = () => {
 	return (
 		<Stack component="main" className={`home-page home-page--${device === 'mobile' ? 'mobile' : 'pc'}`}>
 			<Hero />
+			<BestSellers />
+			<Benefits />
 			<AboutPetNest />
 			<PetCareTips />
-			<BestSellers />
 			<CommunityPets />
 			<Agents />
 			<PetVideo />
-			<Benefits />
 		</Stack>
 	);
 };

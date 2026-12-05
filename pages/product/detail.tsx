@@ -323,11 +323,11 @@ const ProductDetail: NextPage = () => {
 						<Stack className="product-detail__benefits">
 							<Stack direction="row">
 								<LocalShippingOutlinedIcon />
-								<Typography>{t('nav.delivery')}</Typography>
+								<Typography>{t('benefits.deliveryDescription')}</Typography>
 							</Stack>
 							<Stack direction="row">
 								<ReplayRoundedIcon />
-								<Typography>{t('ui.easyReturnPolicy')}</Typography>
+								<Typography>{t('benefits.returnsDescription')}</Typography>
 							</Stack>
 							<Stack direction="row">
 								<VerifiedUserOutlinedIcon />

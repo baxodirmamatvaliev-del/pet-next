@@ -2,7 +2,7 @@
 	--chat-accent: var(--pet-primary-fill);
 	--chat-highlight: var(--pet-primary);
 	--chat-tint: color-mix(in srgb, var(--chat-accent) 12%, var(--pet-surface));
-	font-family: Arial, Helvetica, sans-serif;
+	font-family: var(--pet-font-body);
 	color: var(--pet-ink);
 
 	button {

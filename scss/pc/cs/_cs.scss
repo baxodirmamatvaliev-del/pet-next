@@ -11,7 +11,7 @@
 
 	h1 {
 		margin-top: 8px;
-		font-family: Georgia, 'Times New Roman', serif;
+		font-family: var(--pet-font-heading);
 		font-size: 44px;
 	}
 
@@ -134,7 +134,7 @@
 	gap: 12px;
 	text-align: center;
 	h2 {
-		font-family: Georgia, 'Times New Roman', serif;
+		font-family: var(--pet-font-heading);
 		font-size: 27px;
 	}
 
@@ -208,7 +208,7 @@
 
 .cs-admin-inbox {
 	h1 {
-		font-family: Georgia, 'Times New Roman', serif;
+		font-family: var(--pet-font-heading);
 		font-size: 34px;
 	}
 

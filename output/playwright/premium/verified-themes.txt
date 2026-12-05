@@ -1,0 +1,12 @@
+### Result
+[{"path":"/","width":390,"theme":"light","overflow":0},{"path":"/","width":768,"theme":"light","overflow":0},{"path":"/","width":1440,"theme":"light","overflow":0},{"path":"/","width":390,"theme":"dark","overflow":0},{"path":"/","width":768,"theme":"dark","overflow":0},{"path":"/","width":1440,"theme":"dark","overflow":0},{"path":"/uz","width":390,"theme":"light","overflow":0},{"path":"/uz","width":768,"theme":"light","overflow":0},{"path":"/uz","width":1440,"theme":"light","overflow":0},{"path":"/uz","width":390,"theme":"dark","overflow":0},{"path":"/uz","width":768,"theme":"dark","overflow":0},{"path":"/uz","width":1440,"theme":"dark","overflow":0},{"path":"/ko","width":390,"theme":"light","overflow":0},{"path":"/ko","width":768,"theme":"light","overflow":0},{"path":"/ko","width":1440,"theme":"light","overflow":0},{"path":"/ko","width":390,"theme":"dark","overflow":0},{"path":"/ko","width":768,"theme":"dark","overflow":0},{"path":"/ko","width":1440,"theme":"dark","overflow":0},{"path":"/ru","width":390,"theme":"light","overflow":0},{"path":"/ru","width":768,"theme":"light","overflow":0},{"path":"/ru","width":1440,"theme":"light","overflow":0},{"path":"/ru","width":390,"theme":"dark","overflow":0},{"path":"/ru","width":768,"theme":"dark","overflow":0},{"path":"/ru","width":1440,"theme":"dark","overflow":0}]
+### Ran Playwright code
+```js
+await (async(page)=>{const out=[];for(const locale of ["en","uz","ko","ru"]){for(const scheme of ["light","dark"]){await page.evaluate(s=>localStorage.setItem("pet-theme",s),scheme);await page.emulateMedia({reducedMotion:"reduce"});for(const width of [390,768,1440]){await page.setViewportSize({width,height:1000});await page.goto("http://localhost:3000"+(locale==="en"?"":"/"+locale),{waitUntil:"domcontentloaded"});await page.waitForTimeout(200);await page.screenshot({path:"output/playwright/premium/final-"+locale+"-"+scheme+"-"+width+".png"});out.push(await page.evaluate(()=>({path:location.pathname,width:innerWidth,theme:document.documentElement.getAttribute("data-mui-color-scheme"),overflow:document.documentElement.scrollWidth-innerWidth})));}}}return out;})(page);
+```
+### Page
+- Page URL: http://localhost:3000/ru
+- Page Title: PetNest Korea — Всё, что они любят
+- Console: 5 errors, 0 warnings
+### Events
+- New console entries: .playwright-cli/console-2026-12-05T17-57-03-639Z.log#L1118-L1291

@@ -1,0 +1,12 @@
+### Result
+{"social":"Google 로그인은 준비 중입니다\nKakaoTalk 로그인은 준비 중입니다\nApple 로그인은 준비 중입니다","search":"http://localhost:3000/ko","dialogClosed":true}
+### Ran Playwright code
+```js
+await (async(page)=>{await page.evaluate(()=>localStorage.setItem("pet-theme","light"));await page.setViewportSize({width:390,height:1000});await page.goto("http://localhost:3000/ko/account/join");await page.waitForTimeout(700);await page.screenshot({path:"output/playwright/premium/login-final-mobile.png"});const social=await page.locator(".join-social").innerText();await page.getByRole("button",{name:"회원가입",exact:true}).click();await page.waitForTimeout(400);await page.screenshot({path:"output/playwright/premium/signup-final-mobile.png"});await page.goto("http://localhost:3000/ko");await page.locator(".storefront-search input").fill("사료");await page.locator(".storefront-search button").click();await page.waitForTimeout(500);const search=page.url();await page.goto("http://localhost:3000/ko");await page.getByRole("button",{name:"강아지 산책: 자세히 보기"}).click();await page.screenshot({path:"output/playwright/premium/care-dialog-mobile.png"});await page.keyboard.press("Escape");await page.waitForTimeout(400);return {social,search,dialogClosed:await page.getByRole("dialog").count()===0};})(page);
+```
+### Page
+- Page URL: http://localhost:3000/ko
+- Page Title: PetNest Korea — 반려동물이 좋아하는 모든 것
+- Console: 6 errors, 0 warnings
+### Events
+- New console entries: .playwright-cli/console-2026-12-05T17-57-03-639Z.log#L1292-L1411

@@ -1,0 +1,17 @@
+:root {
+	--pet-font-body: 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif;
+	--pet-font-heading: var(--pet-font-body);
+	--pet-text-small: 13px;
+	--pet-text-body: 16px;
+	--pet-text-title: clamp(26px, 2.5vw, 34px);
+	--pet-space-1: 4px;
+	--pet-space-2: 8px;
+	--pet-space-3: 12px;
+	--pet-space-4: 16px;
+	--pet-space-6: 24px;
+	--pet-space-8: 32px;
+	--pet-radius-control: 10px;
+	--pet-radius-card: 12px;
+	--pet-radius-panel: 16px;
+	--pet-shadow-panel: 0 4px 20px rgb(53 37 31 / 6%);
+}

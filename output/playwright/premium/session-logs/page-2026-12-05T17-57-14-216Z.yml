@@ -1,0 +1,216 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e3]:
+    - link "본문으로 건너뛰기" [ref=e4] [cursor=pointer]:
+      - /url: "#main"
+    - banner [ref=e6]:
+      - generic [ref=e7]:
+        - link "PetNest Korea 홈" [ref=e8] [cursor=pointer]:
+          - /url: /ko
+          - generic [ref=e15]:
+            - strong [ref=e16]: PetNest
+            - generic [ref=e17]: Korea
+        - search [ref=e18]:
+          - searchbox "상품 검색" [ref=e19]
+          - button "검색" [ref=e20] [cursor=pointer]
+        - navigation "상품 카테고리" [ref=e22]:
+          - link "전체 상품" [ref=e24] [cursor=pointer]:
+            - /url: /ko/product
+          - link "신상품" [ref=e26] [cursor=pointer]:
+            - /url: /ko/product?sort=createdAt
+          - link "베스트 상품" [ref=e28] [cursor=pointer]:
+            - /url: /ko/product?sort=productSold
+          - link "커뮤니티" [ref=e30] [cursor=pointer]:
+            - /url: /ko/pet
+          - link "고객센터" [ref=e32] [cursor=pointer]:
+            - /url: /ko/cs
+        - navigation "계정 메뉴" [ref=e34]:
+          - button "다크 모드로 전환" [ref=e35] [cursor=pointer]
+          - generic [ref=e38]:
+            - combobox "언어" [ref=e39] [cursor=pointer]:
+              - img "한국어" [ref=e40]: 🇰🇷
+            - textbox [aria-hidden]: ko
+            - group [aria-hidden]
+          - link "찜 목록" [ref=e41] [cursor=pointer]:
+            - /url: /ko/mypage?category=myFavorites
+          - link "로그인" [ref=e45] [cursor=pointer]:
+            - /url: /ko/account/join
+          - link "장바구니" [ref=e49] [cursor=pointer]:
+            - /url: /ko/cart
+            - generic [ref=e53]: "0"
+    - main [ref=e55]:
+      - region "반려동물이 좋아하는 모든 것" [ref=e56]:
+        - generic [ref=e57]:
+          - heading "반려동물이 좋아하는 모든 것" [level=1] [ref=e58]: 반려동물이좋아하는 모든 것
+          - generic [ref=e59]:
+            - link "강아지 상품 보기" [ref=e60] [cursor=pointer]:
+              - /url: /ko/product?category=DOG
+            - link "고양이 상품 보기" [ref=e61] [cursor=pointer]:
+              - /url: /ko/product?category=CAT
+      - generic [ref=e62]:
+        - generic [ref=e63]:
+          - generic [ref=e64]:
+            - text: 고객 인기 상품
+            - heading "베스트 상품" [level=2] [ref=e65]
+          - link "모두 보기" [ref=e66] [cursor=pointer]:
+            - /url: /ko/product?sort=productSold
+        - paragraph [ref=e69]: 상품 불러오는 중...
+      - region "PetNest 서비스" [ref=e70]:
+        - heading "PetNest 서비스" [level=2] [ref=e72]
+        - tablist "PetNest 서비스" [ref=e75]:
+          - tab "쇼핑" [selected] [ref=e76] [cursor=pointer]
+          - tab "커뮤니티" [ref=e77] [cursor=pointer]
+          - tab "고객 지원" [ref=e78] [cursor=pointer]
+        - tabpanel "쇼핑" [ref=e79]:
+          - generic [ref=e80]:
+            - link "배송 안내 배송비와 예상 도착일은 판매자에게 문의해 주세요. 자세히 보기" [ref=e81] [cursor=pointer]:
+              - /url: /ko/cs?tab=ask
+              - generic [ref=e85]:
+                - heading "배송 안내" [level=3] [ref=e86]
+                - generic [ref=e87]: 배송비와 예상 도착일은 판매자에게 문의해 주세요.
+              - generic [ref=e88]: 자세히 보기
+            - link "주문 조회 마이페이지에서 주문과 배송 상태를 확인하세요. 자세히 보기" [ref=e91] [cursor=pointer]:
+              - /url: /ko/mypage?category=myOrders
+              - generic [ref=e96]:
+                - heading "주문 조회" [level=3] [ref=e97]
+                - generic [ref=e98]: 마이페이지에서 주문과 배송 상태를 확인하세요.
+              - generic [ref=e99]: 자세히 보기
+            - link "교환·반품 문의 상품별 교환·반품 조건을 판매자에게 문의해 주세요. 자세히 보기" [ref=e102] [cursor=pointer]:
+              - /url: /ko/cs?tab=ask
+              - generic [ref=e106]:
+                - heading "교환·반품 문의" [level=3] [ref=e107]
+                - generic [ref=e108]: 상품별 교환·반품 조건을 판매자에게 문의해 주세요.
+              - generic [ref=e109]: 자세히 보기
+      - region "PetNest 소개" [ref=e112]:
+        - generic [ref=e113]:
+          - heading "PetNest 소개" [level=2] [ref=e114]
+          - paragraph [ref=e121]: 작은 관심이 모여, 더 행복한 반려 생활로.
+          - paragraph [ref=e122]: PetNest는 반려동물 용품과 동물을 사랑하는 사람들을 연결합니다. 강아지와 고양이를 위한 상품을 둘러보고, 다른 보호자들과 소통하며, 반려동물과의 일상에 도움이 되는 관리 팁을 만나보세요.
+        - img "앞발을 가장자리에 올리고 주황색 선 너머로 바라보는 갈색과 흰색 강아지" [ref=e124]
+      - region "반려동물 관리 팁" [ref=e125]:
+        - heading "반려동물 관리 팁" [level=2] [ref=e126]
+        - generic [ref=e127]:
+          - article [ref=e128]:
+            - img "소파에서 쉬고 있는 갈색 강아지" [ref=e130]
+            - generic [ref=e131]:
+              - generic [ref=e132]: DAILY CARE
+              - heading "강아지 산책" [level=3] [ref=e133]
+              - 'button "강아지 산책: 자세히 보기" [ref=e134] [cursor=pointer]': 자세히 보기
+          - article [ref=e138]:
+            - img "창가에서 밖을 바라보는 회색 고양이" [ref=e140]
+            - generic [ref=e141]:
+              - generic [ref=e142]: HEALTH
+              - heading "고양이 수분 관리" [level=3] [ref=e143]
+              - 'button "고양이 수분 관리: 자세히 보기" [ref=e144] [cursor=pointer]': 자세히 보기
+          - article [ref=e148]:
+            - img "사람의 손 옆에 있는 작은 흰색 강아지" [ref=e150]
+            - generic [ref=e151]:
+              - generic [ref=e152]: NUTRITION
+              - heading "올바른 식습관" [level=3] [ref=e153]
+              - 'button "올바른 식습관: 자세히 보기" [ref=e154] [cursor=pointer]': 자세히 보기
+          - article [ref=e158]:
+            - img "초록색 리본을 단 작은 강아지" [ref=e160]
+            - generic [ref=e161]:
+              - generic [ref=e162]: LIFESTYLE
+              - heading "즐거운 놀이 시간" [level=3] [ref=e163]
+              - 'button "즐거운 놀이 시간: 자세히 보기" [ref=e164] [cursor=pointer]': 자세히 보기
+      - region "커뮤니티" [ref=e168]:
+        - generic [ref=e169]:
+          - generic [ref=e170]:
+            - text: 가족을 기다리는 강아지와 고양이
+            - heading "커뮤니티" [level=2] [ref=e171]
+          - link "모두 보기" [ref=e172] [cursor=pointer]:
+            - /url: /ko/pet?input=%7B%22page%22%3A1%2C%22limit%22%3A9%2C%22sort%22%3A%22createdAt%22%2C%22direction%22%3A%22DESC%22%2C%22search%22%3A%7B%22typeList%22%3A%5B%22DOG%22%2C%22CAT%22%5D%7D%7D
+        - paragraph [ref=e176]: 커뮤니티 게시글 불러오는 중...
+      - region "판매자" [ref=e177]:
+        - heading "판매자" [level=2] [ref=e179]
+        - progressbar "판매자" [ref=e182]
+      - region "작은 발자국, 가득한 행복" [ref=e185]:
+        - generic [ref=e186]:
+          - generic [ref=e187]: 잠깐 쉬어가는 힐링 시간
+          - heading "작은 발자국, 가득한 행복" [level=2] [ref=e194]
+        - iframe [ref=e196]:
+          - generic [ref=f1e1]:
+            - generic "YouTube 동영상 플레이어" [ref=f1e3]
+            - generic [ref=f1e5]:
+              - generic:
+                - generic:
+                  - generic [ref=f1e6] [cursor=pointer]
+                  - button "동영상 재생" [ref=f1e10] [cursor=pointer]
+                  - button "재생 컨트롤 숨기기" [ref=f1e14] [cursor=pointer]
+                  - generic [ref=f1e16]:
+                    - generic [ref=f1e23]:
+                      - generic [ref=f1e24]:
+                        - link "아기 솜사탕 어린시절 모음 🐥 귀여운 아기 강아지 행성이 🐰" [ref=f1e25] [cursor=pointer]:
+                          - /url: https://www.youtube.com/watch?v=exftKarulWg
+                        - link "소녀의행성 Girlsplanet" [ref=f1e26] [cursor=pointer]:
+                          - /url: /channel/UC-IYpdOqjkER7B6cnChwlhA
+                      - generic [ref=f1e28]:
+                        - button [ref=f1e29] [cursor=pointer]
+                        - generic [ref=f1e31]:
+                          - generic: 소녀의행성 Girlsplanet
+                          - generic: 구독자 101만명
+                    - generic [ref=f1e32]:
+                      - button "공유" [ref=f1e35] [cursor=pointer]
+                      - link "YouTube에서 보기" [ref=f1e46] [cursor=pointer]:
+                        - /url: https://www.youtube.com/watch?v=exftKarulWg
+                        - generic [ref=f1e47]: "다음에서 보기:"
+        - generic [ref=e197]: 소녀의행성 · GirlsPlanet
+    - button "채팅 열기" [ref=e199] [cursor=pointer]
+    - contentinfo [ref=e204]:
+      - generic [ref=e205]:
+        - generic [ref=e206]:
+          - paragraph [ref=e207]: PetNest Korea
+          - paragraph [ref=e208]: 반려동물이 좋아하는 모든 것. 반려동물과 가족이 함께 행복하게.
+        - navigation "푸터 메뉴" [ref=e209]:
+          - generic [ref=e210]:
+            - paragraph [ref=e211]: 쇼핑
+            - list [ref=e212]:
+              - listitem [ref=e213]:
+                - link "강아지" [ref=e214] [cursor=pointer]:
+                  - /url: /ko/product?category=DOG
+              - listitem [ref=e215]:
+                - link "고양이" [ref=e216] [cursor=pointer]:
+                  - /url: /ko/product?category=CAT
+              - listitem [ref=e217]:
+                - link "베스트 상품" [ref=e218] [cursor=pointer]:
+                  - /url: /ko/product?sort=productSold
+          - generic [ref=e219]:
+            - paragraph [ref=e220]: 내 계정
+            - list [ref=e221]:
+              - listitem [ref=e222]:
+                - link "내 주문" [ref=e223] [cursor=pointer]:
+                  - /url: /ko/mypage?category=myOrders
+              - listitem [ref=e224]:
+                - link "찜 목록" [ref=e225] [cursor=pointer]:
+                  - /url: /ko/mypage?category=myFavorites
+              - listitem [ref=e226]:
+                - link "내 프로필" [ref=e227] [cursor=pointer]:
+                  - /url: /ko/mypage?category=myProfile
+          - generic [ref=e228]:
+            - paragraph [ref=e229]: 둘러보기
+            - list [ref=e230]:
+              - listitem [ref=e231]:
+                - link "커뮤니티" [ref=e232] [cursor=pointer]:
+                  - /url: /ko/pet
+              - listitem [ref=e233]:
+                - link "판매자" [ref=e234] [cursor=pointer]:
+                  - /url: /ko#agents
+              - listitem [ref=e235]:
+                - link "고객센터" [ref=e236] [cursor=pointer]:
+                  - /url: /ko/cs
+              - listitem [ref=e237]:
+                - link "게시글 작성" [ref=e238] [cursor=pointer]:
+                  - /url: /ko/pet/create
+      - generic [ref=e239]:
+        - generic [ref=e240]: © 2026 PetNest Korea. 모든 권리 보유.
+        - button "다시 내려오기" [ref=e242] [cursor=pointer]
+      - img "PetNest" [ref=e243]:
+        - generic [aria-hidden] [ref=e244]: P
+        - generic [aria-hidden] [ref=e245]: e
+        - generic [aria-hidden] [ref=e246]: t
+        - generic [aria-hidden] [ref=e247]: "N"
+        - generic [aria-hidden] [ref=e248]: e
+        - generic [aria-hidden] [ref=e249]: s
+        - generic [aria-hidden] [ref=e250]: t
+      - paragraph [ref=e251]: 푸터 아래에 여섯 털복숭이 친구가 있어요. 드래그하거나 클릭해서 뛰게 해 보세요. 다시 내려오기 버튼으로 재생할 수 있으며, 움직임 줄이기 설정에서는 정지 상태로 표시됩니다.
+  - alert [ref=e252]

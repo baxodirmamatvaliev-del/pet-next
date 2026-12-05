@@ -1,0 +1,308 @@
+- main [ref=f49e2]:
+  - heading "PetNest — premium UI/UX redesign" [level=1] [ref=f49e3]
+  - paragraph [ref=f49e4]: 2026-12-06 · SCSS/MUI · Pages Router · implementatsiya va vizual dalillar
+  - paragraph [ref=f49e5]: Qidiruv ko‘rinadigan qilindi, bestseller hero ortiga ko‘chirildi, koreyscha UI tipografiyasi va krem/bej sirtlar yagona tizimga keltirildi. Mahsulot, jonivor, akkaunt va checkout sirtlari uchun bir xil komponent o‘lchamlari qo‘llandi. Bu vizual dizayn bo‘yicha ekspert ishlanmasi; haqiqiy koreyalik mijozlar tadqiqoti yoki o‘lchangan konversiya natijasi emas.
+  - heading "Oldin va keyin" [level=2] [ref=f49e6]
+  - paragraph [ref=f49e7]: “Oldin” tasvirlari oldingi lokal auditdan ko‘chirildi. Ekran balandligi 1000px, kenglik pastda; mobil tasvir oldingi auditda 844px balandlikda olingan. Backend ikkala auditda ham ulanmagan. Tafovutni to‘liq piksel regressiya testi deb hisoblamang.
+  - heading "390px · koreyscha · yorug‘ tema" [level=3] [ref=f49e8]
+  - generic [ref=f49e9]:
+    - figure "Oldin" [ref=f49e10]:
+      - link [ref=f49e11] [cursor=pointer]:
+        - /url: before/home-390.png
+        - img "Oldin 390px" [ref=f49e12]
+    - figure "Keyin" [ref=f49e14]:
+      - link [ref=f49e15] [cursor=pointer]:
+        - /url: final-ko-light-390.png
+        - img "Keyin 390px" [ref=f49e16]
+  - heading "768px · koreyscha · yorug‘ tema" [level=3] [ref=f49e18]
+  - generic [ref=f49e19]:
+    - figure "Oldin" [ref=f49e20]:
+      - link [ref=f49e21] [cursor=pointer]:
+        - /url: before/home-768.png
+        - img "Oldin 768px" [ref=f49e22]
+    - figure "Keyin" [ref=f49e24]:
+      - link [ref=f49e25] [cursor=pointer]:
+        - /url: final-ko-light-768.png
+        - img "Keyin 768px" [ref=f49e26]
+  - heading "1440px · koreyscha · yorug‘ tema" [level=3] [ref=f49e28]
+  - generic [ref=f49e29]:
+    - figure "Oldin" [ref=f49e30]:
+      - link [ref=f49e31] [cursor=pointer]:
+        - /url: before/home-1440.png
+        - img "Oldin 1440px" [ref=f49e32]
+    - figure "Keyin" [ref=f49e34]:
+      - link [ref=f49e35] [cursor=pointer]:
+        - /url: final-ko-light-1440.png
+        - img "Keyin 1440px" [ref=f49e36]
+  - heading "Dizayn tizimi" [level=2] [ref=f49e38]
+  - table [ref=f49e39]:
+    - rowgroup [ref=f49e40]:
+      - row [ref=f49e41]:
+        - columnheader "Qism" [ref=f49e42]
+        - columnheader "Qiymat / o‘zgarish" [ref=f49e43]
+      - row [ref=f49e44]:
+        - cell "Ranglar" [ref=f49e45]
+        - 'cell "Canvas #FAF7F2; muted surface #F3EDE5; surface #FFFFFF; matn #35251F; ikkilamchi #79655B; primary #B94712; CTA #C94C12; chegara #EDDCCF. Dark: canvas #22201E, surface #2C2926, ink #DED7CE, primary #D8AD7D. Asosiy brend aksentlari saqlangan." [ref=f49e46]'
+      - row [ref=f49e47]:
+        - cell "Tipografiya" [ref=f49e48]
+        - cell "Apple SD Gothic Neo / Malgun Gothic / Arial / sans-serif. UI sarlavhalar shu tizimdan, logotip serif. Hero 32–50px, detail sarlavha 26–34px; body 16px; yordamchi 13px; mahsulot narxi 18px mobil, 20px desktop." [ref=f49e49]
+      - row [ref=f49e50]:
+        - cell "Radii" [ref=f49e51]
+        - cell "Control 10px; card 12px; panel 16px. Maxsus liquid effektlar va 3D artwork o‘z holicha." [ref=f49e52]
+      - row [ref=f49e53]:
+        - cell "Spacing va soya" [ref=f49e54]
+        - cell "4/8/12/16/24/32px tokenlar. Panel soyasi 0 4px 20px /6%; asosiy kartalarda tekis sirt va nozik chegara." [ref=f49e55]
+      - row [ref=f49e56]:
+        - cell "Rasmlar" [ref=f49e57]
+        - cell "Mahsulot 1:1, jonivor 4:3; galereya yumshoq radius. Asl Hero/About tasvirlari o‘zgartirilmagan." [ref=f49e58]
+  - heading "Sahifalar bo‘yicha o‘zgarishlar" [level=2] [ref=f49e59]
+  - list [ref=f49e60]:
+    - listitem [ref=f49e61]: "Header: desktop va mobil doimiy qidiruv; mavjud search handler orqali query routing. 44px ikonka tugmasi va focus-within ko‘rsatkichi."
+    - listitem [ref=f49e62]: "Homepage: Hero → bestseller → mavjud xizmatlar → About/care. Yordam, yetkazish va qaytarish kartalari ertaroq. Bestseller sarlavhasi mobilda taxminan 1886px dan 721px atrofidagi holatga yaqinlashdi."
+    - listitem [ref=f49e63]: "Katalog: nom va narx iyerarxiyasi, 12px radius, tekislangan ikki qatorli nomlar; filtr checkboxlari atrofidagi ortiqcha qutilar kamaytirildi."
+    - listitem [ref=f49e64]: "Pet/community: chegarali tekis karta, 4:3 tasvir va izchil padding; mavjud listing/like/owner handlerlari saqlangan."
+    - listitem [ref=f49e65]: "Detail: koreyscha o‘qilish, galereya va sarlavha o‘lchamlari. Desktopdagi oldindan mavjud kafolatlanmagan yetkazish/qaytarish matnlari mavjud sotuvchiga murojaat qilish matniga almashtirildi."
+    - listitem [ref=f49e66]: "Login/signup: yumshoq panel, kamaytirilgan soya, ijtimoiy loginlarning ishlamasligi barcha tillarda ko‘rinadigan matn bilan berilgan. Video saqlangan."
+    - listitem [ref=f49e67]: "My Page: yagona tipografiya, profil formasi va menyu sirtlari; MyPetCard.tsx tahrir qilinmagan."
+    - listitem [ref=f49e68]: "Checkout: tashqi ko‘k panellar krem/bej/light-dark tokenlarga moslandi; test-card, liquid water va flip ishlanmasi saqlangan."
+    - listitem [ref=f49e69]: "Help/dialog: bir xil control/panel radii va shriftlar. Footerga mavjud yetkazish, qaytarish va yordam manzillari qo‘shildi; asl fuzzy footer saqlandi."
+    - listitem [ref=f49e70]: "Loading/error/empty: mavjud handler, retry va holat matnlari saqlanib, sirt/radius/spacing yagona tizimga moslandi. Modal va bottom-nav funksiyasi saqlangan."
+  - heading "SCSS arxitekturasi" [level=2] [ref=f49e71]
+  - paragraph [ref=f49e72]:
+    - text: "Yangi styling faqat scss ichida:"
+    - code [ref=f49e73]: _design-tokens.scss
+    - text: ","
+    - code [ref=f49e74]: pc/shared/_premium.scss
+    - text: ","
+    - code [ref=f49e75]: mobile/_premium.scss
+    - text: . Existing app/desktop/mobile entrypointlar ishlatiladi. Ranglar
+    - code [ref=f49e76]: libs/theme/colors.ts
+    - text: orqali MUI va SCSSga uzatiladi. Tailwind, yangi paket, yangi inline style yoki MUI sx qo‘shilmadi. Desktop/mobile 760px chegarasi saqlangan.
+  - heading "Tekshiruv va dalil chegaralari" [level=2] [ref=f49e77]
+  - list [ref=f49e78]:
+    - listitem [ref=f49e79]: "Typecheck va pages/libs/apollo/tests/scss/MaterialTheme doirasidagi lint o‘tdi. Butun ildizga lint yuritilmadi: mavjud generated backup kataloglari oldingi lintni cho‘zgan."
+    - listitem [ref=f49e80]: "Regression: 32/32; keyingi i18n tekshiruvi 3/3. Production build ham o‘tdi; yakuniy ikkita SCSS tuzatishi builddan keyin browser/typecheck bilan tekshirildi."
+    - listitem [ref=f49e81]: "192 public-route kombinatsiyasi: EN/UZ/KO/RU × light/dark emulyatsiyasi × 390/768/1440px × 8 sahifa; overflow 0. Dastlab dark emulyatsiyasi MUI defaultMode=light tufayli haqiqiy darkni yoqmagan. Shu natija dark verifikatsiyasi deb hisoblanmadi."
+    - listitem [ref=f49e82]:
+      - text: Keyingi 24 homepage kombinatsiyasida
+      - code [ref=f49e83]: pet-theme
+      - text: "tanlovi aniq qo‘yilib, actual dark/light DOM atributi va overflow qayta tekshirildi: 0 overflow."
+    - listitem [ref=f49e84]: "Populated katalog: oltita [TEST FIXTURE] karta, 390/768/1024/1440px, overflow 0. Mahsulot narxlari va nomlari sintetik."
+    - listitem [ref=f49e85]: Detail/cart/checkout/profile uchun 40 holat browser-only GraphQL/session fixture bilan tekshirildi. 768px login headerida 3px overflow topilib, ustun kengliklari tuzatildi; qayta tekshiruv alohida logda. Mutatsiyalar bloklangan. Bu backend auth, narx, order, payment yoki real hisob integratsiyasi testi emas.
+    - listitem [ref=f49e86]: Full screenshotlarda belgilar/barqlar saqlangan; reduced motion CSS tekshiruvi GPU yoki RAF profiling degani emas. Ekran o‘quvchi, Safari va haqiqiy telefon bilan sinov o‘tkazilmadi.
+  - paragraph [ref=f49e87]:
+    - link "Dastlabki matrix" [ref=f49e88] [cursor=pointer]:
+      - /url: matrix.txt
+    - text: ·
+    - link "Haqiqiy tema matrix" [ref=f49e89] [cursor=pointer]:
+      - /url: verified-themes.txt
+    - text: ·
+    - link "Katalog fixture" [ref=f49e90] [cursor=pointer]:
+      - /url: fixture.txt
+    - text: ·
+    - link "Yakuniy populated-layout natijalari" [ref=f49e91] [cursor=pointer]:
+      - /url: detail-matrix-final.txt
+    - text: ·
+    - link "Tablet qayta tekshiruvi" [ref=f49e92] [cursor=pointer]:
+      - /url: tablet-recheck.txt
+    - text: ·
+    - link "Build log" [ref=f49e93] [cursor=pointer]:
+      - /url: build.log
+    - text: ·
+    - link "Fixture yordamchisi" [ref=f49e94] [cursor=pointer]:
+      - /url: verify-fixtures.js
+  - heading "Qo‘shimcha skrinshotlar" [level=2] [ref=f49e95]
+  - generic [ref=f49e96]:
+    - figure "final-ko-dark-390.png" [ref=f49e97]:
+      - link [ref=f49e98] [cursor=pointer]:
+        - /url: final-ko-dark-390.png
+        - img "final-ko-dark-390.png" [ref=f49e99]
+    - figure "final-ru-dark-1440.png" [ref=f49e101]:
+      - link [ref=f49e102] [cursor=pointer]:
+        - /url: final-ru-dark-1440.png
+        - img "final-ru-dark-1440.png" [ref=f49e103]
+    - figure "catalog-fixture-390.png" [ref=f49e105]:
+      - link [ref=f49e106] [cursor=pointer]:
+        - /url: catalog-fixture-390.png
+        - img "catalog-fixture-390.png" [ref=f49e107]
+    - figure "catalog-fixture-1440.png" [ref=f49e109]:
+      - link [ref=f49e110] [cursor=pointer]:
+        - /url: catalog-fixture-1440.png
+        - img "catalog-fixture-1440.png" [ref=f49e111]
+    - figure "product-detail-fixture-light-390.png" [ref=f49e113]:
+      - link [ref=f49e114] [cursor=pointer]:
+        - /url: product-detail-fixture-light-390.png
+        - img "product-detail-fixture-light-390.png" [ref=f49e115]
+    - figure "pet-detail-fixture-light-1440.png" [ref=f49e117]:
+      - link [ref=f49e118] [cursor=pointer]:
+        - /url: pet-detail-fixture-light-1440.png
+        - img "pet-detail-fixture-light-1440.png" [ref=f49e119]
+    - figure "checkout-fixture-light-390.png" [ref=f49e121]:
+      - link [ref=f49e122] [cursor=pointer]:
+        - /url: checkout-fixture-light-390.png
+        - img "checkout-fixture-light-390.png" [ref=f49e123]
+    - figure "profile-fixture-dark-1440.png" [ref=f49e125]:
+      - link [ref=f49e126] [cursor=pointer]:
+        - /url: profile-fixture-dark-1440.png
+        - img "profile-fixture-dark-1440.png" [ref=f49e127]
+    - figure "login-final-mobile.png" [ref=f49e129]:
+      - link [ref=f49e130] [cursor=pointer]:
+        - /url: login-final-mobile.png
+        - img "login-final-mobile.png" [ref=f49e131]
+    - figure "signup-final-mobile.png" [ref=f49e133]:
+      - link [ref=f49e134] [cursor=pointer]:
+        - /url: signup-final-mobile.png
+        - img "signup-final-mobile.png" [ref=f49e135]
+    - figure "care-dialog-mobile.png" [ref=f49e137]:
+      - link [ref=f49e138] [cursor=pointer]:
+        - /url: care-dialog-mobile.png
+        - img "care-dialog-mobile.png" [ref=f49e139]
+  - heading "Bozor yo‘nalishi" [level=2] [ref=f49e141]
+  - paragraph [ref=f49e142]:
+    - text: Raqobatchilardan ko‘chirish emas, qidiruv, mahsulot ma’lumoti va ishonchning ochiqligi tamoyillari olindi.
+    - link "강아지대통령" [ref=f49e143] [cursor=pointer]:
+      - /url: https://dogpre.com/
+    - text: ochiq sahifasida kategoriya va katalogga tez kirish;
+    - link "펫프렌즈 rasmiy tavsifida" [ref=f49e144] [cursor=pointer]:
+      - /url: https://play.google.com/store/apps/details?hl=ko&id=com.fineappstudio.android.petfriends
+    - text: pet turiga mos assortiment va yetkazish tushuntirishi;
+    - link "NAVER" [ref=f49e145] [cursor=pointer]:
+      - /url: https://navercorp.com/service/commerce
+    - text: qidiruv/taqqoslash;
+    - link "오늘의집" [ref=f49e146] [cursor=pointer]:
+      - /url: https://ohou.se/
+    - text: kontent–shopping va yordam;
+    - link "MUSINSA" [ref=f49e147] [cursor=pointer]:
+      - /url: https://www.musinsa.com/content/1566622125264402112
+    - text: ranking/kuratsiya;
+    - link "Toss" [ref=f49e148] [cursor=pointer]:
+      - /url: https://toss.tech/article/persona
+    - text: izchil ishonchli grafika benchmark bo‘ldi. Coupangning asosiy sahifasi oldingi auditda bloklangan, tekshirilmagan yangi UI tafsilotlari da’vo qilinmagan.
+  - paragraph [ref=f49e149]: Figma havolasi yoki tanlangan node berilmagani sabab Figma canvasiga yozilmadi; dizayn loyihaning o‘z komponentlari va browser dalillari bilan ishlab chiqildi.
+  - heading "O‘zgargan fayllar" [level=2] [ref=f49e150]
+  - list [ref=f49e151]:
+    - listitem [ref=f49e152]:
+      - link [ref=f49e153] [cursor=pointer]:
+        - /url: /Users/user/Desktop/pet-next/docs/ai/COMPLETED_TASKS.md
+        - code [ref=f49e154]: docs/ai/COMPLETED_TASKS.md
+    - listitem [ref=f49e155]:
+      - link [ref=f49e156] [cursor=pointer]:
+        - /url: /Users/user/Desktop/pet-next/docs/ai/DECISIONS.md
+        - code [ref=f49e157]: docs/ai/DECISIONS.md
+    - listitem [ref=f49e158]:
+      - link [ref=f49e159] [cursor=pointer]:
+        - /url: /Users/user/Desktop/pet-next/docs/ai/UI_UX_RULES.md
+        - code [ref=f49e160]: docs/ai/UI_UX_RULES.md
+    - listitem [ref=f49e161]:
+      - link [ref=f49e162] [cursor=pointer]:
+        - /url: /Users/user/Desktop/pet-next/libs/components/Footer.tsx
+        - code [ref=f49e163]: libs/components/Footer.tsx
+    - listitem [ref=f49e164]:
+      - link [ref=f49e165] [cursor=pointer]:
+        - /url: /Users/user/Desktop/pet-next/libs/components/Top.tsx
+        - code [ref=f49e166]: libs/components/Top.tsx
+    - listitem [ref=f49e167]:
+      - link [ref=f49e168] [cursor=pointer]:
+        - /url: /Users/user/Desktop/pet-next/libs/i18n/locales/ko.ts
+        - code [ref=f49e169]: libs/i18n/locales/ko.ts
+    - listitem [ref=f49e170]:
+      - link [ref=f49e171] [cursor=pointer]:
+        - /url: /Users/user/Desktop/pet-next/libs/theme/colors.ts
+        - code [ref=f49e172]: libs/theme/colors.ts
+    - listitem [ref=f49e173]:
+      - link [ref=f49e174] [cursor=pointer]:
+        - /url: /Users/user/Desktop/pet-next/pages/account/join.tsx
+        - code [ref=f49e175]: pages/account/join.tsx
+    - listitem [ref=f49e176]:
+      - link [ref=f49e177] [cursor=pointer]:
+        - /url: /Users/user/Desktop/pet-next/pages/index.tsx
+        - code [ref=f49e178]: pages/index.tsx
+    - listitem [ref=f49e179]:
+      - link [ref=f49e180] [cursor=pointer]:
+        - /url: /Users/user/Desktop/pet-next/pages/product/detail.tsx
+        - code [ref=f49e181]: pages/product/detail.tsx
+    - listitem [ref=f49e182]:
+      - link [ref=f49e183] [cursor=pointer]:
+        - /url: /Users/user/Desktop/pet-next/scss/MaterialTheme/index.ts
+        - code [ref=f49e184]: scss/MaterialTheme/index.ts
+    - listitem [ref=f49e185]:
+      - link [ref=f49e186] [cursor=pointer]:
+        - /url: /Users/user/Desktop/pet-next/scss/README.md
+        - code [ref=f49e187]: scss/README.md
+    - listitem [ref=f49e188]:
+      - link [ref=f49e189] [cursor=pointer]:
+        - /url: /Users/user/Desktop/pet-next/scss/_reset.scss
+        - code [ref=f49e190]: scss/_reset.scss
+    - listitem [ref=f49e191]:
+      - link [ref=f49e192] [cursor=pointer]:
+        - /url: /Users/user/Desktop/pet-next/scss/app.scss
+        - code [ref=f49e193]: scss/app.scss
+    - listitem [ref=f49e194]:
+      - link [ref=f49e195] [cursor=pointer]:
+        - /url: /Users/user/Desktop/pet-next/scss/mobile/_homepage.scss
+        - code [ref=f49e196]: scss/mobile/_homepage.scss
+    - listitem [ref=f49e197]:
+      - link [ref=f49e198] [cursor=pointer]:
+        - /url: /Users/user/Desktop/pet-next/scss/mobile/main.scss
+        - code [ref=f49e199]: scss/mobile/main.scss
+    - listitem [ref=f49e200]:
+      - link [ref=f49e201] [cursor=pointer]:
+        - /url: /Users/user/Desktop/pet-next/scss/pc/_chat.scss
+        - code [ref=f49e202]: scss/pc/_chat.scss
+    - listitem [ref=f49e203]:
+      - link [ref=f49e204] [cursor=pointer]:
+        - /url: /Users/user/Desktop/pet-next/scss/pc/account/_join.scss
+        - code [ref=f49e205]: scss/pc/account/_join.scss
+    - listitem [ref=f49e206]:
+      - link [ref=f49e207] [cursor=pointer]:
+        - /url: /Users/user/Desktop/pet-next/scss/pc/admin/_layout.scss
+        - code [ref=f49e208]: scss/pc/admin/_layout.scss
+    - listitem [ref=f49e209]:
+      - link [ref=f49e210] [cursor=pointer]:
+        - /url: /Users/user/Desktop/pet-next/scss/pc/agent/_agent.scss
+        - code [ref=f49e211]: scss/pc/agent/_agent.scss
+    - listitem [ref=f49e212]:
+      - link [ref=f49e213] [cursor=pointer]:
+        - /url: /Users/user/Desktop/pet-next/scss/pc/cart/_cart.scss
+        - code [ref=f49e214]: scss/pc/cart/_cart.scss
+    - listitem [ref=f49e215]:
+      - link [ref=f49e216] [cursor=pointer]:
+        - /url: /Users/user/Desktop/pet-next/scss/pc/checkout/_checkout.scss
+        - code [ref=f49e217]: scss/pc/checkout/_checkout.scss
+    - listitem [ref=f49e218]:
+      - link [ref=f49e219] [cursor=pointer]:
+        - /url: /Users/user/Desktop/pet-next/scss/pc/cs/_cs.scss
+        - code [ref=f49e220]: scss/pc/cs/_cs.scss
+    - listitem [ref=f49e221]:
+      - link [ref=f49e222] [cursor=pointer]:
+        - /url: /Users/user/Desktop/pet-next/scss/pc/homepage/_about-petnest.scss
+        - code [ref=f49e223]: scss/pc/homepage/_about-petnest.scss
+    - listitem [ref=f49e224]:
+      - link [ref=f49e225] [cursor=pointer]:
+        - /url: /Users/user/Desktop/pet-next/scss/pc/homepage/_homepage.scss
+        - code [ref=f49e226]: scss/pc/homepage/_homepage.scss
+    - listitem [ref=f49e227]:
+      - link [ref=f49e228] [cursor=pointer]:
+        - /url: /Users/user/Desktop/pet-next/scss/pc/homepage/_pet-care-tips.scss
+        - code [ref=f49e229]: scss/pc/homepage/_pet-care-tips.scss
+    - listitem [ref=f49e230]:
+      - link [ref=f49e231] [cursor=pointer]:
+        - /url: /Users/user/Desktop/pet-next/scss/pc/homepage/_services.scss
+        - code [ref=f49e232]: scss/pc/homepage/_services.scss
+    - listitem [ref=f49e233]:
+      - link [ref=f49e234] [cursor=pointer]:
+        - /url: /Users/user/Desktop/pet-next/scss/pc/main.scss
+        - code [ref=f49e235]: scss/pc/main.scss
+    - listitem [ref=f49e236]:
+      - link [ref=f49e237] [cursor=pointer]:
+        - /url: /Users/user/Desktop/pet-next/scss/pc/mypage/_mypage.scss
+        - code [ref=f49e238]: scss/pc/mypage/_mypage.scss
+    - listitem [ref=f49e239]:
+      - link [ref=f49e240] [cursor=pointer]:
+        - /url: /Users/user/Desktop/pet-next/scss/pc/pet/_pet.scss
+        - code [ref=f49e241]: scss/pc/pet/_pet.scss
+    - listitem [ref=f49e242]:
+      - link [ref=f49e243] [cursor=pointer]:
+        - /url: /Users/user/Desktop/pet-next/scss/pc/product/_product.scss
+        - code [ref=f49e244]: scss/pc/product/_product.scss
+  - paragraph [ref=f49e245]: Yangi token/premium SCSS fayllari ham qo‘shilgan. Backend, AGENTS.md, dependency, commit/push/deploy o‘zgarmagan. Vizual baholar simulyatsion mijoz fikri; haqiqiy koreys mijozlari tekshiruvi emas.

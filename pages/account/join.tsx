@@ -238,6 +238,7 @@ const Join: NextPage = () => {
 								title={t('auth.socialUnavailable', { provider: 'Google' })}
 							>
 								<Box component="img" src="/icons/google.svg" alt="" width={24} height={24} />
+								<span>{t('auth.socialUnavailable', { provider: 'Google' })}</span>
 							</Button>
 							<Button
 								type="button"
@@ -248,6 +249,7 @@ const Join: NextPage = () => {
 								title={t('auth.socialUnavailable', { provider: 'KakaoTalk' })}
 							>
 								<Box component="img" src="/icons/kakaotalk.svg" alt="" width={28} height={28} />
+								<span>{t('auth.socialUnavailable', { provider: 'KakaoTalk' })}</span>
 							</Button>
 							<Button
 								type="button"
@@ -257,6 +259,7 @@ const Join: NextPage = () => {
 								title={t('auth.socialUnavailable', { provider: 'Apple' })}
 							>
 								<AppleIcon aria-hidden="true" />
+								<span>{t('auth.socialUnavailable', { provider: 'Apple' })}</span>
 							</Button>
 						</Stack>
 					</Stack>

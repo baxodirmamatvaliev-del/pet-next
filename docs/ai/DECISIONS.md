@@ -152,3 +152,8 @@ The user authorized replacing only NotificationBell's popover with the supplied 
 ## 2026-11-30 — AI-generated Hero asset for all environments
 
 The user identified the new silver tabby PNG as their AI-generated asset and authorized its inclusion in Git and Docker production builds at `public/img/hero-cat.png`. It replaces the earlier Nicepage photograph/preview asset; the earlier pending-permission restrictions above concern the replaced asset and no longer apply to the Hero. Preserve the supplied bytes without re-encoding. Hero uses `/img/hero-cat.png` in every environment, without development/hostname gates or a separate production background. Git/Docker exclusions are removed; the existing Dockerfile copies `public/` into the runtime image. This records user-supplied provenance and authorization, not an independent legal certification. No commit, push or deployment is authorized.
+
+
+## 2026-12-06 — Premium storefront design system
+
+User authorized the comprehensive premium redesign. Existing warm orange branding, artwork and animation implementations are retained. New SCSS design tokens centralize Korean system typography, spacing, radii and shadows; existing semantic colors remain shared with MUI. Canvas is now #FAF7F2 and muted surface #F3EDE5, with orange accents unchanged. Desktop/mobile premium partials remain inside scss and load after domain styles. Header search uses the existing route handler; bestseller and service information move immediately after Hero. Footer adds existing help destinations. Product detail delivery/return text reuses existing seller-inquiry wording rather than unsupported fixed guarantees. No API, auth, backend, dependencies or routing architecture changes.

@@ -1,0 +1,55 @@
+yarn run v1.22.22
+warning Skipping preferred cache folder "/Users/user/Library/Caches/Yarn" because it is not writable.
+warning Selected the next writable cache folder in the list, will be "/var/folders/d5/g9bggydd24d5pkd8nx28n1lc0000gn/T/.yarn-cache-501".
+$ next build --webpack
+warning Cannot find a suitable global folder. Tried these: "/usr/local, /Users/user/.yarn"
+▲ Next.js 16.3.8 (webpack)
+- Environments: .env.production
+✓ Running next.config.ts took 93ms
+
+  Running TypeScript ...
+  Finished TypeScript in 17.8s ...
+  Creating an optimized production build ...
+✓ Compiled successfully in 12.2s
+  Collecting page data using 9 workers ...
+  Generating static pages using 9 workers (0/104) ...
+  Generating static pages using 9 workers (26/104) 
+  Generating static pages using 9 workers (52/104) 
+  Generating static pages using 9 workers (78/104) 
+✓ Generating static pages using 9 workers (104/104) in 2.5s
+  Finalizing page optimization ...
+  Collecting build traces ...
+
+Route (pages)
+┌ ○ /
+├ ○ /_admin
+├ ○ /_admin/comments
+├ ○ /_admin/inquiries
+├ ○ /_admin/orders
+├ ○ /_admin/overview
+├ ○ /_admin/pets
+├ ○ /_admin/products
+├ ○ /_admin/users
+├   /_app
+├ ○ /404
+├ ○ /account/join
+├ ƒ /agent
+├ ○ /cart
+├ ○ /checkout
+├ ○ /cs
+├ ○ /member/detail
+├ ○ /mypage
+├ ○ /order/detail
+├ ○ /pet
+├ ○ /pet/create
+├ ○ /pet/detail
+├ ○ /pet/edit
+├ ○ /product
+├ ○ /product/create
+├ ○ /product/detail
+└ ○ /product/edit
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+Done in 75.37s.

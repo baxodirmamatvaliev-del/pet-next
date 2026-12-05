@@ -35,7 +35,7 @@ export const createAppTheme = (t: ReturnType<typeof useTranslation>['t']) => cre
 		dark: { palette: palette(darkColors) },
 	},
 	typography: {
-		fontFamily: 'Arial, Helvetica, sans-serif',
+		fontFamily: '"Apple SD Gothic Neo", "Malgun Gothic", Arial, sans-serif',
 	},
 	components: {
 		// Sahifalash va yulduzli bahoning screen reader matnlari ham joriy tilda.

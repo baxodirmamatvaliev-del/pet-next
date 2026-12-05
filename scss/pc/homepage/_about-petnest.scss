@@ -17,7 +17,7 @@
 		align-items: center;
 		gap: 12px;
 		margin: 0 0 28px;
-		font-family: Georgia, 'Times New Roman', serif;
+		font-family: var(--pet-font-heading);
 		font-size: clamp(30px, 3vw, 40px);
 		font-weight: 500;
 		line-height: 1.25;
