@@ -281,3 +281,20 @@ Final recheck: all ten authenticated 768px fixture cases (five screens × light/
 Changed the account social options to one full-width grid row per provider and content-sized button heights (minimum 52px). Labels wrap within the available width; provider icons do not shrink. Removed the conflicting low-specificity social layout from the premium partial. No auth handlers or translations changed.
 
 Verification: yarn typecheck and git diff --check passed. Playwright measured all 36 labels inside their button rectangles across KO/EN/UZ/RU at 390/768/1440px; document overflow was zero in all 12 cases. Screenshots: output/playwright/social-fix-{390,768,1440}.png. Backend was unavailable; no login submission or build performed.
+
+## 2026-12-06 — Premium dark-mode redesign
+
+Updated only the shared dark palette and a dark-scoped SCSS integration layer. Charcoal surfaces, warm orange controls, readable text, stronger input boundaries, semantic status colors and restrained panel shadows now propagate through storefront, account, product/pet/community cards, help, profile, checkout, portals and admin styling. Refined header/navigation, chat contrast and checkout form surfaces without changing artwork, wave geometry, animation code, layouts, translations, business logic or light tokens. Source changes: `libs/theme/colors.ts`, `scss/pc/main.scss`, `scss/pc/shared/_dark.scss`; supporting stylesheet/design documentation updated.
+
+Verification actually executed:
+
+- `yarn typecheck`, targeted `yarn lint libs/theme/colors.ts`, `yarn test` (32/32), and `git diff --check` passed. SCSS compiled in the local Webpack development server. No production build or deployment was performed.
+- Task-start and after screenshots: homepage, catalog, account and help at 390/768/1440px in light/dark (24 cases each). All 12 light cases retained identical sampled computed colors, borders, font sizes and heights. This is sampled style comparison, not a pixel-perfect certification of animation/video frames.
+- Browser-only, explicitly synthetic read fixtures: catalog, product detail, pet detail, cart, checkout and profile at 390/768/1024/1440px in dark mode (24 cases). All reported zero horizontal document overflow and the expected dark theme. Mutation writes were disabled; no purchase/payment/account submission occurred.
+- KO/EN/UZ/RU account/help at 390/1440px: all 16 dark cases reported zero overflow. Additional favorites/orders/my-pets empty states and pet-create form were visited with fixtures; product-create correctly retained the role gate. Guest route screenshots cover 27 route/state entries, including missing-ID and authentication/admin gates; populated restricted editors and admin data were not verified.
+- Opened language dropdown, care dialog, chat, mobile drawer and empty notification panel. Verified dialog/drawer #1E1E1E surface and #F5F5F5 text, semantic info-alert #1C2934/#A6C6DF, keyboard-visible skip-link outline and Enter focus transfer to `#main`.
+- Flat token contrast calculations are saved in `contrast.json`; primary/card text 15.29:1, secondary/card 6.61:1, CTA 8.79:1 and control outlines/card 3.37:1. These do not certify every rendered state.
+
+Evidence: [Uzbek report with before/after and fixture labels](../../output/playwright/dark-redesign/report.html). Screenshots/logs remain in `output/playwright/dark-redesign/`.
+
+Limits: local backend/Socket.IO/public chat connections were unavailable, so live commerce and notification delivery remain unverified. Development-only recoverable hydration overlays were observed around the unchanged dynamic footer and missing-ID order detail during repeated navigation; reloading cleared the pet form overlay. No claim is made that those existing rendering paths are fixed. Member detail was rechecked with the existing `id` query key and synthetic data; it reported zero overflow at 1440px. Simulated Korean customer judgments are design interpretations, not real customer research. No component logic, MyPetCard, backend, dependencies, AGENTS.md, commits, push or deployment changed.

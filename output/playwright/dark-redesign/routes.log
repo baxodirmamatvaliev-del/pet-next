@@ -1,0 +1,5 @@
+### Error
+page.goto: net::ERR_ABORTED at http://localhost:3000/ko/_admin/inquiries
+Call log:
+[2m  - navigating to "http://localhost:3000/ko/_admin/inquiries", waiting until "load"[22m
+

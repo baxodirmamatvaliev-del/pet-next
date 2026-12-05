@@ -1,0 +1,12 @@
+### Result
+{"url":"http://localhost:3000/ko/member/detail?id=fixture-member","text":"커뮤니티 / TEST FIXTURE\n\nTEST FIXTURE\n\nSynthetic browser fixture\n\n팔로워: 0\n팔로잉: 0\n반려동물 게시글\n팔로워\n팔로잉\n반려동물 게시글 (1)\n입양\nTEST FIXTURE\n\nTest\n\n무료 입양\n\n[TEST FIXTURE] A new friend\n\n서울\n\n알 수 없음 · 12개월\n\n0\n\n0\n\nTEST FIXTURE","overflow":0}
+### Ran Playwright code
+```js
+await (async page => {await page.waitForTimeout(1200);await page.screenshot({path:"output/playwright/dark-redesign/member-detail-fixture.png"});return {url:page.url(),text:(await page.locator("main").innerText()).slice(0,300),overflow:await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)};})(page);
+```
+### Page
+- Page URL: http://localhost:3000/ko/member/detail?id=fixture-member
+- Page Title: TEST FIXTURE | PetNest Korea
+- Console: 6 errors, 1 warnings
+### Events
+- New console entries: .playwright-cli/console-2026-12-05T19-02-23-402Z.log#L3-L10

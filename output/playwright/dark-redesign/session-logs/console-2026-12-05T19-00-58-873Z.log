@@ -1,0 +1,34 @@
+[      42ms] [LOG] [Fast Refresh] rebuilding @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[     402ms] [LOG] [Fast Refresh] done in 360ms @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[    1100ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ webpack-internal:///(pages-dir-browser)/./node_modules/react-dom/cjs/react-dom-client.development.js:28005
+[    1278ms] [LOG] [HMR] connected @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[    1580ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=s31quip4:1
+[    1580ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=s31qz1cm:1
+[    1580ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[    2337ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=s32c78fp:1
+[    2584ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[    4587ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[    4890ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=s34b4qwc:1
+[    7217ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=s363qqqp:1
+[    8590ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[   11305ms] [LOG] Download the Apollo DevTools for a better development experience: %s https://chrome.google.com/webstore/detail/apollo-client-developer-t/jdkknkkbebbapilgoeccciglkfbmbnfm @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[   12220ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=s39yrrjv:1
+[   16594ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[   17226ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=s3dtr9qm:1
+[   22230ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=s3hosno4:1
+[   27235ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=s3ljsaur:1
+[   31602ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[   32241ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=s3peugw3:1
+[   37246ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=s3t9vg0e:1
+[   42252ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=s3x4x6rc:1
+[   46606ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[   47258ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=s40zzphr:1
+[   52262ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=s44v02g9:1
+[   57267ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=s48q0cxk:1
+[   61616ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[   62287ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=s4cl2mr7:1
+[   67293ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=s4ggha83:1
+[   72297ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=s4kbizii:1
+[   76628ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[   77302ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=s4o6jnlz:1
+[   82308ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=s4s1ls15:1

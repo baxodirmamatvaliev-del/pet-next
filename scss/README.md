@@ -18,3 +18,5 @@ Theme colors belong in the existing semantic CSS variables. Component-specific a
 Follow [AGENTS.md Strict SCSS Architecture](../AGENTS.md#strict-scss-architecture): application SCSS/CSS belongs under `scss/`. Do not create stylesheets in routes or component folders. Load homepage partials once with `@use` through the desktop/mobile entry points and keep section/animation names scoped.
 
 Premium storefront: `_design-tokens.scss` loads before the reset; `pc/shared/_premium.scss` and `mobile/_premium.scss` apply the unified storefront typography, controls and surfaces after existing domain styles. Shared light/dark colors remain in `libs/theme/colors.ts`.
+
+Dark refinements: `pc/shared/_dark.scss` loads after the desktop premium layer and scopes every rule under `[data-mui-color-scheme='dark']`. It covers shared surfaces, MUI portals, outlined inputs, semantic alerts, chat, checkout and admin navigation. It contains no layout breakpoint changes; existing mobile overrides remain authoritative. Palette HEX values stay in `darkColors`, shared by SCSS variables and MUI. Preserve light tokens and artwork/animation implementations when extending this layer.

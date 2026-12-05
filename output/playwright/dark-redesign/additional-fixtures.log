@@ -1,0 +1,12 @@
+### Result
+[{"name":"favorites","url":"http://localhost:3000/ko/mypage?category=myFavorites","overflow":0,"text":"TEST FIXTURE\n\n일반 회원\n\n내 계정\n\n내 프로필\n내 찜 목록\n내 팔로워\n내 팔로잉\n최근 본 항목\n내 게시글\n내 반려동물 게시글\n쇼핑\n내 주문\n장바구니\n로그아웃\n내 찜 목록\n\n찜한 상품과 반려동물 게시글입니다.\n\n상품\n반려동물 게시글\n아직 찜"},{"name":"orders","url":"http://localhost:3000/ko/mypage?category=myOrders","overflow":0,"text":"TEST FIXTURE\n\n일반 회원\n\n내 계정\n\n내 프로필\n내 찜 목록\n내 팔로워\n내 팔로잉\n최근 본 항목\n내 게시글\n내 반려동물 게시글\n쇼핑\n내 주문\n장바구니\n로그아웃\n내 주문\n\n모든 PetNest 주문을 확인하고 관리하세요.\n\n전체\n대기 중\n데모 "},{"name":"my-pets","url":"http://localhost:3000/ko/mypage?category=myPets","overflow":0,"text":"TEST FIXTURE\n\n일반 회원\n\n내 계정\n\n내 프로필\n내 찜 목록\n내 팔로워\n내 팔로잉\n최근 본 항목\n내 게시글\n내 반려동물 게시글\n쇼핑\n내 주문\n장바구니\n로그아웃\n내 반려동물 게시글\n\n입양 및 분양 게시글을 관리하세요.\n\n게시글 작성\n모든 게시"},{"name":"create-pet","url":"http://localhost:3000/ko/pet/create","overflow":0,"text":"커뮤니티\n\n반려동물 게시글 작성\n\n새로운 반려동물을 맞이하려는 사람들에게 소개해 주세요.\n\n반려동물 정보\n반려동물 종류\n강아지\n반려동물 종류\n게시글 유형\n입양\n게시글 유형\n반려동물 이름 *\n반려동물 이름 *\n게시글 제목 *\n게시글 제목 *\n품종 (선택"},{"name":"create-product","url":"http://localhost:3000/ko/product/create","overflow":0,"text":"상품 등록\n\nPetNest 카탈로그에 상품을 등록하세요.\n\n관리자 또는 판매자만 상품을 관리할 수 있습니다."},{"name":"member-detail","url":"http://localhost:3000/ko/member/detail?memberId=fixture-member","overflow":0,"text":"본문으로 건너뛰기\nPetNest\nKOREA\n전체 상품\n신상품\n베스트 상품\n커뮤니티\n고객센터\n🇰🇷\n​\n0\n찜 목록\n마이페이지\n장바구니\n1\n배송 안내\n교환·반품 문의\n고객센터\n\nPetNest Korea\n\n반려동물이 좋아하는 모든 것. 반려동물과 가족이"}]
+### Ran Playwright code
+```js
+await (async page => {const out=[]; await page.setViewportSize({width:1440,height:1000}); for(const [name,path] of [["favorites","/mypage?category=myFavorites"],["orders","/mypage?category=myOrders"],["my-pets","/mypage?category=myPets"],["create-pet","/pet/create"],["create-product","/product/create"],["member-detail","/member/detail?memberId=fixture-member"]]) {await page.goto("http://localhost:3000/ko"+path);await page.waitForTimeout(1200);await page.screenshot({path:"output/playwright/dark-redesign/"+name+"-fixture.png"});out.push({name,url:page.url(),overflow:await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),text:(await page.locator("main").innerText().catch(()=>page.locator("body").innerText())).slice(0,140)});}return out;})(page);
+```
+### Page
+- Page URL: http://localhost:3000/ko/member/detail?memberId=fixture-member
+- Page Title: 상품 상세 | PetNest Korea
+- Console: 16 errors, 0 warnings
+### Events
+- New console entries: .playwright-cli/console-2026-12-05T18-55-28-817Z.log#L305-L431

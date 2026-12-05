@@ -1,0 +1,246 @@
+// Dark-only refinements. Palette values remain in libs/theme/colors.ts.
+[data-mui-color-scheme='dark'] {
+	--pet-shadow-panel: 0 8px 24px rgb(0 0 0 / 24%);
+
+	.site-header {
+		background: var(--pet-surface-muted);
+		border-bottom: 1px solid var(--pet-border);
+	}
+
+	.brand,
+	.brand--footer,
+	.header-actions,
+	.header-actions a {
+		color: var(--pet-ink);
+	}
+
+	.storefront-search {
+		background: var(--pet-surface);
+	}
+
+	.agent-card .agent-card__contact:hover,
+	.admin-page .MuiPagination-root .MuiPaginationItem-root.Mui-selected:hover {
+		background: var(--pet-primary-hover);
+		color: var(--pet-on-dark);
+	}
+
+	[data-tone='dark'] {
+		--n-tint: var(--pet-surface);
+		--n-rim: var(--pet-border);
+
+		[class*='nimbus-glass'] {
+			box-shadow: inset 0 0 0 1px var(--pet-border);
+		}
+	}
+
+	.home-page .home-hero {
+		--hero-scrim: 78%;
+		--hero-mid: 60%;
+		--hero-top: 55%;
+	}
+
+	.product-card__favorite,
+	.pet-care-tips__card,
+	.pet-care-tips__card:hover,
+	.petnest-services__card,
+	.join-page .join-card {
+		box-shadow: none;
+	}
+
+	.MuiMenu-paper,
+	.MuiPopover-paper,
+	.MuiDialog-paper,
+	.MuiDrawer-paper,
+	.MuiAutocomplete-paper {
+		border: 1px solid var(--pet-border);
+		background: var(--pet-surface);
+		color: var(--pet-ink);
+		box-shadow: var(--pet-shadow-panel);
+	}
+
+	.MuiOutlinedInput-root {
+		background: var(--pet-surface-muted);
+		color: var(--pet-ink);
+
+		.MuiOutlinedInput-notchedOutline {
+			border-color: var(--pet-border-strong);
+		}
+
+		&:hover .MuiOutlinedInput-notchedOutline {
+			border-color: var(--pet-muted);
+		}
+
+		&.Mui-focused .MuiOutlinedInput-notchedOutline {
+			border-color: var(--pet-primary);
+		}
+
+		&.Mui-error .MuiOutlinedInput-notchedOutline {
+			border-color: var(--pet-error-text);
+		}
+	}
+
+	.MuiInputBase-input::placeholder,
+	.storefront-search input::placeholder {
+		color: var(--pet-muted);
+		opacity: 1;
+	}
+
+	.MuiInputLabel-root,
+	.MuiFormLabel-root {
+		color: var(--pet-muted);
+
+		&.Mui-focused {
+			color: var(--pet-primary);
+		}
+
+		&.Mui-error {
+			color: var(--pet-error-text);
+		}
+	}
+
+	.MuiMenuItem-root:hover,
+	.MuiMenuItem-root.Mui-focusVisible,
+	.MuiListItemButton-root:hover,
+	.notification-panel .notification-panel__item:hover {
+		background: var(--pet-sage);
+	}
+
+	.notification-panel.MuiPaper-root {
+		box-shadow: var(--pet-shadow-panel);
+	}
+
+	:is(#pc-wrap, #mobile-wrap) .chatting {
+		.chat-button,
+		.send-msg-btn,
+		.msg-right {
+			color: var(--pet-on-dark);
+			box-shadow: none;
+		}
+
+		.chat-launcher-dot {
+			background: var(--pet-ink);
+		}
+
+		.chat-frame {
+			box-shadow: var(--pet-shadow-panel);
+		}
+	}
+
+	.checkout-page .checkout-section {
+		--p-tint: var(--pet-surface);
+		--p-fg: var(--pet-ink);
+		--p-soft: var(--pet-muted);
+		--p-line: var(--pet-border);
+
+		.checkout-section__title > span {
+			color: var(--pet-on-dark);
+		}
+
+		.checkout-fields .MuiOutlinedInput-root {
+			fieldset {
+				border-color: var(--pet-border-strong);
+			}
+
+			&.Mui-focused fieldset {
+				border-color: var(--pet-primary);
+				box-shadow: none;
+			}
+
+			&.Mui-error fieldset {
+				border-color: var(--pet-error-text);
+			}
+		}
+
+		.lc-glass {
+			background: var(--pet-surface);
+			box-shadow: inset 0 0 0 1px var(--pet-border);
+		}
+
+		.lc-box {
+			background: var(--pet-surface-muted);
+			box-shadow: inset 0 0 0 1px var(--pet-border-strong);
+
+			&[data-invalid='true'] {
+				box-shadow: inset 0 0 0 1.5px var(--pet-error-text);
+			}
+		}
+
+		.lc-pay {
+			background: var(--pet-primary-fill);
+			color: var(--pet-on-dark);
+			border-color: transparent;
+			box-shadow: none;
+
+			&:hover {
+				background: var(--pet-primary-hover);
+			}
+		}
+
+		.lc-error {
+			color: var(--pet-error-text);
+		}
+	}
+
+	.admin-page {
+		background: var(--pet-canvas);
+
+		.admin-page__sidebar {
+			background: var(--pet-surface-muted);
+			border-right: 1px solid var(--pet-border);
+			box-shadow: none;
+		}
+
+		.admin-page__brand,
+		.admin-page__member,
+		.admin-menu .MuiListItemButton-root,
+		.admin-page__sidebar-bottom > .MuiButton-root {
+			color: var(--pet-ink);
+		}
+
+		.admin-page__brand span,
+		.admin-page__menu-label,
+		.admin-page__member p {
+			color: var(--pet-muted);
+		}
+
+		.admin-page__member {
+			border-color: var(--pet-border);
+			background: var(--pet-surface);
+		}
+
+		.admin-page__sidebar-bottom > .MuiButton-root:hover {
+			background: var(--pet-sage);
+			color: var(--pet-ink);
+		}
+
+		.admin-page__brand > svg {
+			background: var(--pet-sage);
+			color: var(--pet-primary);
+		}
+
+		.admin-menu .MuiListItemButton-root {
+			&:hover {
+				background: var(--pet-sage);
+				color: var(--pet-ink);
+			}
+
+			&.Mui-selected {
+				background: var(--pet-accent-bg);
+				color: var(--pet-primary);
+				border-color: var(--pet-border);
+				box-shadow: none;
+			}
+		}
+	}
+
+	@each $status, $variant in (success: Success, warning: Warning, error: Error, info: Info) {
+		.MuiAlert-standard#{$variant} {
+			background: var(--pet-#{$status}-bg);
+			color: var(--pet-#{$status}-text);
+
+			.MuiAlert-icon {
+				color: inherit;
+			}
+		}
+	}
+}

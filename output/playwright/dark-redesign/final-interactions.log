@@ -1,0 +1,12 @@
+### Result
+[{"focus":{"tag":"A","text":"본문으로 건너뛰기","outline":"rgb(245, 158, 66) solid 2px"}},{"skipTarget":"main"},{"alert":{"classes":"MuiPaper-root MuiPaper-elevation MuiPaper-rounded MuiPaper-elevation0 MuiAlert-root MuiAlert-colorInfo MuiAlert-standardInfo MuiAlert-standard css-1qhana0-MuiPaper-root-MuiAlert-root","bg":"rgb(28, 41, 52)","color":"rgb(166, 198, 223)"}}]
+### Ran Playwright code
+```js
+await (async page => {const out=[];await page.goto("http://localhost:3000/ko",{waitUntil:"domcontentloaded"});for(const width of [390,768,1440]){await page.setViewportSize({width,height:1000});await page.waitForTimeout(1200);await page.screenshot({path:"output/playwright/dark-redesign/after-dark-home-"+width+".png"});}await page.keyboard.press("Tab");out.push({focus:await page.evaluate(()=>({tag:document.activeElement.tagName,text:document.activeElement.textContent.slice(0,60),outline:getComputedStyle(document.activeElement).outline}))});await page.keyboard.press("Enter");out.push({skipTarget:await page.evaluate(()=>document.activeElement.id)});await page.getByRole("combobox",{name:"언어",exact:true}).click();await page.waitForTimeout(450);await page.screenshot({path:"output/playwright/dark-redesign/language-menu.png"});await page.keyboard.press("Escape");await page.getByRole("button",{name:"강아지 산책: 자세히 보기"}).click();await page.waitForTimeout(450);await page.screenshot({path:"output/playwright/dark-redesign/care-dialog.png"});await page.keyboard.press("Escape");await page.goto("http://localhost:3000/ko/_admin/inquiries",{waitUntil:"domcontentloaded"});await page.waitForTimeout(600);out.push({alert:await page.locator(".MuiAlert-root").evaluate(e=>({classes:e.className,bg:getComputedStyle(e).backgroundColor,color:getComputedStyle(e).color}))});await page.screenshot({path:"output/playwright/dark-redesign/route-25.png"});return out;})(page);
+```
+### Page
+- Page URL: http://localhost:3000/ko/_admin/inquiries
+- Page Title: 관리자 | PetNest Korea
+- Console: 1 errors, 0 warnings
+### Events
+- New console entries: .playwright-cli/console-2026-12-05T18-48-43-500Z.log#L826-L847

@@ -1,0 +1,12 @@
+### Result
+[{"locale":"en","name":"account","width":390,"theme":"dark","overflow":0},{"locale":"en","name":"support","width":390,"theme":"dark","overflow":0},{"locale":"uz","name":"account","width":390,"theme":"dark","overflow":0},{"locale":"uz","name":"support","width":390,"theme":"dark","overflow":0},{"locale":"ko","name":"account","width":390,"theme":"dark","overflow":0},{"locale":"ko","name":"support","width":390,"theme":"dark","overflow":0},{"locale":"ru","name":"account","width":390,"theme":"dark","overflow":0},{"locale":"ru","name":"support","width":390,"theme":"dark","overflow":0},{"locale":"en","name":"account","width":1440,"theme":"dark","overflow":0},{"locale":"en","name":"support","width":1440,"theme":"dark","overflow":0},{"locale":"uz","name":"account","width":1440,"theme":"dark","overflow":0},{"locale":"uz","name":"support","width":1440,"theme":"dark","overflow":0},{"locale":"ko","name":"account","width":1440,"theme":"dark","overflow":0},{"locale":"ko","name":"support","width":1440,"theme":"dark","overflow":0},{"locale":"ru","name":"account","width":1440,"theme":"dark","overflow":0},{"locale":"ru","name":"support","width":1440,"theme":"dark","overflow":0}]
+### Ran Playwright code
+```js
+await (async page => {const out=[];for(const width of [390,1440]){await page.setViewportSize({width,height:1000});for(const locale of ["en","uz","ko","ru"]){for(const [name,path] of [["account","/account/join"],["support","/cs"]]){await page.goto("http://localhost:3000/"+locale+path);await page.waitForTimeout(1000);await page.screenshot({path:"output/playwright/dark-redesign/"+locale+"-"+name+"-"+width+".png"});out.push({locale,name,width,theme:await page.locator("html").getAttribute("data-mui-color-scheme"),overflow:await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)});}}} return out;})(page);
+```
+### Page
+- Page URL: http://localhost:3000/ru/cs
+- Page Title: Центр помощи | PetNest Korea
+- Console: 3 errors, 0 warnings
+### Events
+- New console entries: .playwright-cli/console-2026-12-05T18-48-43-500Z.log#L738-L825

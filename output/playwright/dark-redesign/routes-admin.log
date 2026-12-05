@@ -1,0 +1,12 @@
+### Result
+[{"path":"/_admin/inquiries","url":"http://localhost:3000/ko/_admin/inquiries","text":"🇰🇷\n​\n계속하려면 관리자 계정으로 로그인하세요.\n로그인"},{"path":"/_admin/comments","url":"http://localhost:3000/ko/_admin/comments","text":"🇰🇷\n​\n계속하려면 관리자 계정으로 로그인하세요.\n로그인"}]
+### Ran Playwright code
+```js
+await (async page => { const out=[]; for (const [i,path] of [[25,"/_admin/inquiries"],[26,"/_admin/comments"]]) {try {await page.goto("http://localhost:3000/ko"+path,{waitUntil:"domcontentloaded"});} catch(e) {out.push({path,navigation:e.message.split("\n")[0]});} await page.waitForTimeout(1200);await page.screenshot({path:"output/playwright/dark-redesign/route-"+i+".png"});out.push({path,url:page.url(),text:(await page.locator("main").innerText().catch(()=>page.locator("body").innerText())).slice(0,350)});} return out; })(page);
+```
+### Page
+- Page URL: http://localhost:3000/ko/_admin/comments
+- Page Title: 관리자 | PetNest Korea
+- Console: 1 errors, 0 warnings
+### Events
+- New console entries: .playwright-cli/console-2026-12-05T18-48-43-500Z.log#L528-L537

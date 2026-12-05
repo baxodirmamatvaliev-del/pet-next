@@ -1,0 +1,449 @@
+[     545ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ webpack-internal:///(pages-dir-browser)/./node_modules/react-dom/cjs/react-dom-client.development.js:28005
+[     693ms] [LOG] [HMR] connected @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[    1086ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rvyoy4hu:1
+[    1086ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rvyp0ep1:1
+[    1087ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[    1668ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rvz5bnv7:1
+[    2098ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[    4043ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rw0zarps:1
+[    4103ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[    7858ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rw3x71qf:1
+[    8107ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[   10727ms] [LOG] Download the Apollo DevTools for a better development experience: %s https://chrome.google.com/webstore/detail/apollo-client-developer-t/jdkknkkbebbapilgoeccciglkfbmbnfm @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[   12864ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rw7sd4qs:1
+[   16112ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[   17869ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rwbnev0h:1
+[   22875ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rwfigjty:1
+[   27881ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rwjdj1w0:1
+[   31122ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[   32888ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rwn8kh96:1
+[   37894ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rwr3nxmj:1
+[   42900ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rwuypr98:1
+[   46132ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[   47905ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rwytqhd9:1
+[   52911ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rx2orj5y:1
+[   57920ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rx6jucx9:1
+[   61144ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[   62925ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rxaey5g8:1
+[   67930ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rxe9zc03:1
+[   68254ms] [LOG] [Fast Refresh] rebuilding @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[   69663ms] [LOG] [Fast Refresh] done in 1410ms @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[   72944ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rxi53z3r:1
+[   76161ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[   77948ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rxm0au3x:1
+[   82954ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rxpva5d0:1
+[   86168ms] [LOG] [Fast Refresh] rebuilding @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[   86498ms] [LOG] [Fast Refresh] done in 330ms @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[   87958ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rxtqdk5m:1
+[   88570ms] [LOG] [Fast Refresh] rebuilding @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[   90648ms] [LOG] [Fast Refresh] done in 2078ms @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[   91190ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[   92971ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rxxldq8w:1
+[   97980ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=ry1gnfae:1
+[  103005ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=ry5bvb25:1
+[  104037ms] [LOG] [Fast Refresh] rebuilding @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  104124ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=ry5vy3so:1
+[  104124ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=ry5w4a04:1
+[  104288ms] [LOG] [Fast Refresh] done in 251ms @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  106478ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ webpack-internal:///(pages-dir-browser)/./node_modules/react-dom/cjs/react-dom-client.development.js:28005
+[  106766ms] [LOG] [HMR] connected @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  107349ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  107350ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=ry8oo1tz:1
+[  107350ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=ry8ose55:1
+[  107458ms] [WARNING] Image with src "http://localhost:3002/img/products/cotton-rope-toy.png" was detected as the Largest Contentful Paint (LCP). Please add the `loading="eager"` property if this image is above the fold.
+Read more: https://nextjs.org/docs/app/api-reference/components/image#loading @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  108361ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  108636ms] [LOG] [Fast Refresh] rebuilding @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  108721ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=ry9r4v63:1
+[  110096ms] [LOG] [Fast Refresh] done in 1459ms @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  110104ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=ryatijwk:1
+[  110371ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  111015ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ webpack-internal:///(pages-dir-browser)/./node_modules/react-dom/cjs/react-dom-client.development.js:28005
+[  111236ms] [LOG] [HMR] connected @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  111697ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=ryc13r5x:1
+[  111698ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=ryc1ajtf:1
+[  111703ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  111953ms] [WARNING] Image with src "http://localhost:3002/img/products/cotton-rope-toy.png" was detected as the Largest Contentful Paint (LCP). Please add the `loading="eager"` property if this image is above the fold.
+Read more: https://nextjs.org/docs/app/api-reference/components/image#loading @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  112717ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  113193ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=ryd79pm7:1
+[  113239ms] [LOG] [Fast Refresh] rebuilding @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  114735ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  115076ms] [LOG] [Fast Refresh] rebuilding @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  115770ms] [LOG] [Fast Refresh] done in 695ms @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  115933ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=ryfb9enn:1
+[  118761ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  119795ms] [LOG] [Fast Refresh] rebuilding @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  119924ms] [LOG] [Fast Refresh] done in 129ms @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  120221ms] [LOG] [Fast Refresh] rebuilding @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  120306ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=ryiowe0z:1
+[  121271ms] [LOG] Download the Apollo DevTools for a better development experience: %s https://chrome.google.com/webstore/detail/apollo-client-developer-t/jdkknkkbebbapilgoeccciglkfbmbnfm @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  124018ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ webpack-internal:///(pages-dir-browser)/./node_modules/react-dom/cjs/react-dom-client.development.js:28005
+[  124224ms] [LOG] [HMR] connected @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  125771ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  125773ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rymw8rig:1
+[  125774ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rymw27jd:1
+[  126324ms] [WARNING] Image with src "http://localhost:3002/img/pet-care/daily-walk.jpg" was detected as the Largest Contentful Paint (LCP). Please add the `loading="eager"` property if this image is above the fold.
+Read more: https://nextjs.org/docs/app/api-reference/components/image#loading @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  126777ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  127155ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rynz40lr:1
+[  131642ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ webpack-internal:///(pages-dir-browser)/./node_modules/react-dom/cjs/react-dom-client.development.js:28005
+[  131783ms] [LOG] [HMR] connected @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  132240ms] [LOG] [Fast Refresh] done in 1796497061057ms @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  133330ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  133334ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rysq4kky:1
+[  133335ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rysqcqfx:1
+[  134339ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  136026ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ webpack-internal:///(pages-dir-browser)/./node_modules/react-dom/cjs/react-dom-client.development.js:28005
+[  136220ms] [LOG] [HMR] connected @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  136985ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  137005ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=ryvjpdyw:1
+[  137006ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=ryvjucjl:1
+[  137990ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  138171ms] [LOG] [Fast Refresh] rebuilding @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  138489ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rywpt8v2:1
+[  140002ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  141006ms] [LOG] [Fast Refresh] rebuilding @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  141046ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=ryyp08do:1
+[  141053ms] [LOG] [Fast Refresh] done in 47ms @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  142509ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ webpack-internal:///(pages-dir-browser)/./node_modules/react-dom/cjs/react-dom-client.development.js:28005
+[  142822ms] [LOG] [HMR] connected @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  142945ms] Error: Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <DefaultPropsProvider value={{...}}>
+      <Head>
+      <CssBaseline>
+      <LayoutBasic>
+        <StorefrontLayout title="쇼핑 | PetNe...">
+          <Head>
+          <Grid id="pc-wrap" className="storefront...">
+            <MuiStack-root as="div" ownerState={{...}} ref={null} className="MuiStack-r..." id="pc-wrap" sx={{}}>
+              <Insertion>
+              <div className="MuiStack-r..." id="pc-wrap">
+                <a>
+                <Grid>
+                <Grid>
+                <Chat>
+                <Grid id="footer">
+                  <MuiStack-root as="div" ownerState={{...}} ref={null} className="MuiStack-root" id="footer" sx={{}}>
+                    <Insertion>
+                    <div className="MuiStack-r..." id="footer">
+                      <Footer>
+                        <nav>
+                        <LoadableComponent wordmark="PetNest" name="PetNest Korea" tagline="반려동물이 좋아하는..." ...>
+                          <FuzzyCritterFooter wordmark="PetNest" name="PetNest Korea" tagline="반려동물이 좋아하는..." ...>
++                           <footer ref={{current:null}} className="fcf-root">
+      ...
+
+    at throwOnHydrationMismatch (webpack-internal:///(pages-dir-browser)/./node_modules/react-dom/cjs/react-dom-client.development.js:5239:11)
+    at beginWork (webpack-internal:///(pages-dir-browser)/./node_modules/react-dom/cjs/react-dom-client.development.js:12028:17)
+    at runWithFiberInDEV (webpack-internal:///(pages-dir-browser)/./node_modules/react-dom/cjs/react-dom-client.development.js:872:30)
+    at performUnitOfWork (webpack-internal:///(pages-dir-browser)/./node_modules/react-dom/cjs/react-dom-client.development.js:17642:22)
+    at workLoopSync (webpack-internal:///(pages-dir-browser)/./node_modules/react-dom/cjs/react-dom-client.development.js:17470:41)
+    at renderRootSync (webpack-internal:///(pages-dir-browser)/./node_modules/react-dom/cjs/react-dom-client.development.js:17451:11)
+    at performWorkOnRoot (webpack-internal:///(pages-dir-browser)/./node_modules/react-dom/cjs/react-dom-client.development.js:16505:11)
+    at performWorkOnRootViaSchedulerTask (webpack-internal:///(pages-dir-browser)/./node_modules/react-dom/cjs/react-dom-client.development.js:18958:7)
+    at MessagePort.performWorkUntilDeadline (webpack-internal:///(pages-dir-browser)/./node_modules/scheduler/cjs/scheduler.development.js:45:48)
+[  143273ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rz0edwmq:1
+[  143273ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rz0ekk0i:1
+[  143277ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  144289ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  144712ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rz1gycph:1
+[  144712ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rz1h425w:1
+[  145004ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ webpack-internal:///(pages-dir-browser)/./node_modules/react-dom/cjs/react-dom-client.development.js:28005
+[  145108ms] [LOG] [HMR] connected @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  145491ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  145493ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rz24230u:1
+[  145494ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rz246kji:1
+[  145690ms] [WARNING] Image with src "http://localhost:3002/img/products/cotton-rope-toy.png" was detected as the Largest Contentful Paint (LCP). Please add the `loading="eager"` property if this image is above the fold.
+Read more: https://nextjs.org/docs/app/api-reference/components/image#loading @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  146395ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rz2tl5sm:1
+[  146494ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  147253ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ webpack-internal:///(pages-dir-browser)/./node_modules/react-dom/cjs/react-dom-client.development.js:28005
+[  147356ms] [LOG] [HMR] connected @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  147649ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  147649ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rz3s4arr:1
+[  147649ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rz3s5i4j:1
+[  148252ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rz496tav:1
+[  148657ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  149896ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ webpack-internal:///(pages-dir-browser)/./node_modules/react-dom/cjs/react-dom-client.development.js:28005
+[  150046ms] [LOG] [HMR] connected @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  150581ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rz618v0v:1
+[  150581ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rz61cgd0:1
+[  150587ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  151250ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rz6kf86w:1
+[  151596ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  152458ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rz7hs34v:1
+[  153586ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ webpack-internal:///(pages-dir-browser)/./node_modules/react-dom/cjs/react-dom-client.development.js:28005
+[  153803ms] [LOG] [HMR] connected @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  154130ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rz8s92gp:1
+[  154130ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  154130ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rz8sbno2:1
+[  154256ms] [WARNING] Image with src "http://localhost:3002/img/products/cotton-rope-toy.png" was detected as the Largest Contentful Paint (LCP). Please add the `loading="eager"` property if this image is above the fold.
+Read more: https://nextjs.org/docs/app/api-reference/components/image#loading @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  155133ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  155206ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rz9mc0cd:1
+[  155814ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ webpack-internal:///(pages-dir-browser)/./node_modules/react-dom/cjs/react-dom-client.development.js:28005
+[  155940ms] [LOG] [HMR] connected @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  156224ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rzaegrbe:1
+[  156224ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  156224ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rzaei29q:1
+[  157227ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  157387ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rzbay6g8:1
+[  157818ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ webpack-internal:///(pages-dir-browser)/./node_modules/react-dom/cjs/react-dom-client.development.js:28005
+[  157930ms] [LOG] [HMR] connected @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  158265ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rzbyz2za:1
+[  158265ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rzbz125x:1
+[  158271ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  159500ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  159768ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rzd4pj9k:1
+[  161582ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ webpack-internal:///(pages-dir-browser)/./node_modules/react-dom/cjs/react-dom-client.development.js:28005
+[  161823ms] [LOG] [HMR] connected @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  163342ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  163343ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rzfw0myq:1
+[  163344ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rzfw2cj2:1
+[  164146ms] [LOG] [Fast Refresh] rebuilding @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  164189ms] [WARNING] Image with src "http://localhost:3002/img/products/cotton-rope-toy.png" was detected as the Largest Contentful Paint (LCP). Please add the `loading="eager"` property if this image is above the fold.
+Read more: https://nextjs.org/docs/app/api-reference/components/image#loading @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  164344ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  164606ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rzgvfd9x:1
+[  164973ms] [LOG] [Fast Refresh] done in 826ms @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  166249ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ webpack-internal:///(pages-dir-browser)/./node_modules/react-dom/cjs/react-dom-client.development.js:28005
+[  166525ms] [LOG] [HMR] connected @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  166987ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  166987ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rzipb4dp:1
+[  166993ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rzipcxxw:1
+[  167891ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rzjeqjo6:1
+[  167995ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  169055ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ webpack-internal:///(pages-dir-browser)/./node_modules/react-dom/cjs/react-dom-client.development.js:28005
+[  169156ms] [LOG] [HMR] connected @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  169436ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  169442ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rzkli619:1
+[  169442ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rzkljikt:1
+[  170212ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rzl75y6j:1
+[  170444ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  171629ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ webpack-internal:///(pages-dir-browser)/./node_modules/react-dom/cjs/react-dom-client.development.js:28005
+[  171737ms] [LOG] [HMR] connected @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  172044ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  172046ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rzmlwl57:1
+[  172046ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rzmlybl7:1
+[  172255ms] [WARNING] Image with src "http://localhost:3002/img/products/cotton-rope-toy.png" was detected as the Largest Contentful Paint (LCP). Please add the `loading="eager"` property if this image is above the fold.
+Read more: https://nextjs.org/docs/app/api-reference/components/image#loading @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  172728ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rzn51a45:1
+[  173046ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  173849ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ webpack-internal:///(pages-dir-browser)/./node_modules/react-dom/cjs/react-dom-client.development.js:28005
+[  173964ms] [LOG] [HMR] connected @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  174271ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rzobq2tx:1
+[  174271ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  174271ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rzobslf6:1
+[  175170ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rzp0wt8o:1
+[  175275ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  176380ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ webpack-internal:///(pages-dir-browser)/./node_modules/react-dom/cjs/react-dom-client.development.js:28005
+[  176508ms] [LOG] [HMR] connected @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  176858ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rzqbgtfm:1
+[  176858ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rzqbivsq:1
+[  176864ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  177433ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rzqrrgsf:1
+[  177873ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  178467ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ webpack-internal:///(pages-dir-browser)/./node_modules/react-dom/cjs/react-dom-client.development.js:28005
+[  178572ms] [LOG] [HMR] connected @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  178865ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  178866ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rzrvex1d:1
+[  178866ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rzrvfk89:1
+[  179022ms] [WARNING] Image with src "http://localhost:3002/img/products/cotton-rope-toy.png" was detected as the Largest Contentful Paint (LCP). Please add the `loading="eager"` property if this image is above the fold.
+Read more: https://nextjs.org/docs/app/api-reference/components/image#loading @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  179860ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rzsn5dsn:1
+[  179869ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  180470ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ webpack-internal:///(pages-dir-browser)/./node_modules/react-dom/cjs/react-dom-client.development.js:28005
+[  180572ms] [LOG] [HMR] connected @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  180875ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  180875ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rztf36ja:1
+[  180875ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rztf4lvi:1
+[  181765ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rzu43qe9:1
+[  181883ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  182948ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ webpack-internal:///(pages-dir-browser)/./node_modules/react-dom/cjs/react-dom-client.development.js:28005
+[  183057ms] [LOG] [HMR] connected @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  183337ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rzvbm9r6:1
+[  183337ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rzvbngit:1
+[  183337ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  184034ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rzvv3l7h:1
+[  184346ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  185575ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ webpack-internal:///(pages-dir-browser)/./node_modules/react-dom/cjs/react-dom-client.development.js:28005
+[  185687ms] [LOG] [HMR] connected @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  185972ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  185973ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rzxct8hl:1
+[  185973ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rzxcufsy:1
+[  186088ms] [WARNING] Image with src "http://localhost:3002/img/products/cotton-rope-toy.png" was detected as the Largest Contentful Paint (LCP). Please add the `loading="eager"` property if this image is above the fold.
+Read more: https://nextjs.org/docs/app/api-reference/components/image#loading @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  186752ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rzxyhhoe:1
+[  186975ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  187551ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ webpack-internal:///(pages-dir-browser)/./node_modules/react-dom/cjs/react-dom-client.development.js:28005
+[  187655ms] [LOG] [HMR] connected @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  187928ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  187929ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rzyv445k:1
+[  187929ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rzyv60r0:1
+[  188503ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=rzzb9nyt:1
+[  188930ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  189685ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ webpack-internal:///(pages-dir-browser)/./node_modules/react-dom/cjs/react-dom-client.development.js:28005
+[  189795ms] [LOG] [HMR] connected @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  190117ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=s00jrjlw:1
+[  190117ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=s00jsah2:1
+[  190123ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  190889ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=s015h3nj:1
+[  191132ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  193135ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  193244ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=s02yy62z:1
+[  197140ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  197642ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=s06d398y:1
+[  199833ms] [LOG] Download the Apollo DevTools for a better development experience: %s https://chrome.google.com/webstore/detail/apollo-client-developer-t/jdkknkkbebbapilgoeccciglkfbmbnfm @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  202648ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=s0a85fkb:1
+[  205144ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  207654ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=s0e360r2:1
+[  212657ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=s0hy8xq7:1
+[  217663ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=s0lt71v9:1
+[  219928ms] [LOG] [Fast Refresh] rebuilding @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  220146ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  220670ms] [LOG] [Fast Refresh] done in 742ms @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  222670ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=s0poagql:1
+[  223596ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ webpack-internal:///(pages-dir-browser)/./node_modules/react-dom/cjs/react-dom-client.development.js:28005
+[  223782ms] [LOG] [HMR] connected @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  224166ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=s0qtomz7:1
+[  224166ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=s0qtqw50:1
+[  224166ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  224216ms] [ERROR] An error occurred! For more details, see the full error text at https://go.apollo.dev/c/err#%7B%22version%22%3A%223.13.8%22%2C%22message%22%3A13%2C%22args%22%3A%5B%22getFavoriteProducts%22%2C%22%7B%7D%22%5D%7D @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/userspace/pages/pages-dev-overlay-setup.js:71
+[  225130ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=s0rkpl23:1
+[  225170ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  225575ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ webpack-internal:///(pages-dir-browser)/./node_modules/react-dom/cjs/react-dom-client.development.js:28005
+[  225713ms] [LOG] [HMR] connected @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  226099ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=s0sb7tjt:1
+[  226099ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=s0sbawss:1
+[  226100ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  227341ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ webpack-internal:///(pages-dir-browser)/./node_modules/react-dom/cjs/react-dom-client.development.js:28005
+[  227467ms] [LOG] [HMR] connected @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  227949ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  227949ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=s0tpokpe:1
+[  227960ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=s0tprugd:1
+[  228137ms] [ERROR] An error occurred! For more details, see the full error text at https://go.apollo.dev/c/err#%7B%22version%22%3A%223.13.8%22%2C%22message%22%3A13%2C%22args%22%3A%5B%22getMyPets%22%2C%22%7B%7D%22%5D%7D @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/userspace/pages/pages-dev-overlay-setup.js:71
+[  228744ms] [LOG] [Fast Refresh] rebuilding @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  228902ms] [LOG] [Fast Refresh] rebuilding @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  228957ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  229050ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=s0ulhnwh:1
+[  229272ms] [LOG] [Fast Refresh] done in 370ms @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  230618ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=s0vt4f4f:1
+[  230960ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  230967ms] [LOG] [Fast Refresh] rebuilding @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  231990ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ webpack-internal:///(pages-dir-browser)/./node_modules/react-dom/cjs/react-dom-client.development.js:28005
+[  232222ms] [LOG] [HMR] connected @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  232471ms] Error: Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <DefaultPropsProvider value={{...}}>
+      <Head>
+      <CssBaseline>
+      <LayoutBasic>
+        <StorefrontLayout title="쇼핑 | PetNe...">
+          <Head>
+          <Grid id="pc-wrap" className="storefront...">
+            <MuiStack-root as="div" ownerState={{...}} ref={null} className="MuiStack-r..." id="pc-wrap" sx={{}}>
+              <Insertion>
+              <div className="MuiStack-r..." id="pc-wrap">
+                <a>
+                <Grid>
+                <Grid>
+                <Chat>
+                <Grid id="footer">
+                  <MuiStack-root as="div" ownerState={{...}} ref={null} className="MuiStack-root" id="footer" sx={{}}>
+                    <Insertion>
+                    <div className="MuiStack-r..." id="footer">
+                      <Footer>
+                        <nav>
+                        <LoadableComponent wordmark="PetNest" name="PetNest Korea" tagline="반려동물이 좋아하는..." ...>
+                          <FuzzyCritterFooter wordmark="PetNest" name="PetNest Korea" tagline="반려동물이 좋아하는..." ...>
++                           <footer ref={{current:null}} className="fcf-root">
+      ...
+
+    at throwOnHydrationMismatch (webpack-internal:///(pages-dir-browser)/./node_modules/react-dom/cjs/react-dom-client.development.js:5239:11)
+    at beginWork (webpack-internal:///(pages-dir-browser)/./node_modules/react-dom/cjs/react-dom-client.development.js:12028:17)
+    at runWithFiberInDEV (webpack-internal:///(pages-dir-browser)/./node_modules/react-dom/cjs/react-dom-client.development.js:872:30)
+    at performUnitOfWork (webpack-internal:///(pages-dir-browser)/./node_modules/react-dom/cjs/react-dom-client.development.js:17642:22)
+    at workLoopSync (webpack-internal:///(pages-dir-browser)/./node_modules/react-dom/cjs/react-dom-client.development.js:17470:41)
+    at renderRootSync (webpack-internal:///(pages-dir-browser)/./node_modules/react-dom/cjs/react-dom-client.development.js:17451:11)
+    at performWorkOnRoot (webpack-internal:///(pages-dir-browser)/./node_modules/react-dom/cjs/react-dom-client.development.js:16505:11)
+    at performWorkOnRootViaSchedulerTask (webpack-internal:///(pages-dir-browser)/./node_modules/react-dom/cjs/react-dom-client.development.js:18958:7)
+    at MessagePort.performWorkUntilDeadline (webpack-internal:///(pages-dir-browser)/./node_modules/scheduler/cjs/scheduler.development.js:45:48)
+[  232660ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=s0xdc4rz:1
+[  232661ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=s0xdifxo:1
+[  232669ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  233531ms] [LOG] [Fast Refresh] rebuilding @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  233674ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  233789ms] [LOG] [Fast Refresh] done in 257ms @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  233957ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=s0ydwrbn:1
+[  234870ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ webpack-internal:///(pages-dir-browser)/./node_modules/react-dom/cjs/react-dom-client.development.js:28005
+[  235109ms] [LOG] [HMR] connected @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  235481ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=s0zjyeoi:1
+[  235481ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=s0zk1e2q:1
+[  235481ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  236375ms] [LOG] [Fast Refresh] rebuilding @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  236484ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  236528ms] [LOG] [Fast Refresh] done in 154ms @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  236564ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=s10eada1:1
+[  237952ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ webpack-internal:///(pages-dir-browser)/./node_modules/react-dom/cjs/react-dom-client.development.js:28005
+[  238158ms] [LOG] [HMR] connected @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  238492ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=s11vfzo1:1
+[  238492ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=s11viabp:1
+[  238492ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  239073ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=s12c0toi:1
+[  239501ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  241415ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=s1452kks:1
+[  241503ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  244064ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=s166a0uv:1
+[  245508ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  248173ms] [LOG] Download the Apollo DevTools for a better development experience: %s https://chrome.google.com/webstore/detail/apollo-client-developer-t/jdkknkkbebbapilgoeccciglkfbmbnfm @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  249069ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=s1a1ne8y:1
+[  253511ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  254071ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=s1dwn167:1
+[  256710ms] [LOG] [Fast Refresh] rebuilding @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  257648ms] [LOG] [Fast Refresh] done in 938ms @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  259076ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=s1hrl9xv:1
+[  264080ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=s1lmmuj8:1
+[  268516ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  269085ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=s1phm9in:1
+[  274090ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=s1tcm7bb:1
+[  279094ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=s1x7o3yw:1
+[  283518ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  284098ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=s212ovkg:1
+[  289103ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=s24xolke:1
+[  294120ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=s28spqlf:1
+[  295073ms] [LOG] [Fast Refresh] rebuilding @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  295577ms] [LOG] [Fast Refresh] done in 505ms @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[  298526ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  299126ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=s2co2ze5:1
+[  304131ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=s2gj5ob8:1
+[  309136ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=s2ke5dcj:1
+[  313530ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  314141ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=s2o96n8k:1
+[  319145ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=s2s47aqq:1
+[  324151ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=s2vz812m:1
+[  328535ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=[REDACTED]' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[  329155ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/socket.io/?EIO=4&transport=polling&t=s2zu8jow:1

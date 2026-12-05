@@ -142,3 +142,11 @@ NotificationBell locally adapts the supplied Origin UI avatar popover; see [sour
 ## Premium storefront tokens (2026-12-06)
 
 `scss/_design-tokens.scss` owns Korean system UI typography, spacing and control/card/panel radii (10/12/16px). Colors remain in `libs/theme/colors.ts`; cream canvas #FAF7F2 and beige muted surface #F3EDE5 retain existing orange accents and dark equivalents. Shared storefront refinements load through `scss/pc/shared/_premium.scss`; <=760px overrides use `scss/mobile/_premium.scss`. Wordmark serif styling is independent of UI headings. Preserve the liquid navigation, original Hero/About imagery, falling leaves, account video, footer and checkout animation implementations. Search, public service links and unavailable-social labels must remain localized and functional.
+
+## Premium dark surfaces (2026-12-06)
+
+`darkColors` now defines charcoal canvas #121212, secondary surface #181818, cards/portals #1E1E1E, hover #292929, structural borders #333333 and control borders #707070. Text uses #F5F5F5/#A3A3A3, with warm #F59E42 primary and #FFB667 hover accents. The legacy `on-dark` token means foreground on a filled accent button; in dark mode it is #121212 so the bright orange fill retains contrast. Status foreground/background pairs remain separate semantic tokens.
+
+`scss/pc/shared/_dark.scss` adds dark-only refinements after the premium layer. It handles header/search, portal papers, form labels/outlines/error states, alerts, chat, checkout panels and admin navigation. Hero changes only its existing scrim variables, preserving photograph placement, dimensions and wave geometry. Colored footer critters, leaves, videos and the interactive test-card artwork remain unchanged. Light palette values and component logic are untouched.
+
+Calculated token contrast: body/card 15.29:1, muted/card 6.61:1, accent-button text/fill 8.79:1 and control border/card 3.37:1. These are flat-color calculations, not a complete accessibility certification or measurements of every image-backed region. Browser evidence and coverage limits: [dark redesign report](../../output/playwright/dark-redesign/report.html).

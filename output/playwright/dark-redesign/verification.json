@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-06 Asia/Seoul",
+  "typecheck": "passed",
+  "targetedLint": "yarn lint libs/theme/colors.ts — passed",
+  "regressionTests": {
+    "passed": 32,
+    "failed": 0
+  },
+  "lightSampleDifferences": [],
+  "publicBeforeCases": 24,
+  "publicAfterCases": 24,
+  "darkFixtureCases": 24,
+  "darkFixtureOverflowCases": 0,
+  "darkLocaleCases": 16,
+  "darkLocaleOverflowCases": 0,
+  "fixtureWrites": "disabled",
+  "backend": "unavailable",
+  "productionBuild": "not run",
+  "deployment": "not performed",
+  "limitations": [
+    "Restricted populated admin/editor pages not verified",
+    "Recoverable development hydration overlays observed; component logic unchanged",
+    "Flat token contrast is not whole-site accessibility certification"
+  ]
+}

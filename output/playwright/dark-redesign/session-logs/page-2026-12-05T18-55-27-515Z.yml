@@ -1,0 +1,209 @@
+- generic [ref=f27e1]:
+  - generic [ref=f27e3]:
+    - link [ref=f27e240] [cursor=pointer]:
+      - /url: "#main"
+      - text: 본문으로 건너뛰기
+    - banner [ref=f27e6]:
+      - generic [ref=f27e7]:
+        - link [ref=f27e241] [cursor=pointer]:
+          - /url: /ko
+          - generic [ref=f27e15]:
+            - strong [ref=f27e16]: PetNest
+            - generic [ref=f27e17]: Korea
+        - search [ref=f27e18]:
+          - searchbox [ref=f27e242]
+          - button [ref=f27e243] [cursor=pointer]
+        - navigation [ref=f27e244]:
+          - link [ref=f27e245] [cursor=pointer]:
+            - /url: /ko/product
+            - generic [ref=f27e27]: 전체 상품
+          - link [ref=f27e246] [cursor=pointer]:
+            - /url: /ko/product?sort=createdAt
+            - generic [ref=f27e29]: 신상품
+          - link [ref=f27e247] [cursor=pointer]:
+            - /url: /ko/product?sort=productSold
+            - generic [ref=f27e31]: 베스트 상품
+          - link [ref=f27e248] [cursor=pointer]:
+            - /url: /ko/pet
+            - generic [ref=f27e33]: 커뮤니티
+          - link [ref=f27e249] [cursor=pointer]:
+            - /url: /ko/cs
+            - generic [ref=f27e35]: 고객센터
+        - navigation [ref=f27e250]:
+          - button [ref=f27e251] [cursor=pointer]
+          - generic [ref=f27e40]:
+            - combobox [ref=f27e252] [cursor=pointer]:
+              - img [ref=f27e253]: 🇰🇷
+            - textbox [aria-hidden]: ko
+            - group [aria-hidden]
+          - button [expanded] [ref=f27e254] [cursor=pointer]
+          - link [ref=f27e255] [cursor=pointer]:
+            - /url: /ko/mypage?category=myFavorites
+            - generic [ref=f27e50]: 찜 목록
+          - link [ref=f27e256] [cursor=pointer]:
+            - /url: /ko/mypage
+            - generic [ref=f27e54]: 마이페이지
+          - link [ref=f27e257] [cursor=pointer]:
+            - /url: /ko/cart
+            - generic [ref=f27e58]: 장바구니
+            - generic [ref=f27e59]: "1"
+    - main [ref=f27e61]:
+      - generic [ref=f27e63]:
+        - complementary [ref=f27e64]:
+          - generic [ref=f27e73]:
+            - strong [ref=f27e74]: TEST FIXTURE
+            - paragraph [ref=f27e75]: 일반 회원
+          - paragraph [ref=f27e76]: 내 계정
+          - list [ref=f27e77]:
+            - link [ref=f27e258] [cursor=pointer]:
+              - /url: /ko/mypage?category=myProfile
+              - generic [ref=f27e82]: 내 프로필
+            - link [ref=f27e259] [cursor=pointer]:
+              - /url: /ko/mypage?category=myFavorites
+              - generic [ref=f27e88]: 내 찜 목록
+            - link [ref=f27e260] [cursor=pointer]:
+              - /url: /ko/mypage?category=followers
+              - generic [ref=f27e94]: 내 팔로워
+            - link [ref=f27e261] [cursor=pointer]:
+              - /url: /ko/mypage?category=followings
+              - generic [ref=f27e100]: 내 팔로잉
+            - link [ref=f27e262] [cursor=pointer]:
+              - /url: /ko/mypage?category=recentlyVisited
+              - generic [ref=f27e106]: 최근 본 항목
+            - listitem [ref=f27e108]: 내 게시글
+            - link [ref=f27e263] [cursor=pointer]:
+              - /url: /ko/mypage?category=myPets
+              - generic [ref=f27e113]: 내 반려동물 게시글
+            - listitem [ref=f27e115]: 쇼핑
+            - link [ref=f27e264] [cursor=pointer]:
+              - /url: /ko/mypage?category=myOrders
+              - generic [ref=f27e121]: 내 주문
+            - link [ref=f27e265] [cursor=pointer]:
+              - /url: /ko/cart
+              - generic [ref=f27e127]: 장바구니
+            - button [ref=f27e266] [cursor=pointer]:
+              - generic [ref=f27e134]: 로그아웃
+        - generic [ref=f27e137]:
+          - generic [ref=f27e138]:
+            - heading [level=1] [ref=f27e267]: 내 프로필
+            - paragraph [ref=f27e140]: 배송 정보와 계정 정보를 최신 상태로 유지하세요.
+          - generic [ref=f27e141]:
+            - generic [ref=f27e150]:
+              - strong [ref=f27e151]: 프로필 사진
+              - paragraph [ref=f27e152]: JPG, JPEG 또는 PNG 이미지.
+              - button [ref=f27e268] [cursor=pointer]: 이미지 업로드
+            - generic [ref=f27e157]:
+              - generic [ref=f27e158]:
+                - generic [ref=f27e159]: 닉네임
+                - generic [ref=f27e160]:
+                  - textbox [disabled] [ref=f27e269]: TEST FIXTURE
+                  - group [aria-hidden]:
+                    - generic: 닉네임
+              - generic [ref=f27e162]:
+                - generic [ref=f27e163]: 전화번호
+                - generic [ref=f27e164]:
+                  - textbox [disabled] [ref=f27e270]: "01000000000"
+                  - group [aria-hidden]:
+                    - generic: 전화번호
+              - generic [ref=f27e166]:
+                - generic [ref=f27e167]: 이름
+                - generic [ref=f27e168]:
+                  - textbox [ref=f27e271]: TEST FIXTURE
+                  - group [aria-hidden]:
+                    - generic: 이름
+              - generic [ref=f27e170]:
+                - generic [ref=f27e171]: 주소
+                - generic [ref=f27e172]:
+                  - textbox [ref=f27e272]: Synthetic address
+                  - group [aria-hidden]:
+                    - generic: 주소
+              - generic [ref=f27e174]:
+                - generic [ref=f27e175]: 소개
+                - generic [ref=f27e176]:
+                  - textbox [ref=f27e273]: Synthetic browser fixture
+                  - group [aria-hidden]:
+                    - generic: 소개
+            - button [ref=f27e274] [cursor=pointer]: 변경 사항 저장
+    - button [ref=f27e275] [cursor=pointer]
+    - generic [ref=f27e186]:
+      - navigation [ref=f27e276]:
+        - link [ref=f27e277] [cursor=pointer]:
+          - /url: /ko/cs?tab=ask
+          - text: 배송 안내
+        - link [ref=f27e278] [cursor=pointer]:
+          - /url: /ko/cs?tab=ask
+          - text: 교환·반품 문의
+        - link [ref=f27e279] [cursor=pointer]:
+          - /url: /ko/cs
+          - text: 고객센터
+      - contentinfo [ref=f27e191]:
+        - generic [ref=f27e192]:
+          - generic [ref=f27e193]:
+            - paragraph [ref=f27e194]: PetNest Korea
+            - paragraph [ref=f27e195]: 반려동물이 좋아하는 모든 것. 반려동물과 가족이 함께 행복하게.
+          - navigation [ref=f27e280]:
+            - generic [ref=f27e197]:
+              - paragraph [ref=f27e198]: 쇼핑
+              - list [ref=f27e199]:
+                - listitem [ref=f27e200]:
+                  - link [ref=f27e281] [cursor=pointer]:
+                    - /url: /ko/product?category=DOG
+                    - text: 강아지
+                - listitem [ref=f27e202]:
+                  - link [ref=f27e282] [cursor=pointer]:
+                    - /url: /ko/product?category=CAT
+                    - text: 고양이
+                - listitem [ref=f27e204]:
+                  - link [ref=f27e283] [cursor=pointer]:
+                    - /url: /ko/product?sort=productSold
+                    - text: 베스트 상품
+            - generic [ref=f27e206]:
+              - paragraph [ref=f27e207]: 내 계정
+              - list [ref=f27e208]:
+                - listitem [ref=f27e209]:
+                  - link [ref=f27e284] [cursor=pointer]:
+                    - /url: /ko/mypage?category=myOrders
+                    - text: 내 주문
+                - listitem [ref=f27e211]:
+                  - link [ref=f27e285] [cursor=pointer]:
+                    - /url: /ko/mypage?category=myFavorites
+                    - text: 찜 목록
+                - listitem [ref=f27e213]:
+                  - link [ref=f27e286] [cursor=pointer]:
+                    - /url: /ko/mypage?category=myProfile
+                    - text: 내 프로필
+            - generic [ref=f27e215]:
+              - paragraph [ref=f27e216]: 둘러보기
+              - list [ref=f27e217]:
+                - listitem [ref=f27e218]:
+                  - link [ref=f27e287] [cursor=pointer]:
+                    - /url: /ko/pet
+                    - text: 커뮤니티
+                - listitem [ref=f27e220]:
+                  - link [ref=f27e288] [cursor=pointer]:
+                    - /url: /ko#agents
+                    - text: 판매자
+                - listitem [ref=f27e222]:
+                  - link [ref=f27e289] [cursor=pointer]:
+                    - /url: /ko/cs
+                    - text: 고객센터
+                - listitem [ref=f27e224]:
+                  - link [ref=f27e290] [cursor=pointer]:
+                    - /url: /ko/pet/create
+                    - text: 게시글 작성
+        - generic [ref=f27e226]:
+          - generic [ref=f27e227]: © 2026 PetNest Korea. 모든 권리 보유.
+          - button [ref=f27e291] [cursor=pointer]: 다시 내려오기
+        - img [ref=f27e292]:
+          - generic [aria-hidden] [ref=f27e231]: P
+          - generic [aria-hidden] [ref=f27e232]: e
+          - generic [aria-hidden] [ref=f27e233]: t
+          - generic [aria-hidden] [ref=f27e234]: "N"
+          - generic [aria-hidden] [ref=f27e235]: e
+          - generic [aria-hidden] [ref=f27e236]: s
+          - generic [aria-hidden] [ref=f27e237]: t
+        - paragraph [ref=f27e238]: 푸터 아래에 여섯 털복숭이 친구가 있어요. 드래그하거나 클릭해서 뛰게 해 보세요. 다시 내려오기 버튼으로 재생할 수 있으며, 움직임 줄이기 설정에서는 정지 상태로 표시됩니다.
+  - alert [ref=f27e239]
+  - dialog "알림" [active] [ref=f27e294]:
+    - heading "알림" [level=2] [ref=f27e296]
+    - paragraph [ref=f27e298]: 아직 알림이 없습니다.

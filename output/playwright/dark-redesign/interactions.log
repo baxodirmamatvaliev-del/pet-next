@@ -1,0 +1,12 @@
+### Result
+[{"dialog":{"bg":"rgb(30, 30, 30)","color":"rgb(245, 245, 245)"}},{"drawer":{"bg":"rgb(30, 30, 30)","color":"rgb(245, 245, 245)"}}]
+### Ran Playwright code
+```js
+await (async(page)=>{const out=[];await page.goto("http://localhost:3000/ko");await page.evaluate(()=>localStorage.setItem("pet-theme","dark"));await page.reload();await page.setViewportSize({width:1440,height:1000});await page.getByRole("combobox",{name:"언어",exact:true}).click();await page.screenshot({path:"output/playwright/dark-redesign/language-menu.png"});await page.keyboard.press("Escape");await page.getByRole("button",{name:"강아지 산책: 자세히 보기"}).click();await page.screenshot({path:"output/playwright/dark-redesign/care-dialog.png"});out.push({dialog:await page.getByRole("dialog").evaluate(e=>({bg:getComputedStyle(e).backgroundColor,color:getComputedStyle(e).color}))});await page.keyboard.press("Escape");await page.getByRole("button",{name:"채팅 열기",exact:true}).click();await page.screenshot({path:"output/playwright/dark-redesign/chat.png"});await page.getByRole("button",{name:"채팅 닫기",exact:true}).first().click();await page.setViewportSize({width:390,height:1000});await page.getByRole("button",{name:"메뉴 열기"}).click();await page.screenshot({path:"output/playwright/dark-redesign/mobile-drawer.png"});out.push({drawer:await page.locator(".MuiDrawer-paper").evaluate(e=>({bg:getComputedStyle(e).backgroundColor,color:getComputedStyle(e).color}))});return out;})(page);
+```
+### Page
+- Page URL: http://localhost:3000/ko
+- Page Title: PetNest Korea — 반려동물이 좋아하는 모든 것
+- Console: 7 errors, 0 warnings
+### Events
+- New console entries: .playwright-cli/console-2026-12-05T18-48-43-500Z.log#L277-L509

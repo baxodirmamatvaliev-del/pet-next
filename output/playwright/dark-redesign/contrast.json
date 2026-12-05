@@ -1,0 +1,62 @@
+[
+  {
+    "foreground": "ink",
+    "background": "canvas",
+    "ratio": 17.18
+  },
+  {
+    "foreground": "ink",
+    "background": "surface",
+    "ratio": 15.29
+  },
+  {
+    "foreground": "muted",
+    "background": "surface",
+    "ratio": 6.61
+  },
+  {
+    "foreground": "muted",
+    "background": "surface-muted",
+    "ratio": 7.04
+  },
+  {
+    "foreground": "primary",
+    "background": "surface",
+    "ratio": 7.82
+  },
+  {
+    "foreground": "on-dark",
+    "background": "primary-fill",
+    "ratio": 8.79
+  },
+  {
+    "foreground": "on-dark",
+    "background": "primary-hover",
+    "ratio": 10.83
+  },
+  {
+    "foreground": "error-text",
+    "background": "error-bg",
+    "ratio": 7.44
+  },
+  {
+    "foreground": "warning-text",
+    "background": "warning-bg",
+    "ratio": 8.42
+  },
+  {
+    "foreground": "success-text",
+    "background": "success-bg",
+    "ratio": 8.19
+  },
+  {
+    "foreground": "info-text",
+    "background": "info-bg",
+    "ratio": 8.31
+  },
+  {
+    "foreground": "border-strong",
+    "background": "surface",
+    "ratio": 3.37
+  }
+]

@@ -1,0 +1,107 @@
+- generic [active] [ref=f60e1]:
+  - generic [ref=f60e3]:
+    - link "본문으로 건너뛰기" [ref=f60e4] [cursor=pointer]:
+      - /url: "#main"
+    - banner [ref=f60e6]:
+      - generic [ref=f60e7]:
+        - link "PetNest Korea 홈" [ref=f60e8] [cursor=pointer]:
+          - /url: /ko
+          - generic [ref=f60e15]:
+            - strong [ref=f60e16]: PetNest
+            - generic [ref=f60e17]: Korea
+        - search [ref=f60e18]:
+          - searchbox "상품 검색" [ref=f60e19]
+          - button "검색" [ref=f60e20] [cursor=pointer]
+        - navigation "상품 카테고리" [ref=f60e24]:
+          - link "전체 상품" [ref=f60e26] [cursor=pointer]:
+            - /url: /ko/product
+          - link "신상품" [ref=f60e28] [cursor=pointer]:
+            - /url: /ko/product?sort=createdAt
+          - link "베스트 상품" [ref=f60e30] [cursor=pointer]:
+            - /url: /ko/product?sort=productSold
+          - link "커뮤니티" [ref=f60e32] [cursor=pointer]:
+            - /url: /ko/pet
+          - link "고객센터" [ref=f60e34] [cursor=pointer]:
+            - /url: /ko/cs
+        - navigation "계정 메뉴" [ref=f60e36]:
+          - button "라이트 모드로 전환" [ref=f60e37] [cursor=pointer]
+          - generic [ref=f60e40]:
+            - combobox "언어" [ref=f60e41] [cursor=pointer]:
+              - img "한국어" [ref=f60e42]: 🇰🇷
+            - textbox [aria-hidden]: ko
+            - group [aria-hidden]
+          - link "찜 목록" [ref=f60e43] [cursor=pointer]:
+            - /url: /ko/mypage?category=myFavorites
+          - link "로그인" [ref=f60e47] [cursor=pointer]:
+            - /url: /ko/account/join
+          - link "장바구니" [ref=f60e51] [cursor=pointer]:
+            - /url: /ko/cart
+            - generic [ref=f60e55]: "0"
+    - progressbar [ref=f60e58]
+    - button "채팅 열기" [ref=f60e61] [cursor=pointer]
+    - generic [ref=f60e65]:
+      - navigation "고객센터" [ref=f60e66]:
+        - link "배송 안내" [ref=f60e67] [cursor=pointer]:
+          - /url: /ko/cs?tab=ask
+        - link "교환·반품 문의" [ref=f60e68] [cursor=pointer]:
+          - /url: /ko/cs?tab=ask
+        - link "고객센터" [ref=f60e69] [cursor=pointer]:
+          - /url: /ko/cs
+      - contentinfo [ref=f60e70]:
+        - generic [ref=f60e71]:
+          - generic [ref=f60e72]:
+            - paragraph [ref=f60e73]: PetNest Korea
+            - paragraph [ref=f60e74]: 반려동물이 좋아하는 모든 것. 반려동물과 가족이 함께 행복하게.
+          - navigation "푸터 메뉴" [ref=f60e75]:
+            - generic [ref=f60e76]:
+              - paragraph [ref=f60e77]: 쇼핑
+              - list [ref=f60e78]:
+                - listitem [ref=f60e79]:
+                  - link "강아지" [ref=f60e80] [cursor=pointer]:
+                    - /url: /ko/product?category=DOG
+                - listitem [ref=f60e81]:
+                  - link "고양이" [ref=f60e82] [cursor=pointer]:
+                    - /url: /ko/product?category=CAT
+                - listitem [ref=f60e83]:
+                  - link "베스트 상품" [ref=f60e84] [cursor=pointer]:
+                    - /url: /ko/product?sort=productSold
+            - generic [ref=f60e85]:
+              - paragraph [ref=f60e86]: 내 계정
+              - list [ref=f60e87]:
+                - listitem [ref=f60e88]:
+                  - link "내 주문" [ref=f60e89] [cursor=pointer]:
+                    - /url: /ko/mypage?category=myOrders
+                - listitem [ref=f60e90]:
+                  - link "찜 목록" [ref=f60e91] [cursor=pointer]:
+                    - /url: /ko/mypage?category=myFavorites
+                - listitem [ref=f60e92]:
+                  - link "내 프로필" [ref=f60e93] [cursor=pointer]:
+                    - /url: /ko/mypage?category=myProfile
+            - generic [ref=f60e94]:
+              - paragraph [ref=f60e95]: 둘러보기
+              - list [ref=f60e96]:
+                - listitem [ref=f60e97]:
+                  - link "커뮤니티" [ref=f60e98] [cursor=pointer]:
+                    - /url: /ko/pet
+                - listitem [ref=f60e99]:
+                  - link "판매자" [ref=f60e100] [cursor=pointer]:
+                    - /url: /ko#agents
+                - listitem [ref=f60e101]:
+                  - link "고객센터" [ref=f60e102] [cursor=pointer]:
+                    - /url: /ko/cs
+                - listitem [ref=f60e103]:
+                  - link "게시글 작성" [ref=f60e104] [cursor=pointer]:
+                    - /url: /ko/pet/create
+        - generic [ref=f60e105]:
+          - generic [ref=f60e106]: © 2026 PetNest Korea. 모든 권리 보유.
+          - button "다시 내려오기" [ref=f60e108] [cursor=pointer]
+        - img "PetNest" [ref=f60e109]:
+          - generic [aria-hidden] [ref=f60e110]: P
+          - generic [aria-hidden] [ref=f60e111]: e
+          - generic [aria-hidden] [ref=f60e112]: t
+          - generic [aria-hidden] [ref=f60e113]: "N"
+          - generic [aria-hidden] [ref=f60e114]: e
+          - generic [aria-hidden] [ref=f60e115]: s
+          - generic [aria-hidden] [ref=f60e116]: t
+        - paragraph [ref=f60e117]: 푸터 아래에 여섯 털복숭이 친구가 있어요. 드래그하거나 클릭해서 뛰게 해 보세요. 다시 내려오기 버튼으로 재생할 수 있으며, 움직임 줄이기 설정에서는 정지 상태로 표시됩니다.
+  - alert [ref=f60e118]

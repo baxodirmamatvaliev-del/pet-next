@@ -1,0 +1,127 @@
+<!doctype html><html lang="uz"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PetNest — Premium dark mode</title><body>
+<h1>PetNest — Premium dark mode</h1><p>2026-12-06 · Mahalliy Chromium tekshiruvi · Light mode saqlangan</p>
+<p>Dark tema charcoal fonlar, aniq sirt iyerarxiyasi va iliq PetNest aksentlari bilan yangilandi. Bu implementatsiya hisoboti; haqiqiy koreys mijozlari tadqiqoti emas.</p>
+<h2>Palitra va dizayn tizimi</h2><table border="1" cellpadding="8"><tr><th>Vazifa</th><th>HEX</th></tr>
+<tr><td>Asosiy fon</td><td><code>#121212</code></td></tr>
+<tr><td>Ikkinchi fon</td><td><code>#181818</code></td></tr>
+<tr><td>Karta / portal</td><td><code>#1E1E1E</code></td></tr>
+<tr><td>Hover</td><td><code>#292929</code></td></tr>
+<tr><td>Ajratuvchi chegara</td><td><code>#333333</code></td></tr>
+<tr><td>Input chegarasi</td><td><code>#707070</code></td></tr>
+<tr><td>Asosiy aksent</td><td><code>#F59E42</code></td></tr>
+<tr><td>Aksent hover</td><td><code>#FFB667</code></td></tr>
+<tr><td>Asosiy matn</td><td><code>#F5F5F5</code></td></tr>
+<tr><td>Ikkilamchi matn</td><td><code>#A3A3A3</code></td></tr>
+</table><p>Ranglarning yagona manbasi: <a href="../../../libs/theme/colors.ts">libs/theme/colors.ts</a>. Mavjud typography, spacing, radius va breakpoint tizimi saqlandi. Shadow faqat zarur oynalarda yengillashtirildi. CTA yorlig‘i iliq aksent ustida to‘q rangda.</p>
+<h2>Sahifalar bo‘yicha o‘zgarishlar</h2><ul><li>Header, qidiruv, navigatsiya va footer: izchil charcoal sirtlar, o‘qiladigan ikonka va matn.</li><li>Homepage: mavjud mushuk rasmi va to‘lqin shakli saqlandi; sarlavha ortidagi dark scrim moslandi. Kartalarning og‘ir soyalari kamaytirildi.</li><li>Product, pet, community va profil: semantik tokenlardan keladigan yagona karta/fon/chegara ranglari.</li><li>Account va shakllar: kuchliroq outline, ko‘rinadigan focus, tabiiy placeholder va error ranglari.</li><li>Cart/checkout: ko‘k form sirtlari charcoal bilan uyg‘unlashdi. Mavjud interaktiv test-karta artwork va suv effekti saqlandi.</li><li>Dropdown, dialog, drawer, notification va chat: yagona panel sirtlari, nozik chegaralar, yaxshi matn kontrasti.</li><li>Admin: sidebar uchun charcoal va iliq selected/hover uslublari. Jonli admin ma’lumotlari tekshirilmagan.</li></ul>
+<h2>Oldin va keyin</h2><p>Bu kadrlar aynan ushbu task boshida va implementatsiyadan so‘ng olindi. Homepage/catalog xato holati — lokal backend mavjud emasligi sababli. Rasmlar ustiga bosib asl o‘lchamda oching.</p>
+<h3>Homepage — desktop · 1440px · KO · dark</h3><table width="100%"><tr><th>Oldin</th><th>Keyin</th></tr><tr>
+<td width="50%"><a href="before-dark-home-1440.png"><img src="before-dark-home-1440.png" width="100%" loading="lazy" alt="before home dark 1440px"></a></td>
+<td width="50%"><a href="after-dark-home-1440.png"><img src="after-dark-home-1440.png" width="100%" loading="lazy" alt="after home dark 1440px"></a></td>
+</tr></table>
+<h3>Account — desktop · 1440px · KO · dark</h3><table width="100%"><tr><th>Oldin</th><th>Keyin</th></tr><tr>
+<td width="50%"><a href="before-dark-account-1440.png"><img src="before-dark-account-1440.png" width="100%" loading="lazy" alt="before account dark 1440px"></a></td>
+<td width="50%"><a href="after-dark-account-1440.png"><img src="after-dark-account-1440.png" width="100%" loading="lazy" alt="after account dark 1440px"></a></td>
+</tr></table>
+<h3>Help center — tablet · 768px · KO · dark</h3><table width="100%"><tr><th>Oldin</th><th>Keyin</th></tr><tr>
+<td width="50%"><a href="before-dark-support-768.png"><img src="before-dark-support-768.png" width="100%" loading="lazy" alt="before support dark 768px"></a></td>
+<td width="50%"><a href="after-dark-support-768.png"><img src="after-dark-support-768.png" width="100%" loading="lazy" alt="after support dark 768px"></a></td>
+</tr></table>
+<h3>Homepage — mobile · 390px · KO · dark</h3><table width="100%"><tr><th>Oldin</th><th>Keyin</th></tr><tr>
+<td width="50%"><a href="before-dark-home-390.png"><img src="before-dark-home-390.png" width="100%" loading="lazy" alt="before home dark 390px"></a></td>
+<td width="50%"><a href="after-dark-home-390.png"><img src="after-dark-home-390.png" width="100%" loading="lazy" alt="after home dark 390px"></a></td>
+</tr></table>
+<h3>Account — mobile · 390px · KO · dark</h3><table width="100%"><tr><th>Oldin</th><th>Keyin</th></tr><tr>
+<td width="50%"><a href="before-dark-account-390.png"><img src="before-dark-account-390.png" width="100%" loading="lazy" alt="before account dark 390px"></a></td>
+<td width="50%"><a href="after-dark-account-390.png"><img src="after-dark-account-390.png" width="100%" loading="lazy" alt="after account dark 390px"></a></td>
+</tr></table>
+<h2>To‘ldirilgan sahifalar — TEST FIXTURE</h2><p>Quyidagi kadrlar brauzer ichidagi synthetic GraphQL javoblari bilan olingan. Haqiqiy mahsulot, mijoz, narx, buyurtma yoki to‘lov dalili emas. Yozuvchi mutationlar bloklangan.</p>
+<details><summary>Katalog — 390 / 768 / 1024 / 1440px</summary><p>KO · dark · TEST FIXTURE</p>
+<a href="catalog-fixture-dark-390.png"><img src="catalog-fixture-dark-390.png" width="280" loading="lazy" alt="Katalog synthetic dark 390px"></a>
+<a href="catalog-fixture-dark-768.png"><img src="catalog-fixture-dark-768.png" width="280" loading="lazy" alt="Katalog synthetic dark 768px"></a>
+<a href="catalog-fixture-dark-1024.png"><img src="catalog-fixture-dark-1024.png" width="280" loading="lazy" alt="Katalog synthetic dark 1024px"></a>
+<a href="catalog-fixture-dark-1440.png"><img src="catalog-fixture-dark-1440.png" width="280" loading="lazy" alt="Katalog synthetic dark 1440px"></a>
+</details>
+<details><summary>Mahsulot — 390 / 768 / 1024 / 1440px</summary><p>KO · dark · TEST FIXTURE</p>
+<a href="product-detail-fixture-dark-390.png"><img src="product-detail-fixture-dark-390.png" width="280" loading="lazy" alt="Mahsulot synthetic dark 390px"></a>
+<a href="product-detail-fixture-dark-768.png"><img src="product-detail-fixture-dark-768.png" width="280" loading="lazy" alt="Mahsulot synthetic dark 768px"></a>
+<a href="product-detail-fixture-dark-1024.png"><img src="product-detail-fixture-dark-1024.png" width="280" loading="lazy" alt="Mahsulot synthetic dark 1024px"></a>
+<a href="product-detail-fixture-dark-1440.png"><img src="product-detail-fixture-dark-1440.png" width="280" loading="lazy" alt="Mahsulot synthetic dark 1440px"></a>
+</details>
+<details><summary>Pet e’loni — 390 / 768 / 1024 / 1440px</summary><p>KO · dark · TEST FIXTURE</p>
+<a href="pet-detail-fixture-dark-390.png"><img src="pet-detail-fixture-dark-390.png" width="280" loading="lazy" alt="Pet e’loni synthetic dark 390px"></a>
+<a href="pet-detail-fixture-dark-768.png"><img src="pet-detail-fixture-dark-768.png" width="280" loading="lazy" alt="Pet e’loni synthetic dark 768px"></a>
+<a href="pet-detail-fixture-dark-1024.png"><img src="pet-detail-fixture-dark-1024.png" width="280" loading="lazy" alt="Pet e’loni synthetic dark 1024px"></a>
+<a href="pet-detail-fixture-dark-1440.png"><img src="pet-detail-fixture-dark-1440.png" width="280" loading="lazy" alt="Pet e’loni synthetic dark 1440px"></a>
+</details>
+<details><summary>Savat — 390 / 768 / 1024 / 1440px</summary><p>KO · dark · TEST FIXTURE</p>
+<a href="cart-fixture-dark-390.png"><img src="cart-fixture-dark-390.png" width="280" loading="lazy" alt="Savat synthetic dark 390px"></a>
+<a href="cart-fixture-dark-768.png"><img src="cart-fixture-dark-768.png" width="280" loading="lazy" alt="Savat synthetic dark 768px"></a>
+<a href="cart-fixture-dark-1024.png"><img src="cart-fixture-dark-1024.png" width="280" loading="lazy" alt="Savat synthetic dark 1024px"></a>
+<a href="cart-fixture-dark-1440.png"><img src="cart-fixture-dark-1440.png" width="280" loading="lazy" alt="Savat synthetic dark 1440px"></a>
+</details>
+<details><summary>Checkout — 390 / 768 / 1024 / 1440px</summary><p>KO · dark · TEST FIXTURE</p>
+<a href="checkout-fixture-dark-390.png"><img src="checkout-fixture-dark-390.png" width="280" loading="lazy" alt="Checkout synthetic dark 390px"></a>
+<a href="checkout-fixture-dark-768.png"><img src="checkout-fixture-dark-768.png" width="280" loading="lazy" alt="Checkout synthetic dark 768px"></a>
+<a href="checkout-fixture-dark-1024.png"><img src="checkout-fixture-dark-1024.png" width="280" loading="lazy" alt="Checkout synthetic dark 1024px"></a>
+<a href="checkout-fixture-dark-1440.png"><img src="checkout-fixture-dark-1440.png" width="280" loading="lazy" alt="Checkout synthetic dark 1440px"></a>
+</details>
+<details><summary>Profil — 390 / 768 / 1024 / 1440px</summary><p>KO · dark · TEST FIXTURE</p>
+<a href="profile-fixture-dark-390.png"><img src="profile-fixture-dark-390.png" width="280" loading="lazy" alt="Profil synthetic dark 390px"></a>
+<a href="profile-fixture-dark-768.png"><img src="profile-fixture-dark-768.png" width="280" loading="lazy" alt="Profil synthetic dark 768px"></a>
+<a href="profile-fixture-dark-1024.png"><img src="profile-fixture-dark-1024.png" width="280" loading="lazy" alt="Profil synthetic dark 1024px"></a>
+<a href="profile-fixture-dark-1440.png"><img src="profile-fixture-dark-1440.png" width="280" loading="lazy" alt="Profil synthetic dark 1440px"></a>
+</details>
+<h2>Interaktiv holatlar</h2><ul>
+<li><a href="language-menu.png">Til menyusi</a></li>
+<li><a href="care-dialog.png">Pet care dialog</a></li>
+<li><a href="mobile-drawer.png">Mobil drawer</a></li>
+<li><a href="notifications.png">Bo‘sh notification — TEST FIXTURE</a></li>
+<li><a href="chat.png">Chat — backend mavjud emas</a></li>
+<li><a href="create-pet-fixture.png">Pet create — TEST FIXTURE</a></li>
+<li><a href="member-detail-fixture.png">Member detail — TEST FIXTURE</a></li>
+<li><a href="form-focus.png">Forma focus — TEST FIXTURE</a></li>
+</ul><h2>Tekshiruv natijalari</h2><ul><li>yarn typecheck — o‘tdi.</li><li>yarn lint libs/theme/colors.ts — o‘tdi (targeted lint).</li><li>yarn test — 32/32 test o‘tdi.</li><li>git diff --check — o‘tdi.</li><li>Oldin/keyin: 4 sahifa × 3 o‘lcham × 2 tema = 24 tadan holat. 12 light holatda o‘lchangan rang, chegara, shrift va balandlik signaturalari teng.</li><li>6 synthetic sahifa × 4 o‘lcham = 24 dark holat: gorizontal document overflow 0.</li><li>KO/EN/UZ/RU account/help × 390/1440px = 16 dark holat: overflow 0.</li><li>Keyboard: skip-link 2px iliq outline bilan ko‘rinadi; Enter focus’ni #main ga o‘tkazadi. Dialog Escape bilan yopiladi.</li><li>MUI dialog/drawer sirtlari #1E1E1E; matn #F5F5F5. Info alert #1C2934 / #A6C6DF bilan brauzerda tasdiqlandi.</li></ul>
+<h3>Hisoblangan kontrast</h3><p>Tekis rang juftliklari; butun sayt accessibility sertifikati emas.</p><table border="1" cellpadding="8"><tr><th>Matn / fon</th><th>Nisbat</th></tr>
+<tr><td>ink / canvas</td><td>17.18:1</td></tr>
+<tr><td>ink / surface</td><td>15.29:1</td></tr>
+<tr><td>muted / surface</td><td>6.61:1</td></tr>
+<tr><td>muted / surface-muted</td><td>7.04:1</td></tr>
+<tr><td>primary / surface</td><td>7.82:1</td></tr>
+<tr><td>on-dark / primary-fill</td><td>8.79:1</td></tr>
+<tr><td>on-dark / primary-hover</td><td>10.83:1</td></tr>
+<tr><td>error-text / error-bg</td><td>7.44:1</td></tr>
+<tr><td>warning-text / warning-bg</td><td>8.42:1</td></tr>
+<tr><td>success-text / success-bg</td><td>8.19:1</td></tr>
+<tr><td>info-text / info-bg</td><td>8.31:1</td></tr>
+<tr><td>border-strong / surface</td><td>3.37:1</td></tr>
+</table><h2>Marshrutlar qamrovi</h2><p>Guest rejimida ko‘rilgan 27 marshrut/holat. ID yoki login talab qilinadigan sahifalarda gate/loading/error holati ko‘rilgan, to‘ldirilgan sahifa sifatida baholanmagan.</p><ul>
+<li><a href="route-0.png">/ko/</a></li>
+<li><a href="route-1.png">/ko/product</a></li>
+<li><a href="route-2.png">/ko/pet</a></li>
+<li><a href="route-3.png">/ko/agent</a></li>
+<li><a href="route-4.png">/ko/account/join</a></li>
+<li><a href="route-5.png">/ko/cs</a></li>
+<li><a href="route-6.png">/ko/cs?tab=ask</a></li>
+<li><a href="route-7.png">/ko/cs?tab=my</a></li>
+<li><a href="route-8.png">/ko/cart</a></li>
+<li><a href="route-9.png">/ko/checkout</a></li>
+<li><a href="route-10.png">/ko/mypage</a></li>
+<li><a href="route-11.png">/ko/product/detail</a></li>
+<li><a href="route-12.png">/ko/pet/detail</a></li>
+<li><a href="route-13.png">/ko/member/detail</a></li>
+<li><a href="route-14.png">/ko/order/detail</a></li>
+<li><a href="route-15.png">/ko/product/create</a></li>
+<li><a href="route-16.png">/ko/product/edit</a></li>
+<li><a href="route-17.png">/ko/pet/create</a></li>
+<li><a href="route-18.png">/ko/pet/edit</a></li>
+<li><a href="route-19.png">/ko/_admin</a></li>
+<li><a href="route-20.png">/ko/_admin/overview</a></li>
+<li><a href="route-21.png">/ko/_admin/users</a></li>
+<li><a href="route-22.png">/ko/_admin/pets</a></li>
+<li><a href="route-23.png">/ko/_admin/products</a></li>
+<li><a href="route-24.png">/ko/_admin/orders</a></li>
+<li><a href="route-25.png">/ko/_admin/inquiries</a></li>
+<li><a href="route-26.png">/ko/_admin/comments</a></li>
+</ul><h2>O‘zgargan manbalar</h2><ul><li><a href="../../../libs/theme/colors.ts">libs/theme/colors.ts</a> — faqat darkColors.</li><li><a href="../../../scss/pc/shared/_dark.scss">scss/pc/shared/_dark.scss</a> — dark bilan cheklangan integratsiya uslublari.</li><li><a href="../../../scss/pc/main.scss">scss/pc/main.scss</a> — dark partial importi.</li><li>scss/README.md va docs/ai/UI_UX_RULES.md, DECISIONS.md, COMPLETED_TASKS.md — faktik hujjatlar.</li></ul>
+<h2>Cheklovlar va mijoz nuqtayi nazari</h2><p>Lokal backend, Socket.IO va chat aloqalari mavjud emas. Haqiqiy login, xarid, to‘lov, notification yetkazilishi, populated admin va restricted editor’lar tekshirilmagan. Production build bajarilmagan. Ba’zi development navigatsiyalarida o‘zgartirilmagan dynamic footer va ID’siz order detail atrofida recoverable hydration overlay kuzatildi; pet form reload’dan keyin normal ochildi. Ushbu task ularni tuzatgan deb hisoblanmaydi.</p><p>Simulyatsiya qilingan koreys mijoz nuqtayi nazari: izchil charcoal sirtlar va kamroq rang shovqini mahsulot rasmlari hamda asosiy CTA’ni ajratishga yordam berishi mumkin. Bu dizayner taxmini; haqiqiy koreys foydalanuvchi tadqiqoti yoki conversion natijasi emas.</p><p>Light palitra va sampled computed styles saqlandi; animatsiya/video kadrlarining pixel darajasida tengligi da’vo qilinmaydi. Hech qanday commit, push yoki deploy bajarilmadi.</p></body></html>
