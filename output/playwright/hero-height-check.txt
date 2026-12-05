@@ -1,0 +1,12 @@
+### Result
+[{"width":390,"height":643.1875,"overflow":0},{"width":768,"height":720,"overflow":0},{"width":1024,"height":720,"overflow":0},{"width":1440,"height":720,"overflow":0}]
+### Ran Playwright code
+```js
+await (async(page)=>{const out=[];for(const width of [390,768,1024,1440]){await page.setViewportSize({width,height:1100});await page.goto("http://localhost:3000/ko");await page.locator(".home-hero").waitFor({state:"visible"});await page.screenshot({path:"output/playwright/hero-height-"+width+".png"});out.push(await page.evaluate(()=>({width:innerWidth,height:document.querySelector(".home-hero").getBoundingClientRect().height,overflow:document.documentElement.scrollWidth-innerWidth})));}return out;})(page);
+```
+### Page
+- Page URL: http://localhost:3000/ko
+- Page Title: PetNest Korea — 반려동물이 좋아하는 모든 것
+- Console: 5 errors, 0 warnings
+### Events
+- New console entries: .playwright-cli/console-2026-12-05T18-30-34-115Z.log#L13-L41

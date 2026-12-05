@@ -1,4 +1,8 @@
 @media (max-width: 760px) {
+	.home-page {
+		--home-section-gap: 56px;
+	}
+
 	.site-header--mobile .storefront-search {
 		margin: 0 16px 12px;
 	}
