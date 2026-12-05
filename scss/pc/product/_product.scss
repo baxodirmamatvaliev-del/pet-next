@@ -3,21 +3,42 @@
 .product-card {
 	position: relative;
 	min-width: 0;
+	min-height: 100%;
+	gap: 0;
+	padding: 12px;
+	border: 1px solid var(--pet-product-card-border, var(--pet-border));
+	border-radius: 16px;
+	background: var(--pet-product-card, var(--pet-surface));
+	box-shadow: var(--pet-product-card-shadow, 0 5px 18px rgb(53 37 31 / 6%));
+	transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+
+	&:hover {
+		transform: translateY(-3px);
+		border-color: var(--pet-border-strong);
+		box-shadow: var(--pet-product-card-hover-shadow, 0 10px 24px rgb(53 37 31 / 9%));
+	}
+
+	&:focus-within {
+		outline: 2px solid var(--pet-primary);
+		outline-offset: 3px;
+	}
+
 	.product-card__favorite {
 		position: absolute;
-		top: 12px;
-		left: 12px;
+		top: 20px;
+		left: 20px;
 		z-index: 2;
-		width: 44px;
-		height: 44px;
-		background: rgb(var(--pet-surface-rgb) / 92%);
+		width: 40px;
+		height: 40px;
+		background: var(--pet-product-card, var(--pet-surface));
 		color: $muted;
-		box-shadow: 0 4px 14px rgb(var(--pet-primary-rgb) / 12%);
+		box-shadow: none;
+		border: 1px solid var(--pet-border);
 		transition: color 160ms ease, transform 160ms ease;
 		&:hover {
-			background: var(--pet-surface);
-			color: $secondary;
-			transform: translateY(-2px);
+			background: var(--pet-sage);
+			color: $primary;
+			transform: scale(1.04);
 		}
 
 		&.active {
@@ -27,10 +48,10 @@
 
 	.product-card__image {
 		position: relative;
-		aspect-ratio: 1 / 1;
+		aspect-ratio: 4 / 3;
 		display: block;
 		overflow: hidden;
-		border-radius: 15px;
+		border-radius: 12px;
 		background: var(--pet-surface-muted);
 		img {
 			object-fit: cover;
@@ -40,49 +61,106 @@
 		&:hover img {
 			transform: scale(1.03);
 		}
+
+		&:focus-visible {
+			outline: 2px solid var(--pet-primary);
+			outline-offset: 3px;
+		}
 	}
 
 	.product-card__stock {
 		position: absolute;
-		top: 12px;
-		right: 12px;
+		top: 20px;
+		right: 20px;
 		z-index: 1;
 		border-radius: 8px;
-		background: var(--pet-surface);
-		color: $primary;
+		background: var(--pet-product-card, var(--pet-surface));
+		color: $muted;
+		border: 1px solid var(--pet-border);
 		font-size: 11px;
 		font-weight: 700;
 	}
 
 	.product-card__content {
-		padding: 15px 3px 0;
+		flex: 1;
+		padding: 12px 4px 4px;
 		gap: 0;
-		h3 {
+		.product-card__title {
 			display: -webkit-box;
 			min-height: 2.8em;
 			overflow: hidden;
+			color: var(--pet-product-card-title, var(--pet-ink));
 			font-size: 15px;
 			font-weight: 700;
 			line-height: 1.4;
 			overflow-wrap: anywhere;
+			text-decoration: none;
 			-webkit-box-orient: vertical;
 			-webkit-line-clamp: 2;
+
+			&:hover {
+				color: var(--pet-primary);
+			}
 		}
 
 		strong {
 			display: block;
-			margin-top: 9px;
-			font-size: 15px;
+			margin-top: 8px;
+			color: var(--pet-product-card-price, var(--pet-primary));
+			font-size: 20px;
+			line-height: 1.35;
+			font-variant-numeric: tabular-nums;
 		}
 
-		p {
-			margin-top: 8px;
-			color: $muted;
+		.product-card__rating {
+			margin-top: 5px;
+			color: var(--pet-muted);
 			font-size: 12px;
+			line-height: 18px;
+
 			span {
 				color: var(--pet-rating);
+				font-size: 14px;
 			}
 		}
+
+		.product-card__view {
+			width: 100%;
+			min-height: 40px;
+			margin-top: 12px;
+			padding: 7px 12px;
+			border: 1px solid var(--pet-product-card-button-border, var(--pet-border));
+			border-radius: 10px;
+			background: var(--pet-product-card-button, var(--pet-surface-muted));
+			color: var(--pet-product-card-button-text, var(--pet-ink));
+			box-shadow: none;
+			font-size: 13px;
+			font-weight: 700;
+			line-height: 1.3;
+			text-decoration: none;
+			transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
+
+			&:hover {
+				border-color: var(--pet-primary);
+				background: var(--pet-primary-fill);
+				color: var(--pet-on-dark);
+				box-shadow: none;
+			}
+		}
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.product-card,
+	.product-card .product-card__image img,
+	.product-card .product-card__favorite,
+	.product-card .product-card__view {
+		transition: none;
+	}
+
+	.product-card:hover,
+	.product-card .product-card__favorite:hover {
+		transform: none;
 	}
 }
 

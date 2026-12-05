@@ -47,6 +47,18 @@
 		box-shadow: none;
 	}
 
+	.product-card {
+		--pet-product-card: #1e1e1e;
+		--pet-product-card-border: #333333;
+		--pet-product-card-title: #f5f5f5;
+		--pet-product-card-price: #f59e42;
+		--pet-product-card-button: #292929;
+		--pet-product-card-button-text: #f5f5f5;
+		--pet-product-card-button-border: #333333;
+		--pet-product-card-shadow: none;
+		--pet-product-card-hover-shadow: 0 8px 20px rgb(0 0 0 / 18%);
+	}
+
 	.MuiMenu-paper,
 	.MuiPopover-paper,
 	.MuiDialog-paper,

@@ -143,22 +143,45 @@
 
 .product-card .product-card__image {
 	border-radius: var(--pet-radius-card);
-	border: 1px solid var(--pet-border);
+	border: 0;
 }
 
 .product-card .product-card__content {
-	padding-top: var(--pet-space-4);
+	padding-top: 12px;
 
 	strong {
 		font-size: 20px;
-		line-height: 28px;
+		line-height: 1.35;
 	}
 
-	h3 {
+	.product-card__title {
 		font-weight: 500;
-		line-height: 1.5;
-		min-height: 3em;
+		line-height: 1.4;
+		min-height: 2.8em;
 	}
+}
+
+.storefront-layout .product-card {
+	min-height: 100%;
+	--pet-product-card: #fffcf8;
+	--pet-product-card-border: #ede4da;
+	--pet-product-card-title: #2d2118;
+	--pet-product-card-price: #f07824;
+	--pet-product-card-button: #f5ebe2;
+	--pet-product-card-button-text: #2d2118;
+	--pet-product-card-button-border: #ede4da;
+}
+
+.storefront-layout .product-results__grid > *,
+.storefront-layout .best-sellers .product-grid > *,
+.storefront-layout .my-favorites__grid > *,
+.storefront-layout .recently-visited__grid > *,
+.storefront-layout .product-related__grid > * {
+	min-width: 0;
+}
+
+.storefront-layout .product-card .product-card__content {
+	.product-card__title { min-height: 2.8em; }
 }
 
 .pet-care-tips__card {
