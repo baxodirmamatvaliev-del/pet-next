@@ -1,12 +1,11 @@
-import { FormEvent, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import FavoriteBorderRoundedIcon from '@mui/icons-material/FavoriteBorderRounded';
 import ShoppingCartOutlinedIcon from '@mui/icons-material/ShoppingCartOutlined';
 import MenuRoundedIcon from '@mui/icons-material/MenuRounded';
 import PersonOutlineRoundedIcon from '@mui/icons-material/PersonOutlineRounded';
 import PetsRoundedIcon from '@mui/icons-material/PetsRounded';
-import SearchRoundedIcon from '@mui/icons-material/SearchRounded';
 import { useQuery, useReactiveVar } from '@apollo/client';
-import { Box, IconButton, InputAdornment, OutlinedInput, Stack, Typography } from '@mui/material';
+import { Box, IconButton, Stack, Typography } from '@mui/material';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
@@ -29,11 +28,9 @@ const Top = () => {
 	const { t } = useTranslation();
 
 	/** STATES **/
-	const searchInputRef = useRef<HTMLInputElement>(null);
 	const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 	const headerRef = useRef<HTMLElement>(null);
 	const isHome = router.pathname === '/';
-	const showHeaderSearch = router.pathname === '/pet';
 
 	useEffect(() => {
 		let frame = 0;
@@ -74,11 +71,6 @@ const Top = () => {
 		});
 	};
 
-	const searchHandler = (event: FormEvent<HTMLFormElement>) => {
-		event.preventDefault();
-		searchProductsHandler(searchInputRef.current?.value ?? '');
-	};
-
 	const mobileMenuOpenHandler = () => {
 		setMobileMenuOpen(true);
 	};
@@ -88,7 +80,7 @@ const Top = () => {
 	};
 
 	const categoryNavigation = (
-		<Box className={`header-liquid-nav${showHeaderSearch ? ' header-liquid-nav--below' : ''}`}>
+		<Box className="header-liquid-nav">
 			<LiquidNavbar
 				layout="desktop"
 				label={t('nav.categories')}
@@ -136,7 +128,7 @@ const Top = () => {
 	} else {
 		/** RENDER PC **/
 		return (
-			<Stack component="header" ref={headerRef} className={`site-header site-header--pc${isHome ? ' site-header--home' : ''}${!showHeaderSearch ? ' site-header--inline' : ''}`}>
+			<Stack component="header" ref={headerRef} className={`site-header site-header--pc${isHome ? ' site-header--home' : ''} site-header--inline`}>
 				<Box className="header-main container">
 					{isHome && ['left', 'right'].map(side => (
 						<Image
@@ -159,24 +151,6 @@ const Top = () => {
 						</Stack>
 					</Stack>
 					{categoryNavigation}
-					{showHeaderSearch && (
-						<Box component="form" className="header-search-form" onSubmit={searchHandler}>
-							<OutlinedInput
-								key={typeof router.query.text === 'string' ? router.query.text : 'empty-search'}
-								className="header-search"
-								type="search"
-								inputRef={searchInputRef}
-								defaultValue={typeof router.query.text === 'string' ? router.query.text : ''}
-								placeholder={t('nav.searchPlaceholder')}
-								inputProps={{ 'aria-label': t('nav.search') }}
-								endAdornment={(
-									<InputAdornment position="end">
-										<IconButton type="submit" edge="end" aria-label={t('nav.submitSearch')}><SearchRoundedIcon /></IconButton>
-									</InputAdornment>
-								)}
-							/>
-						</Box>
-					)}
 					<Stack direction="row" component="nav" className="header-actions" aria-label={t('nav.accountNavigation')}>
 						<ThemeToggle />
 						<LanguageSwitcher />
