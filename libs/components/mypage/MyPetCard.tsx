@@ -17,6 +17,7 @@ interface MyPetCardProps {
 	updatePetStatusHandler: (pet: Pet, status: PetStatus) => void;
 }
 
+
 const MyPetCard = (props: MyPetCardProps) => {
 	const { t, label } = useTranslation();
 	const { pet, loading, updatePetStatusHandler } = props;
@@ -71,5 +72,5 @@ const MyPetCard = (props: MyPetCardProps) => {
 		</Stack>
 	);
 };
-
+/** VALUES **/
 export default MyPetCard;
