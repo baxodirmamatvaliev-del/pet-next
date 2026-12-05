@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Stack } from '@mui/material';
 import Head from 'next/head';
 
+import { useTranslation } from '../../i18n';
 import useDeviceDetect from '../../hooks/useDeviceDetect';
 import Chat from '../Chat';
 import Footer from '../Footer';
@@ -15,6 +16,7 @@ interface StorefrontLayoutProps {
 }
 
 const StorefrontLayout = ({ children, title, home = false }: StorefrontLayoutProps) => {
+	const { t } = useTranslation();
 	const device = useDeviceDetect();
 	const isMobile = device === 'mobile';
 
@@ -29,10 +31,15 @@ const StorefrontLayout = ({ children, title, home = false }: StorefrontLayoutPro
 				id={isMobile ? 'mobile-wrap' : 'pc-wrap'}
 				className={`storefront-layout${home ? ' home-layout' : ''}`}
 			>
+				<a className="storefront-skip-link" href="#main">
+					{t('nav.skipToContent')}
+				</a>
 				<Stack id="top">
 					<Top />
 				</Stack>
-				<Stack id="main">{children}</Stack>
+				<Stack id="main" tabIndex={-1}>
+					{children}
+				</Stack>
 				<Chat />
 				<Stack id="footer">
 					<Footer />

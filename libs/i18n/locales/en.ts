@@ -1,5 +1,6 @@
 // Yangi kalit avval shu yerga, keyin qolgan uchta lug‘atga qo‘shiladi.
 const en = {
+	"nav.skipToContent": "Skip to content",
 	"services.chatTitle": "Live Chat",
 	"services.heading": "PetNest services",
 	"services.shopping": "Shopping",

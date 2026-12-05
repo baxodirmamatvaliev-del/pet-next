@@ -1,0 +1,13 @@
+[      15ms] [LOG] [Fast Refresh] rebuilding @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[     445ms] [LOG] [Fast Refresh] done in 429ms @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[    1180ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ webpack-internal:///(pages-dir-browser)/./node_modules/react-dom/cjs/react-dom-client.development.js:28005
+[    1537ms] [LOG] [HMR] connected @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[    1978ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/graphql:1
+[    1987ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[    2990ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[    4994ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[    8996ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[   11550ms] [LOG] Download the Apollo DevTools for a better development experience: %s https://chrome.google.com/webstore/detail/apollo-client-developer-t/jdkknkkbebbapilgoeccciglkfbmbnfm @ webpack-internal:///(pages-dir-browser)/./node_modules/next/dist/next-devtools/shared/forward-logs-shared.js:45
+[   17000ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100
+[   24316ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3002/graphql:1
+[   32011ms] [ERROR] WebSocket connection to 'ws://localhost:3002/?token=' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ webpack-internal:///(pages-dir-browser)/./libs/components/Chat.tsx:100

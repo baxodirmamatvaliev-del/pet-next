@@ -72,5 +72,4 @@ const MyPetCard = (props: MyPetCardProps) => {
 		</Stack>
 	);
 };
-/** VALUES **/
 export default MyPetCard;

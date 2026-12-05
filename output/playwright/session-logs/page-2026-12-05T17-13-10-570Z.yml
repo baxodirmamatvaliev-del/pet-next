@@ -1,0 +1,212 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e3]:
+    - banner [ref=e5]:
+      - generic [ref=e6]:
+        - link "PetNest Korea home" [ref=e7] [cursor=pointer]:
+          - /url: /
+          - generic [ref=e14]:
+            - strong [ref=e15]: PetNest
+            - generic [ref=e16]: Korea
+        - navigation "Product categories" [ref=e18]:
+          - link "All Products" [ref=e20] [cursor=pointer]:
+            - /url: /product
+          - link "New" [ref=e22] [cursor=pointer]:
+            - /url: /product?sort=createdAt
+          - link "Best Sellers" [ref=e24] [cursor=pointer]:
+            - /url: /product?sort=productSold
+          - link "Community" [ref=e26] [cursor=pointer]:
+            - /url: /pet
+          - link "Help Center" [ref=e28] [cursor=pointer]:
+            - /url: /cs
+        - navigation "Account navigation" [ref=e30]:
+          - button "Switch to dark mode" [ref=e31] [cursor=pointer]
+          - generic [ref=e34]:
+            - combobox "Language" [ref=e35] [cursor=pointer]:
+              - img "English" [ref=e36]: 🇺🇸
+            - textbox [aria-hidden]: en
+            - group [aria-hidden]
+          - link "Favorites" [ref=e37] [cursor=pointer]:
+            - /url: /mypage?category=myFavorites
+          - link "Login" [ref=e41] [cursor=pointer]:
+            - /url: /account/join
+          - link "Shopping Cart" [ref=e45] [cursor=pointer]:
+            - /url: /cart
+            - generic [ref=e48]: Cart
+            - generic [ref=e49]: "0"
+    - main [ref=e51]:
+      - region "Everything they love" [ref=e52]:
+        - generic [ref=e53]:
+          - heading "Everything they love" [level=1] [ref=e54]: Everythingthey love
+          - generic [ref=e55]:
+            - link "Shop Dogs" [ref=e56] [cursor=pointer]:
+              - /url: /product?category=DOG
+            - link "Shop Cats" [ref=e57] [cursor=pointer]:
+              - /url: /product?category=CAT
+      - region "About PetNest" [ref=e58]:
+        - generic [ref=e59]:
+          - heading "About PetNest" [level=2] [ref=e60]
+          - paragraph [ref=e67]: A little care. A happier everyday.
+          - paragraph [ref=e68]: PetNest brings pet essentials and a community of animal lovers together. Explore products for dogs and cats, meet fellow pet parents, and find practical care tips for life with your companion.
+        - img "A brown and white dog peeking over an orange line with its front paws resting on the edge" [ref=e70]
+      - region "Pet Care Tips" [ref=e71]:
+        - heading "Pet Care Tips" [level=2] [ref=e72]
+        - generic [ref=e73]:
+          - article [ref=e74]:
+            - img "A brown dog resting on a sofa" [ref=e76]
+            - generic [ref=e77]:
+              - generic [ref=e78]: DAILY CARE
+              - heading "Daily dog walks" [level=3] [ref=e79]
+              - 'button "Daily dog walks: Read more" [ref=e80] [cursor=pointer]': Read more
+          - article [ref=e84]:
+            - img "A grey cat looking out of a window" [ref=e86]
+            - generic [ref=e87]:
+              - generic [ref=e88]: HEALTH
+              - heading "Keeping your cat hydrated" [level=3] [ref=e89]
+              - 'button "Keeping your cat hydrated: Read more" [ref=e90] [cursor=pointer]': Read more
+          - article [ref=e94]:
+            - img "A small white dog beside a person’s hand" [ref=e96]
+            - generic [ref=e97]:
+              - generic [ref=e98]: NUTRITION
+              - heading "Building good feeding habits" [level=3] [ref=e99]
+              - 'button "Building good feeding habits: Read more" [ref=e100] [cursor=pointer]': Read more
+          - article [ref=e104]:
+            - img "A small dog wearing a green bow" [ref=e106]
+            - generic [ref=e107]:
+              - generic [ref=e108]: LIFESTYLE
+              - heading "Making time for play" [level=3] [ref=e109]
+              - 'button "Making time for play: Read more" [ref=e110] [cursor=pointer]': Read more
+      - generic [ref=e114]:
+        - generic [ref=e115]:
+          - generic [ref=e116]:
+            - text: Customer favorites
+            - heading "Best Sellers" [level=2] [ref=e117]
+          - link "View all" [ref=e118] [cursor=pointer]:
+            - /url: /product?sort=productSold
+        - paragraph [ref=e121]: Loading products...
+      - region "Community" [ref=e122]:
+        - generic [ref=e123]:
+          - generic [ref=e124]:
+            - text: Dogs & cats looking for a home
+            - heading "Community" [level=2] [ref=e125]
+          - link "View all" [ref=e126] [cursor=pointer]:
+            - /url: /pet?input=%7B%22page%22%3A1%2C%22limit%22%3A9%2C%22sort%22%3A%22createdAt%22%2C%22direction%22%3A%22DESC%22%2C%22search%22%3A%7B%22typeList%22%3A%5B%22DOG%22%2C%22CAT%22%5D%7D%7D
+        - paragraph [ref=e130]: Loading community listings...
+      - region "Seller" [ref=e131]:
+        - heading "Seller" [level=2] [ref=e133]
+        - progressbar "Seller" [ref=e136]
+      - region "Fluffy paws, happy moments" [ref=e139]:
+        - generic [ref=e140]:
+          - generic [ref=e141]: A little moment of happiness
+          - heading "Fluffy paws, happy moments" [level=2] [ref=e148]
+        - iframe [ref=e150]:
+          - generic [ref=f1e1]:
+            - generic "YouTube 동영상 플레이어" [ref=f1e3]
+            - generic [ref=f1e5]:
+              - generic:
+                - generic:
+                  - generic [ref=f1e6] [cursor=pointer]
+                  - button "동영상 재생" [ref=f1e10] [cursor=pointer]
+                  - button "재생 컨트롤 숨기기" [ref=f1e12] [cursor=pointer]
+                  - generic [ref=f1e14]:
+                    - generic [ref=f1e21]:
+                      - generic [ref=f1e22]:
+                        - link "아기 솜사탕 어린시절 모음 🐥 귀여운 아기 강아지 행성이 🐰" [ref=f1e23] [cursor=pointer]:
+                          - /url: https://www.youtube.com/watch?v=exftKarulWg
+                        - link "소녀의행성 Girlsplanet" [ref=f1e24] [cursor=pointer]:
+                          - /url: /channel/UC-IYpdOqjkER7B6cnChwlhA
+                      - generic [ref=f1e26]:
+                        - button [ref=f1e27] [cursor=pointer]
+                        - generic [ref=f1e29]:
+                          - generic: 소녀의행성 Girlsplanet
+                          - generic: 구독자 101만명
+                    - generic [ref=f1e30]:
+                      - button "공유" [ref=f1e33] [cursor=pointer]
+                      - link "YouTube에서 보기" [ref=f1e44] [cursor=pointer]:
+                        - /url: https://www.youtube.com/watch?v=exftKarulWg
+                        - generic [ref=f1e45]: "다음에서 보기:"
+        - generic [ref=e151]: 소녀의행성 · GirlsPlanet
+      - region "PetNest services" [ref=e153]:
+        - heading "PetNest services" [level=2] [ref=e155]
+        - tablist "PetNest services" [ref=e158]:
+          - tab "Shopping" [selected] [ref=e159] [cursor=pointer]
+          - tab "Community" [ref=e160] [cursor=pointer]
+          - tab "Customer Support" [ref=e161] [cursor=pointer]
+        - tabpanel "Shopping" [ref=e162]:
+          - generic [ref=e163]:
+            - link "Delivery information Ask the seller about delivery fees and estimated arrival. View details" [ref=e164] [cursor=pointer]:
+              - /url: /cs?tab=ask
+              - generic [ref=e168]:
+                - heading "Delivery information" [level=3] [ref=e169]
+                - generic [ref=e170]: Ask the seller about delivery fees and estimated arrival.
+              - generic [ref=e171]: View details
+            - link "Order updates Check your orders and delivery status in My Account. View details" [ref=e174] [cursor=pointer]:
+              - /url: /mypage?category=myOrders
+              - generic [ref=e179]:
+                - heading "Order updates" [level=3] [ref=e180]
+                - generic [ref=e181]: Check your orders and delivery status in My Account.
+              - generic [ref=e182]: View details
+            - link "Returns & exchanges Contact the seller about the conditions for your item. View details" [ref=e185] [cursor=pointer]:
+              - /url: /cs?tab=ask
+              - generic [ref=e189]:
+                - heading "Returns & exchanges" [level=3] [ref=e190]
+                - generic [ref=e191]: Contact the seller about the conditions for your item.
+              - generic [ref=e192]: View details
+    - button "Open live chat" [ref=e195] [cursor=pointer]
+    - contentinfo [ref=e200]:
+      - generic [ref=e201]:
+        - generic [ref=e202]:
+          - paragraph [ref=e203]: PetNest Korea
+          - paragraph [ref=e204]: Everything they love. Happy pets, happy families.
+        - navigation "Footer navigation" [ref=e205]:
+          - generic [ref=e206]:
+            - paragraph [ref=e207]: Shop
+            - list [ref=e208]:
+              - listitem [ref=e209]:
+                - link "Dogs" [ref=e210] [cursor=pointer]:
+                  - /url: /product?category=DOG
+              - listitem [ref=e211]:
+                - link "Cats" [ref=e212] [cursor=pointer]:
+                  - /url: /product?category=CAT
+              - listitem [ref=e213]:
+                - link "Best Sellers" [ref=e214] [cursor=pointer]:
+                  - /url: /product?sort=productSold
+          - generic [ref=e215]:
+            - paragraph [ref=e216]: Your account
+            - list [ref=e217]:
+              - listitem [ref=e218]:
+                - link "My Orders" [ref=e219] [cursor=pointer]:
+                  - /url: /mypage?category=myOrders
+              - listitem [ref=e220]:
+                - link "Favorites" [ref=e221] [cursor=pointer]:
+                  - /url: /mypage?category=myFavorites
+              - listitem [ref=e222]:
+                - link "My Profile" [ref=e223] [cursor=pointer]:
+                  - /url: /mypage?category=myProfile
+          - generic [ref=e224]:
+            - paragraph [ref=e225]: Explore
+            - list [ref=e226]:
+              - listitem [ref=e227]:
+                - link "Community" [ref=e228] [cursor=pointer]:
+                  - /url: /pet
+              - listitem [ref=e229]:
+                - link "Seller" [ref=e230] [cursor=pointer]:
+                  - /url: /#agents
+              - listitem [ref=e231]:
+                - link "Help Center" [ref=e232] [cursor=pointer]:
+                  - /url: /cs
+              - listitem [ref=e233]:
+                - link "Create listing" [ref=e234] [cursor=pointer]:
+                  - /url: /pet/create
+      - generic [ref=e235]:
+        - generic [ref=e236]: © 2026 PetNest Korea. All rights reserved.
+        - button "Drop them again" [ref=e238] [cursor=pointer]
+      - img "PetNest" [ref=e239]:
+        - generic [aria-hidden] [ref=e240]: P
+        - generic [aria-hidden] [ref=e241]: e
+        - generic [aria-hidden] [ref=e242]: t
+        - generic [aria-hidden] [ref=e243]: "N"
+        - generic [aria-hidden] [ref=e244]: e
+        - generic [aria-hidden] [ref=e245]: s
+        - generic [aria-hidden] [ref=e246]: t
+      - paragraph [ref=e247]: Six fuzzy creatures sit along the bottom of the footer. Drag them around, or click one to make it hop. Use the drop button to replay; reduced motion keeps them still.
+  - alert [ref=e248]

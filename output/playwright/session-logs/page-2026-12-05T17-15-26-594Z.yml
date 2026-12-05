@@ -1,0 +1,137 @@
+- generic [ref=f10e1]:
+  - generic [ref=f10e3]:
+    - link "Skip to content" [ref=f10e4] [cursor=pointer]:
+      - /url: "#main"
+    - banner [ref=f10e6]:
+      - generic [ref=f10e7]:
+        - link "PetNest Korea home" [ref=f10e181] [cursor=pointer]:
+          - /url: /
+          - generic [ref=f10e188]:
+            - strong [ref=f10e189]: PetNest
+            - generic [ref=f10e190]: Korea
+        - navigation "Shopping actions" [ref=f10e191]:
+          - button "Switch to dark mode" [ref=f10e192] [cursor=pointer]
+        - button "Open menu" [ref=f10e195] [cursor=pointer]
+    - main [ref=f10e49]:
+      - generic [ref=f10e50]:
+        - generic [ref=f10e51]:
+          - paragraph [ref=f10e52]: Home / Shop
+          - heading "All Pet Products" [level=1] [ref=f10e53]
+        - generic [ref=f10e57]:
+          - combobox "Sort by" [ref=f10e58] [cursor=pointer]: Newest
+          - textbox [aria-hidden]: createdAt
+          - group [aria-hidden]
+      - complementary [ref=f10e198]:
+        - generic [ref=f10e201]:
+          - searchbox "Search products" [ref=f10e202]
+          - button "Submit search" [ref=f10e204] [cursor=pointer]
+          - group [aria-hidden]
+        - group [ref=f10e207]:
+          - generic "Filters (0)" [active] [ref=f10e208] [cursor=pointer]
+          - generic [ref=f10e247]:
+            - generic [ref=f10e248]:
+              - generic [ref=f10e249]: Pet
+              - generic [ref=f10e250]:
+                - generic [ref=f10e251] [cursor=pointer]:
+                  - checkbox "Dogs" [ref=f10e253]
+                  - generic [ref=f10e256]: Dogs
+                - generic [ref=f10e257] [cursor=pointer]:
+                  - checkbox "Cats" [ref=f10e259]
+                  - generic [ref=f10e262]: Cats
+            - generic [ref=f10e263]:
+              - generic [ref=f10e264]: Product type
+              - generic [ref=f10e265]:
+                - generic [ref=f10e266] [cursor=pointer]:
+                  - checkbox "Food" [ref=f10e268]
+                  - generic [ref=f10e271]: Food
+                - generic [ref=f10e272] [cursor=pointer]:
+                  - checkbox "Toys" [ref=f10e274]
+                  - generic [ref=f10e277]: Toys
+                - generic [ref=f10e278] [cursor=pointer]:
+                  - checkbox "Beds" [ref=f10e280]
+                  - generic [ref=f10e283]: Beds
+                - generic [ref=f10e284] [cursor=pointer]:
+                  - checkbox "Harnesses" [ref=f10e286]
+                  - generic [ref=f10e289]: Harnesses
+                - generic [ref=f10e290] [cursor=pointer]:
+                  - checkbox "Accessories" [ref=f10e292]
+                  - generic [ref=f10e295]: Accessories
+                - generic [ref=f10e296] [cursor=pointer]:
+                  - checkbox "Other" [ref=f10e298]
+                  - generic [ref=f10e301]: Other
+          - button "Reset filters" [ref=f10e302] [cursor=pointer]
+      - status [ref=f10e210]:
+        - generic [ref=f10e211]:
+          - paragraph [ref=f10e212]: Products could not be loaded.
+          - button "Try again" [ref=f10e213] [cursor=pointer]
+    - button "Open live chat" [ref=f10e127] [cursor=pointer]
+    - contentinfo [ref=f10e132]:
+      - generic [ref=f10e133]:
+        - generic [ref=f10e134]:
+          - paragraph [ref=f10e135]: PetNest Korea
+          - paragraph [ref=f10e136]: Everything they love. Happy pets, happy families.
+        - navigation "Footer navigation" [ref=f10e137]:
+          - generic [ref=f10e138]:
+            - paragraph [ref=f10e139]: Shop
+            - list [ref=f10e140]:
+              - listitem [ref=f10e141]:
+                - link "Dogs" [ref=f10e142] [cursor=pointer]:
+                  - /url: /product?category=DOG
+              - listitem [ref=f10e143]:
+                - link "Cats" [ref=f10e144] [cursor=pointer]:
+                  - /url: /product?category=CAT
+              - listitem [ref=f10e145]:
+                - link "Best Sellers" [ref=f10e146] [cursor=pointer]:
+                  - /url: /product?sort=productSold
+          - generic [ref=f10e147]:
+            - paragraph [ref=f10e148]: Your account
+            - list [ref=f10e149]:
+              - listitem [ref=f10e150]:
+                - link "My Orders" [ref=f10e151] [cursor=pointer]:
+                  - /url: /mypage?category=myOrders
+              - listitem [ref=f10e152]:
+                - link "Favorites" [ref=f10e153] [cursor=pointer]:
+                  - /url: /mypage?category=myFavorites
+              - listitem [ref=f10e154]:
+                - link "My Profile" [ref=f10e155] [cursor=pointer]:
+                  - /url: /mypage?category=myProfile
+          - generic [ref=f10e156]:
+            - paragraph [ref=f10e157]: Explore
+            - list [ref=f10e158]:
+              - listitem [ref=f10e159]:
+                - link "Community" [ref=f10e160] [cursor=pointer]:
+                  - /url: /pet
+              - listitem [ref=f10e161]:
+                - link "Seller" [ref=f10e162] [cursor=pointer]:
+                  - /url: /#agents
+              - listitem [ref=f10e163]:
+                - link "Help Center" [ref=f10e164] [cursor=pointer]:
+                  - /url: /cs
+              - listitem [ref=f10e165]:
+                - link "Create listing" [ref=f10e166] [cursor=pointer]:
+                  - /url: /pet/create
+      - generic [ref=f10e167]:
+        - generic [ref=f10e168]: © 2026 PetNest Korea. All rights reserved.
+        - button "Drop them again" [ref=f10e170] [cursor=pointer]
+      - img "PetNest" [ref=f10e171]:
+        - generic [aria-hidden] [ref=f10e172]: P
+        - generic [aria-hidden] [ref=f10e173]: e
+        - generic [aria-hidden] [ref=f10e174]: t
+        - generic [aria-hidden] [ref=f10e175]: "N"
+        - generic [aria-hidden] [ref=f10e176]: e
+        - generic [aria-hidden] [ref=f10e177]: s
+        - generic [aria-hidden] [ref=f10e178]: t
+      - paragraph [ref=f10e179]: Six fuzzy creatures sit along the bottom of the footer. Drag them around, or click one to make it hop. Use the drop button to replay; reduced motion keeps them still.
+    - navigation "Shopping actions" [ref=f10e215]:
+      - link "Home" [ref=f10e217] [cursor=pointer]:
+        - /url: /
+      - link "All Products" [ref=f10e223] [cursor=pointer]:
+        - /url: /product
+      - link "Favorites" [ref=f10e229] [cursor=pointer]:
+        - /url: /account/join?referrer=%2Fmypage%3Fcategory%3DmyFavorites
+      - 'link "Cart, Items: 0" [ref=f10e235] [cursor=pointer]':
+        - /url: /cart
+        - generic [ref=f10e240]: Cart
+      - link "My Account" [ref=f10e241] [cursor=pointer]:
+        - /url: /account/join?referrer=%2Fmypage
+  - alert [ref=f10e180]

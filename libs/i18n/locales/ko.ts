@@ -1,6 +1,7 @@
 import type { Dictionary } from './en';
 
 const ko: Dictionary = {
+	"nav.skipToContent": "본문으로 건너뛰기",
 	"services.chatTitle": "실시간 채팅",
 	"services.heading": "PetNest 서비스",
 	"services.shopping": "쇼핑",

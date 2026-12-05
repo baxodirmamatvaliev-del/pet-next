@@ -55,3 +55,27 @@
 		}
 	}
 }
+
+.storefront-skip-link {
+	position: fixed;
+	top: 12px;
+	left: 16px;
+	z-index: 1400;
+	padding: 12px 20px;
+	transform: translateY(calc(-100% - 16px));
+	border: 2px solid var(--pet-primary);
+	border-radius: 10px;
+	background: var(--pet-surface);
+	color: var(--pet-ink);
+	font-weight: 700;
+
+	&:focus {
+		transform: translateY(0);
+		outline: 2px solid var(--pet-primary);
+		outline-offset: 3px;
+	}
+}
+
+.storefront-layout #main {
+	scroll-margin-top: 150px;
+}

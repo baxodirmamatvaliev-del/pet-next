@@ -1,6 +1,7 @@
 import type { Dictionary } from './en';
 
 const ru: Dictionary = {
+	"nav.skipToContent": "Перейти к содержимому",
 	"services.chatTitle": "Онлайн-чат",
 	"services.heading": "Сервисы PetNest",
 	"services.shopping": "Покупки",

@@ -11,6 +11,7 @@
 		.product-list-page__heading {
 			align-items: flex-start;
 			gap: 20px;
+			padding-bottom: 20px;
 			h1 {
 				font-size: 28px;
 			}
@@ -20,7 +21,9 @@
 			}
 
 			.MuiFormControl-root {
-				max-width: 135px;
+				min-width: 0;
+				width: 100%;
+				max-width: 220px;
 			}
 		}
 
@@ -30,6 +33,7 @@
 		}
 
 		.product-filter {
+			padding-top: 20px;
 			padding-right: 0;
 			border-right: 0;
 			gap: 12px;
@@ -42,6 +46,8 @@
 					cursor: pointer;
 					font-size: 14px;
 					font-weight: 700;
+					background: var(--pet-surface);
+					color: var(--pet-ink);
 				}
 
 				summary:focus-visible {

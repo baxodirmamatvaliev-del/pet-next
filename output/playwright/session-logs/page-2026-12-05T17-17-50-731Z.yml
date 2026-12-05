@@ -1,0 +1,125 @@
+- generic [ref=f28e1]:
+  - generic [ref=f28e3]:
+    - link [ref=f28e155] [cursor=pointer]:
+      - /url: "#main"
+      - text: Skip to content
+    - banner [ref=f28e6]:
+      - generic [ref=f28e7]:
+        - link [ref=f28e156] [cursor=pointer]:
+          - /url: /
+          - generic [ref=f28e15]:
+            - strong [ref=f28e16]: PetNest
+            - generic [ref=f28e17]: Korea
+        - navigation [ref=f28e157]:
+          - button [ref=f28e158] [cursor=pointer]
+        - button [ref=f28e159] [cursor=pointer]
+    - main [ref=f28e26]:
+      - generic [ref=f28e27]:
+        - generic [ref=f28e28]:
+          - paragraph [ref=f28e29]: Home / Shop
+          - heading [level=1] [ref=f28e160]: All Pet Products
+        - generic [ref=f28e33]:
+          - combobox [expanded] [ref=f28e161] [cursor=pointer]: Newest
+          - textbox [aria-hidden]: createdAt
+          - group [aria-hidden]
+      - complementary [ref=f28e140]:
+        - generic [ref=f28e143]:
+          - searchbox [ref=f28e162]: test harness
+          - button [ref=f28e163] [cursor=pointer]
+          - group [aria-hidden]
+        - group [ref=f28e149]:
+          - generic [ref=f28e164] [cursor=pointer]: Filters (0)
+      - status [ref=f28e151]:
+        - generic [ref=f28e152]:
+          - paragraph [ref=f28e153]: Products could not be loaded.
+          - button [ref=f28e165] [cursor=pointer]: Try again
+    - button [ref=f28e166] [cursor=pointer]
+    - contentinfo [ref=f28e54]:
+      - generic [ref=f28e55]:
+        - generic [ref=f28e56]:
+          - paragraph [ref=f28e57]: PetNest Korea
+          - paragraph [ref=f28e58]: Everything they love. Happy pets, happy families.
+        - navigation [ref=f28e167]:
+          - generic [ref=f28e60]:
+            - paragraph [ref=f28e61]: Shop
+            - list [ref=f28e62]:
+              - listitem [ref=f28e63]:
+                - link [ref=f28e168] [cursor=pointer]:
+                  - /url: /product?category=DOG
+                  - text: Dogs
+              - listitem [ref=f28e65]:
+                - link [ref=f28e169] [cursor=pointer]:
+                  - /url: /product?category=CAT
+                  - text: Cats
+              - listitem [ref=f28e67]:
+                - link [ref=f28e170] [cursor=pointer]:
+                  - /url: /product?sort=productSold
+                  - text: Best Sellers
+          - generic [ref=f28e69]:
+            - paragraph [ref=f28e70]: Your account
+            - list [ref=f28e71]:
+              - listitem [ref=f28e72]:
+                - link [ref=f28e171] [cursor=pointer]:
+                  - /url: /mypage?category=myOrders
+                  - text: My Orders
+              - listitem [ref=f28e74]:
+                - link [ref=f28e172] [cursor=pointer]:
+                  - /url: /mypage?category=myFavorites
+                  - text: Favorites
+              - listitem [ref=f28e76]:
+                - link [ref=f28e173] [cursor=pointer]:
+                  - /url: /mypage?category=myProfile
+                  - text: My Profile
+          - generic [ref=f28e78]:
+            - paragraph [ref=f28e79]: Explore
+            - list [ref=f28e80]:
+              - listitem [ref=f28e81]:
+                - link [ref=f28e174] [cursor=pointer]:
+                  - /url: /pet
+                  - text: Community
+              - listitem [ref=f28e83]:
+                - link [ref=f28e175] [cursor=pointer]:
+                  - /url: /#agents
+                  - text: Seller
+              - listitem [ref=f28e85]:
+                - link [ref=f28e176] [cursor=pointer]:
+                  - /url: /cs
+                  - text: Help Center
+              - listitem [ref=f28e87]:
+                - link [ref=f28e177] [cursor=pointer]:
+                  - /url: /pet/create
+                  - text: Create listing
+      - generic [ref=f28e89]:
+        - generic [ref=f28e90]: © 2026 PetNest Korea. All rights reserved.
+        - button [ref=f28e178] [cursor=pointer]: Drop them again
+      - img [ref=f28e179]:
+        - generic [aria-hidden] [ref=f28e94]: P
+        - generic [aria-hidden] [ref=f28e95]: e
+        - generic [aria-hidden] [ref=f28e96]: t
+        - generic [aria-hidden] [ref=f28e97]: "N"
+        - generic [aria-hidden] [ref=f28e98]: e
+        - generic [aria-hidden] [ref=f28e99]: s
+        - generic [aria-hidden] [ref=f28e100]: t
+      - paragraph [ref=f28e101]: Six fuzzy creatures sit along the bottom of the footer. Drag them around, or click one to make it hop. Use the drop button to replay; reduced motion keeps them still.
+    - navigation [ref=f28e180]:
+      - link [ref=f28e181] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f28e110]: Home
+      - link [ref=f28e182] [cursor=pointer]:
+        - /url: /product
+        - generic [ref=f28e116]: All Products
+      - link [ref=f28e183] [cursor=pointer]:
+        - /url: /account/join?referrer=%2Fmypage%3Fcategory%3DmyFavorites
+        - generic [ref=f28e122]: Favorites
+      - link [ref=f28e184] [cursor=pointer]:
+        - /url: /cart
+        - generic [ref=f28e128]: Cart
+      - link [ref=f28e185] [cursor=pointer]:
+        - /url: /account/join?referrer=%2Fmypage
+        - generic [ref=f28e134]: My Account
+  - alert [ref=f28e135]: Shop | PetNest Korea
+  - listbox [ref=f28e188]:
+    - option "Newest" [active] [selected] [ref=f28e189] [cursor=pointer]
+    - option "Best selling" [ref=f28e190] [cursor=pointer]
+    - option "Highest rated" [ref=f28e191] [cursor=pointer]
+    - option "Product name" [ref=f28e192] [cursor=pointer]

@@ -1,6 +1,7 @@
 import type { Dictionary } from './en';
 
 const uz: Dictionary = {
+	"nav.skipToContent": "Asosiy mazmunga o‘tish",
 	"services.chatTitle": "Jonli chat",
 	"services.heading": "PetNest xizmatlari",
 	"services.shopping": "Xaridlar",

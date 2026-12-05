@@ -26,9 +26,13 @@ const Faq = () => {
 	];
 
 	const device = useDeviceDetect();
-	const content = faqItems.map((item) => (
+	const content = faqItems.map((item, index) => (
 		<Accordion key={item.question} disableGutters elevation={0}>
-			<AccordionSummary expandIcon={<ExpandMoreRoundedIcon />}>
+			<AccordionSummary
+				id={`faq-question-${index}`}
+				aria-controls={`faq-answer-${index}`}
+				expandIcon={<ExpandMoreRoundedIcon />}
+			>
 				<Typography component="strong">{item.question}</Typography>
 			</AccordionSummary>
 			<AccordionDetails>

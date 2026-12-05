@@ -1,0 +1,112 @@
+- generic [ref=f27e1]:
+  - generic [ref=f27e3]:
+    - link "Skip to content" [ref=f27e4] [cursor=pointer]:
+      - /url: "#main"
+    - banner [ref=f27e6]:
+      - generic [ref=f27e7]:
+        - link "PetNest Korea home" [ref=f27e146] [cursor=pointer]:
+          - /url: /
+          - generic [ref=f27e153]:
+            - strong [ref=f27e154]: PetNest
+            - generic [ref=f27e155]: Korea
+        - navigation "Shopping actions" [ref=f27e156]:
+          - button "Switch to light mode" [ref=f27e157] [cursor=pointer]
+        - button "Open menu" [ref=f27e160] [cursor=pointer]
+    - main [ref=f27e52]:
+      - text: WE ARE HERE TO HELP
+      - heading "Help Center" [level=1] [ref=f27e53]
+      - paragraph [ref=f27e54]: Find an answer or contact a PetNest agent or admin directly.
+      - navigation "Help Center" [ref=f27e55]:
+        - link "FAQ" [ref=f27e56] [cursor=pointer]:
+          - /url: /cs?tab=faq
+        - link "Ask for help" [ref=f27e57] [cursor=pointer]:
+          - /url: /cs?tab=ask
+        - link "My requests" [ref=f27e58] [cursor=pointer]:
+          - /url: /cs?tab=my
+      - generic [ref=f27e59]:
+        - generic [ref=f27e60]:
+          - heading [level=3] [ref=f27e61]:
+            - button [expanded] [active] [ref=f27e62] [cursor=pointer]:
+              - strong [ref=f27e64]: How can I contact an agent?
+          - region "How can I contact an agent?" [ref=f27e199]:
+            - paragraph [ref=f27e201]: Open Ask for help, choose Agents, then select the agent you want to contact.
+        - heading [level=3] [ref=f27e69]:
+          - button [ref=f27e70] [cursor=pointer]:
+            - strong [ref=f27e72]: How do I contact the PetNest admin?
+        - heading [level=3] [ref=f27e77]:
+          - button [ref=f27e78] [cursor=pointer]:
+            - strong [ref=f27e80]: Where can I see the reply?
+        - heading [level=3] [ref=f27e85]:
+          - button [ref=f27e86] [cursor=pointer]:
+            - strong [ref=f27e88]: Can I pay by card here?
+    - button "Open live chat" [ref=f27e92] [cursor=pointer]
+    - contentinfo [ref=f27e97]:
+      - generic [ref=f27e98]:
+        - generic [ref=f27e99]:
+          - paragraph [ref=f27e100]: PetNest Korea
+          - paragraph [ref=f27e101]: Everything they love. Happy pets, happy families.
+        - navigation "Footer navigation" [ref=f27e102]:
+          - generic [ref=f27e103]:
+            - paragraph [ref=f27e104]: Shop
+            - list [ref=f27e105]:
+              - listitem [ref=f27e106]:
+                - link "Dogs" [ref=f27e107] [cursor=pointer]:
+                  - /url: /product?category=DOG
+              - listitem [ref=f27e108]:
+                - link "Cats" [ref=f27e109] [cursor=pointer]:
+                  - /url: /product?category=CAT
+              - listitem [ref=f27e110]:
+                - link "Best Sellers" [ref=f27e111] [cursor=pointer]:
+                  - /url: /product?sort=productSold
+          - generic [ref=f27e112]:
+            - paragraph [ref=f27e113]: Your account
+            - list [ref=f27e114]:
+              - listitem [ref=f27e115]:
+                - link "My Orders" [ref=f27e116] [cursor=pointer]:
+                  - /url: /mypage?category=myOrders
+              - listitem [ref=f27e117]:
+                - link "Favorites" [ref=f27e118] [cursor=pointer]:
+                  - /url: /mypage?category=myFavorites
+              - listitem [ref=f27e119]:
+                - link "My Profile" [ref=f27e120] [cursor=pointer]:
+                  - /url: /mypage?category=myProfile
+          - generic [ref=f27e121]:
+            - paragraph [ref=f27e122]: Explore
+            - list [ref=f27e123]:
+              - listitem [ref=f27e124]:
+                - link "Community" [ref=f27e125] [cursor=pointer]:
+                  - /url: /pet
+              - listitem [ref=f27e126]:
+                - link "Seller" [ref=f27e127] [cursor=pointer]:
+                  - /url: /#agents
+              - listitem [ref=f27e128]:
+                - link "Help Center" [ref=f27e129] [cursor=pointer]:
+                  - /url: /cs
+              - listitem [ref=f27e130]:
+                - link "Create listing" [ref=f27e131] [cursor=pointer]:
+                  - /url: /pet/create
+      - generic [ref=f27e132]:
+        - generic [ref=f27e133]: © 2026 PetNest Korea. All rights reserved.
+        - button "Drop them again" [ref=f27e135] [cursor=pointer]
+      - img "PetNest" [ref=f27e136]:
+        - generic [aria-hidden] [ref=f27e137]: P
+        - generic [aria-hidden] [ref=f27e138]: e
+        - generic [aria-hidden] [ref=f27e139]: t
+        - generic [aria-hidden] [ref=f27e140]: "N"
+        - generic [aria-hidden] [ref=f27e141]: e
+        - generic [aria-hidden] [ref=f27e142]: s
+        - generic [aria-hidden] [ref=f27e143]: t
+      - paragraph [ref=f27e144]: Six fuzzy creatures sit along the bottom of the footer. Drag them around, or click one to make it hop. Use the drop button to replay; reduced motion keeps them still.
+    - navigation "Shopping actions" [ref=f27e164]:
+      - link "Home" [ref=f27e166] [cursor=pointer]:
+        - /url: /
+      - link "All Products" [ref=f27e172] [cursor=pointer]:
+        - /url: /product
+      - link "Favorites" [ref=f27e178] [cursor=pointer]:
+        - /url: /account/join?referrer=%2Fmypage%3Fcategory%3DmyFavorites
+      - 'link "Cart, Items: 0" [ref=f27e184] [cursor=pointer]':
+        - /url: /cart
+        - generic [ref=f27e189]: Cart
+      - link "My Account" [ref=f27e190] [cursor=pointer]:
+        - /url: /account/join?referrer=%2Fmypage
+  - alert [ref=f27e145]

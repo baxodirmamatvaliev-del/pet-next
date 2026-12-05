@@ -38,18 +38,18 @@ const CS: NextPage = () => {
 	const isAgent = member?.memberType === MemberType.AGENT;
 	const content = (
 		<>
-			<Stack direction="row" className="cs-page__tabs">
-				<Button component={Link} href="/cs?tab=faq" className={tab === 'faq' ? 'active' : ''}>
+			<Stack component="nav" aria-label={t('nav.help')} direction="row" className="cs-page__tabs">
+				<Button component={Link} href="/cs?tab=faq" aria-current={tab === 'faq' ? 'page' : undefined} className={tab === 'faq' ? 'active' : ''}>
 					{t('ui.faq')}
 				</Button>
-				<Button component={Link} href="/cs?tab=ask" className={tab === 'ask' ? 'active' : ''}>
+				<Button component={Link} href="/cs?tab=ask" aria-current={tab === 'ask' ? 'page' : undefined} className={tab === 'ask' ? 'active' : ''}>
 					{t('ui.askForHelp')}
 				</Button>
-				<Button component={Link} href="/cs?tab=my" className={tab === 'my' ? 'active' : ''}>
+				<Button component={Link} href="/cs?tab=my" aria-current={tab === 'my' ? 'page' : undefined} className={tab === 'my' ? 'active' : ''}>
 					{t('ui.myRequests')}
 				</Button>
 				{isAgent && (
-					<Button component={Link} href="/cs?tab=inbox" className={tab === 'inbox' ? 'active' : ''}>
+					<Button component={Link} href="/cs?tab=inbox" aria-current={tab === 'inbox' ? 'page' : undefined} className={tab === 'inbox' ? 'active' : ''}>
 						{t('ui.agentInbox')}
 					</Button>
 				)}

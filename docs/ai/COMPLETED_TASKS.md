@@ -238,3 +238,27 @@ Verification: final `yarn typecheck`, targeted ESLint, all 32 existing `yarn tes
 Replaced `public/img/hero-cat.png` with the user-supplied AI-generated silver tabby PNG, preserving all 1756×895 pixels and original bytes (SHA-256 `2bad9571a9b7b233ce7a6479a3dc095d7722a042352bb83751d1398817626374`). Removed Hero development/hostname/loading gates and the separate production background. Removed Git/Docker exclusions and added the PNG to the Git index. Consolidated desktop styles and put the existing mobile crop into the mobile SCSS rules; preserved the wave mask, buttons and animation code. Updated the asset provenance/permission decision, marking earlier Hero preview restrictions superseded.
 
 Verification: final `yarn typecheck`, targeted Hero ESLint, `yarn build` (104 static locale pages, explicit localhost:3002 public API variables) and `git diff --check` passed. Production standalone serves the PNG with HTTP 200 and unchanged bytes. Docker inclusion was checked statically against `.dockerignore` and the existing public-directory COPY; no Docker build was run. Browser checks cover 390/768/1024/1440px and both themes; no horizontal overflow. Backend requests failed because localhost:3002 was unavailable; no live backend flow was tested. No commit, push or deployment.
+
+## 2026-12-06 — Focused storefront usability and responsive polish
+
+**Scope:** Audited the homepage, product catalog, help center and account screen. Retained the existing warm theme, MUI/SCSS architecture, animations, routing and data handlers. This is a focused catalog/support/accessibility improvement, not a full-site redesign or accessibility certification.
+
+**Changed:**
+
+- `scss/pc/product/_product.scss`: 44px favorite controls, two-line product titles with aligned minimum height, themed/padded result states, and a 210px sidebar/two-column grid at 761–1100px. Desktop remains three columns.
+- `scss/mobile/_product.scss`: heading/filter spacing, sort-control sizing and themed filter disclosures at the existing 760px breakpoint.
+- `StorefrontLayout.tsx`, shared storefront SCSS and all four dictionaries: a localized, keyboard-visible skip link to the focusable content wrapper.
+- `pages/cs/index.tsx`, `Faq.tsx` and support SCSS: named help navigation with current-page semantics and visible selected/focus states; explicit FAQ question/answer relationships through MUI's region generation.
+
+**Verification actually executed:**
+
+- `yarn typecheck` passed after implementation and final component formatting.
+- `yarn test`: all 32 tests passed (existing controlled regression suites, not live backend coverage).
+- Targeted `yarn lint` passed for all changed TypeScript/TSX files. Unscoped `yarn lint` was interrupted because it traversed the pre-existing `.next-icloud-backup-*` generated tree; no full-project lint pass is claimed.
+- Real Chromium via installed Playwright CLI against a local Webpack development server: initial homepage/catalog/help/account overflow audit at 390, 768, 1024 and 1440px found no horizontal document overflow.
+- Catalog: 48 combinations across English/Uzbek/Korean/Russian, light/dark, and 390/760/761/768/1024/1440px. Browser-only synthetic GraphQL fixtures rendered six products (including sold-out and long-title cases). Verified column counts, 44px favorite buttons, applied theme and absence of document overflow. These fixtures do not prove backend integration or pricing correctness.
+- Help center: 16 locale/viewport combinations at 390/768/1024/1440px under dark theme and reduced motion; verified document width, one current navigation link and four linked FAQ controls.
+- Keyboard Tab revealed the skip link at the top of the viewport; Enter moved focus to `#main`. FAQ expansion and question/answer region linkage worked; Ask for help retained the guest sign-in prompt. Mobile filter disclosure opened. Submitted search and Best selling sort preserved their URL values and submitted search text across mobile-to-tablet resize.
+- Reviewed tablet and Russian dark mobile screenshots; artifacts are in `output/playwright/`. Confirmed the user's existing `MyPetCard.tsx` edits remained byte-identical to the task-start snapshot. `git diff --check` passed.
+
+**Limits:** Backend requests and public-chat connections failed locally; verified existing product error/retry presentation and used isolated browser fixtures for populated catalog layouts. Authenticated purchasing, likes, account operations and live chat delivery were not verified. No dependency installation, backend changes, production build, deployment or commit. No architectural change requiring a new decision record.
