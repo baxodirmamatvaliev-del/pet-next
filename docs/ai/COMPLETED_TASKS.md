@@ -274,3 +274,10 @@ Browser evidence: `output/playwright/premium/report.html`. Earlier 192 public-ro
 Limits: populated detail/account fixtures are Korean; other locale expansion was checked primarily through public screens and homepage. Real backend, auth, shipping, purchasing, payment, Socket.IO delivery, physical devices and Safari were not verified. Existing Liquid Glass content includes Korean-specific strings. Figma node context was not supplied, so no Figma canvas changes or 1:1 parity claim. No dependency/backend/AGENTS.md changes, commit, push or deployment.
 
 Final recheck: all ten authenticated 768px fixture cases (five screens × light/dark) had zero horizontal overflow. Header search completed navigation to `/ko/product?text=...`; localized unavailable-provider labels were visible, signup switched correctly and the care dialog dismissed with Escape. Final report links were checked. Before screenshots are prior-audit captures, not newly generated task-start captures.
+
+
+## 2026-12-06 — Fix social-login availability text overflow
+
+Changed the account social options to one full-width grid row per provider and content-sized button heights (minimum 52px). Labels wrap within the available width; provider icons do not shrink. Removed the conflicting low-specificity social layout from the premium partial. No auth handlers or translations changed.
+
+Verification: yarn typecheck and git diff --check passed. Playwright measured all 36 labels inside their button rectangles across KO/EN/UZ/RU at 390/768/1440px; document overflow was zero in all 12 cases. Screenshots: output/playwright/social-fix-{390,768,1440}.png. Backend was unavailable; no login submission or build performed.

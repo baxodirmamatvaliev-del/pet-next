@@ -124,18 +124,6 @@
 	line-height: 18px;
 }
 
-.join-social {
-	flex-wrap: wrap;
-
-	.MuiButton-root {
-		flex: 1 1 100%;
-		gap: 12px;
-		font-size: 12px;
-		line-height: 1.5;
-		white-space: normal;
-	}
-}
-
 .storefront-layout .pet-card {
 	border: 1px solid var(--pet-border);
 	border-radius: var(--pet-radius-card);
