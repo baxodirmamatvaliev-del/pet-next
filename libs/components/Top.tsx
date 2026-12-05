@@ -30,6 +30,7 @@ const Top = () => {
 
 	/** STATES **/
 	const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+	const [searchPointerFocus, setSearchPointerFocus] = useState(false);
 	const headerRef = useRef<HTMLElement>(null);
 	const isHome = router.pathname === '/';
 
@@ -81,7 +82,12 @@ const Top = () => {
 	};
 
 	const searchForm = (
-		<form className="storefront-search" role="search" onSubmit={(event: FormEvent<HTMLFormElement>) => {
+		<form className="storefront-search" role="search"
+			data-pointer-focus={searchPointerFocus ? 'true' : undefined}
+			onPointerDown={() => setSearchPointerFocus(true)}
+			onKeyDown={(event) => { if (event.key === 'Tab') setSearchPointerFocus(false); }}
+			onBlur={() => setSearchPointerFocus(false)}
+			onSubmit={(event: FormEvent<HTMLFormElement>) => {
 			event.preventDefault();
 			searchProductsHandler(String(new FormData(event.currentTarget).get('search') ?? ''));
 		}}>
