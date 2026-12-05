@@ -44,6 +44,7 @@ const MyMenu = () => {
 
 	/** COMPUTED VALUES **/
 	const member = (getMemberData as T | undefined)?.getMember;
+	
 	const canManageProducts = member?.memberType === MemberType.ADMIN || member?.memberType === MemberType.AGENT;
 	const memberImage = member?.memberImage ? `${REACT_APP_API_URL}/${member.memberImage}` : '';
 	const profileHeader = (
