@@ -119,6 +119,7 @@ const en = {
 	'nav.openMenu': 'Open menu',
 	'nav.closeMenu': 'Close menu',
 	'nav.search': 'Search products',
+	'nav.closeSearch': 'Close product search',
 	'nav.searchPlaceholder': 'Search products...',
 	'nav.submitSearch': 'Submit search',
 
@@ -173,6 +174,10 @@ const en = {
 	'ui.yourCartIsEmpty': 'Your cart is empty',
 	'ui.exploreOurProductsAndFindSomethingYourPet': 'Explore our products and find something your pet will love.',
 	'ui.inStock': 'In stock',
+	'ui.product': 'Product',
+	'ui.rating': 'Rating',
+	'ui.stockStatus': 'Stock status',
+	'ui.actions': 'Actions',
 	'ui.unavailable': 'Unavailable',
 	'ui.decreaseQuantity': 'Decrease quantity',
 	'ui.increaseQuantity': 'Increase quantity',

@@ -120,6 +120,7 @@ const uz: Dictionary = {
 	'nav.openMenu': 'Menyuni ochish',
 	'nav.closeMenu': 'Menyuni yopish',
 	'nav.search': 'Mahsulot qidirish',
+	'nav.closeSearch': 'Mahsulot qidiruvini yopish',
 	'nav.searchPlaceholder': 'Mahsulot qidirish...',
 	'nav.submitSearch': 'Qidirish',
 
@@ -174,6 +175,10 @@ const uz: Dictionary = {
 	'ui.yourCartIsEmpty': 'Savatingiz bo‘sh',
 	'ui.exploreOurProductsAndFindSomethingYourPet': 'Mahsulotlarni ko‘ring va jonivoringizga yoqadiganini toping.',
 	'ui.inStock': 'Mavjud',
+	'ui.product': 'Mahsulot',
+	'ui.rating': 'Reyting',
+	'ui.stockStatus': 'Mavjudlik',
+	'ui.actions': 'Amallar',
 	'ui.unavailable': 'Mavjud emas',
 	'ui.decreaseQuantity': 'Miqdorni kamaytirish',
 	'ui.increaseQuantity': 'Miqdorni oshirish',

@@ -120,6 +120,7 @@ const ko: Dictionary = {
 	'nav.openMenu': '메뉴 열기',
 	'nav.closeMenu': '메뉴 닫기',
 	'nav.search': '상품 검색',
+	'nav.closeSearch': '상품 검색 닫기',
 	'nav.searchPlaceholder': '상품 검색...',
 	'nav.submitSearch': '검색',
 
@@ -174,6 +175,10 @@ const ko: Dictionary = {
 	'ui.yourCartIsEmpty': '장바구니가 비어 있습니다',
 	'ui.exploreOurProductsAndFindSomethingYourPet': '반려동물이 좋아할 상품을 찾아보세요.',
 	'ui.inStock': '재고 있음',
+	'ui.product': '상품',
+	'ui.rating': '평점',
+	'ui.stockStatus': '재고 상태',
+	'ui.actions': '작업',
 	'ui.unavailable': '구매 불가',
 	'ui.decreaseQuantity': '수량 줄이기',
 	'ui.increaseQuantity': '수량 늘리기',

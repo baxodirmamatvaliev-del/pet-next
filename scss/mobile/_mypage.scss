@@ -45,7 +45,8 @@
 		}
 
 		.mypage-main {
-			padding: 20px 14px;
+			min-width: 0;
+			padding: 20px 12px;
 		}
 
 		@at-root #my-page .my-follows,
@@ -97,51 +98,165 @@
 		}
 
 		.my-profile {
-			.my-profile__heading h1 {
-				font-size: 27px;
-			}
-
 			.profile-form {
-				.profile-photo {
-					align-items: flex-start;
-					padding: 18px;
-					.MuiAvatar-root {
-						width: 70px;
-						height: 70px;
+				.my-profile__hero {
+					margin-bottom: 16px;
+				}
+
+				.my-profile__hero-content {
+					grid-template-columns: 64px minmax(0, 1fr);
+					gap: 12px;
+					min-height: 72px;
+					padding-inline: 0;
+				}
+
+				.my-profile__avatar {
+					width: 64px;
+					height: 64px;
+					border-width: 4px;
+					svg {
+						font-size: 26px;
+					}
+				}
+
+				.my-profile__identity {
+					min-width: 0;
+					h1 {
+						font-size: 22px;
+						line-height: 1.15;
+					}
+					p {
+						font-size: var(--pet-text-caption);
+						line-height: 1.35;
+						overflow-wrap: anywhere;
+					}
+				}
+
+				.my-profile__actions {
+					grid-column: 1 / -1;
+					justify-content: flex-end;
+					gap: 8px;
+					.MuiButton-root {
+						min-height: 44px;
+						padding-inline: 12px;
+						white-space: nowrap;
 					}
 				}
 
 				.profile-fields {
-					grid-template-columns: 1fr;
-					.profile-fields__wide {
-						grid-column: auto;
+					.profile-fields__row {
+						min-width: 0;
+						grid-template-columns: minmax(88px, 0.4fr) minmax(0, 1fr);
+						gap: 10px;
+						padding: 16px 0;
 					}
-				}
 
-				> .MuiButton-root {
-					width: 100%;
+					.profile-fields__photo-control {
+						min-width: 0;
+						flex-wrap: wrap;
+						gap: 10px;
+						.MuiAvatar-root {
+							width: 44px;
+							height: 44px;
+						}
+					}
+
+					.profile-fields__label p {
+						font-size: 11px;
+					}
+
+					.profile-fields__row--about > label {
+						padding-top: 8px;
+					}
 				}
 			}
 		}
 
-		.my-favorites,
-		.recently-visited {
-			.my-favorites__heading h1,
-			.recently-visited__heading h1 {
-				font-size: 27px;
+		.my-favorites {
+			.my-favorites__heading h1 { font-size: 27px; }
+
+			.my-favorites__tabs {
+				margin-top: 18px;
+				padding-bottom: 10px;
+				.MuiButton-root { padding-inline: 12px; }
 			}
 
-			.my-favorites__grid,
-			.recently-visited__grid {
-				grid-template-columns: 1fr;
-				gap: 18px;
+			.my-favorites__table { margin-top: 8px; }
+			.my-favorites__table-head { display: none; }
+			.my-favorites__row {
+				grid-template-columns: minmax(0, 1fr) auto;
+				gap: 8px 12px;
+				padding: 14px 4px;
 			}
-
-			.my-favorites__pagination,
-			.recently-visited__pagination {
+			.my-favorites__item-cell { grid-column: 1 / -1; gap: 8px; }
+			.my-favorites__remove { width: 44px; height: 44px; flex-basis: 44px; }
+			.my-favorites__product-link {
+				flex: 1;
+				min-width: 0;
+				gap: 10px;
+				img { width: 80px; height: 80px; flex-basis: 80px; }
+				> span, .MuiStack-root { font-size: 14px; }
+			}
+			.my-favorites__price { font-size: 14px; }
+			.my-favorites__stock { justify-self: end; text-align: right; }
+			.my-favorites__actions {
+				grid-column: 1 / -1;
+				.MuiButton-root { min-height: 44px; }
+			}
+			.my-favorites__state { min-height: 280px; padding-inline: 8px; }
+			.my-favorites__pagination {
 				align-items: flex-start;
 				flex-direction: column;
 				gap: 12px;
+				width: 100%;
+				.MuiPagination-root { max-width: 100%; }
+			}
+		}
+
+		.recently-visited {
+			.recently-visited__heading h1 { font-size: 27px; }
+			.recently-visited__content {
+				.recently-visited__product-row,
+				.recently-visited__pet-row {
+					grid-template-columns: minmax(0, 1fr) auto;
+					gap: 8px 12px;
+					padding: 14px 4px;
+				}
+
+				.recently-visited__product-row .my-favorites__item-cell,
+				.recently-visited__pet-row .my-favorites__item-cell {
+					grid-column: 1 / -1;
+				}
+
+				.recently-visited__product-row .my-favorites__price,
+				.recently-visited__pet-row .my-favorites__price {
+					grid-column: 1;
+					grid-row: 2;
+					align-self: center;
+				}
+
+				.recently-visited__rating {
+					grid-column: 2;
+					grid-row: 2;
+					justify-self: end;
+					font-size: 13px;
+				}
+
+				.recently-visited__product-row .my-favorites__stock,
+				.recently-visited__pet-row .my-favorites__stock {
+					grid-column: 1;
+					grid-row: 3;
+					justify-self: start;
+					text-align: left;
+				}
+
+				.recently-visited__product-row .my-favorites__actions,
+				.recently-visited__pet-row .my-favorites__actions {
+					grid-column: 2;
+					grid-row: 3;
+				}
+
+				.recently-visited__favorite { width: 44px; height: 44px; flex-basis: 44px; }
 			}
 		}
 
@@ -237,5 +352,26 @@
 				}
 			}
 		}
+	}
+}
+
+@media (max-width: 359px) {
+	#my-page {
+		.my-profile .profile-form .profile-fields .profile-fields__row {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 8px;
+		}
+
+		.my-profile .profile-form .my-profile__actions {
+			justify-content: flex-start;
+			flex-wrap: wrap;
+		}
+
+		.my-favorites__tabs .MuiButton-root {
+			padding-inline: 8px;
+			font-size: 12px;
+		}
+
+		.my-favorites__pagination .MuiPagination-ul { flex-wrap: wrap; }
 	}
 }

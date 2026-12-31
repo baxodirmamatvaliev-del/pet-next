@@ -1,26 +1,30 @@
 import { ChangeEvent, useState } from 'react';
 import { useMutation, useQuery, useReactiveVar } from '@apollo/client';
 import FavoriteRoundedIcon from '@mui/icons-material/FavoriteRounded';
-import { Alert, Box, Button, CircularProgress, Pagination, Stack, Typography } from '@mui/material';
+import CloseRoundedIcon from '@mui/icons-material/CloseRounded';
+import ShoppingBagOutlinedIcon from '@mui/icons-material/ShoppingBagOutlined';
+import { Alert, Box, Button, CircularProgress, IconButton, Pagination, Stack, Typography } from '@mui/material';
+import Image from 'next/image';
 import Link from 'next/link';
 
 import { userVar } from '../../../apollo/store';
 import { LIKE_TARGET_PET, LIKE_TARGET_PRODUCT } from '../../../apollo/user/mutation';
 import { GET_FAVORITE_PETS, GET_FAVORITE_PRODUCTS } from '../../../apollo/user/query';
-import PetCard from '../pet/PetCard';
+import { REACT_APP_API_URL } from '../../config';
 import { Message } from '../../enums/common.enum';
-import useDeviceDetect from '../../hooks/useDeviceDetect';
+import { PetListingType } from '../../enums/pet.enum';
+import { ProductStatus } from '../../enums/product.enum';
 import { sweetMixinErrorAlert } from '../../sweetAlert';
 import { T } from '../../types/common';
 import { FavoriteInquiry } from '../../types/like/like.input';
 import { Pet } from '../../types/pet/pet';
 import { Product } from '../../types/product/product';
-import ProductCard from '../product/ProductCard';
+import { formatterStr } from '../../utils';
 import { useTranslation } from '../../i18n';
+import useAddToCart from '../../hooks/useAddToCart';
 
 const MyFavorites = () => {
-	const { t, errorText } = useTranslation();
-	const device = useDeviceDetect();
+	const { t, errorText, label } = useTranslation();
 
 	/** STATES **/
 	const [searchFavorites, setSearchFavorites] = useState<FavoriteInquiry>({ page: 1, limit: 6 });
@@ -35,6 +39,7 @@ const MyFavorites = () => {
 	/** APOLLO REQUESTS **/
 	const [likeTargetPet] = useMutation(LIKE_TARGET_PET);
 	const [likeTargetProduct] = useMutation(LIKE_TARGET_PRODUCT);
+	const { addProductToCart, addToCartLoading } = useAddToCart();
 	const {
 		loading: getFavoritePetsLoading,
 		error: getFavoritePetsError,
@@ -127,32 +132,77 @@ const MyFavorites = () => {
 				<Button className={favoriteType === 'pets' ? 'active' : ''} onClick={() => favoriteTypeHandler('pets')}>{t('ui.petListings')}</Button>
 			</Stack>
 			{getFavoritesLoading && !activeItems.length ? (
-				<Stack className="my-favorites__state"><CircularProgress color="primary" /></Stack>
+				<Stack className="my-favorites__state" role="status"><CircularProgress color="primary" /></Stack>
 			) : getFavoritesError ? (
 				<Alert severity="error">{t('ui.favoritesCouldNotBeLoaded')}</Alert>
 			) : activeItems.length ? (
 				<>
-					<Box className="my-favorites__grid">
-						{favoriteType === 'pets' ? favoritePets.map((pet) => (
-							<Stack className="my-favorites__item" key={pet._id}>
-								<PetCard pet={pet} />
-								<Button
-									variant="outlined"
-									startIcon={<FavoriteRoundedIcon />}
-									onClick={() => removeFavoriteHandler(pet._id)}
-									disabled={Boolean(removingId)}
-								>
-									{removingId === pet._id ? t('ui.removing') : t('ui.removeFromFavorites')}
-								</Button>
-							</Stack>
-						)) : favoriteProducts.map((product) => (
-							<Stack className="my-favorites__item" key={product._id}>
-								<ProductCard product={product} showFavorite={false} />
-								<Button variant="outlined" startIcon={<FavoriteRoundedIcon />} onClick={() => removeFavoriteProductHandler(product._id)} disabled={Boolean(removingId)}>
-									{removingId === product._id ? t('ui.removing') : t('ui.removeFromFavorites')}
-								</Button>
-							</Stack>
-						))}
+					<Box className="my-favorites__table" role="table" aria-label={t('ui.myFavorites')}>
+						<Box className="my-favorites__table-head" role="row">
+							<Typography role="columnheader">{t(favoriteType === 'products' ? 'ui.product' : 'ui.petListings')}</Typography>
+							<Typography role="columnheader">{t('ui.price')}</Typography>
+							<Typography role="columnheader">{t('ui.stockStatus')}</Typography>
+							<Typography role="columnheader">{t('ui.actions')}</Typography>
+						</Box>
+						{favoriteType === 'products' ? favoriteProducts.map((product) => {
+							const availableVariant = product.productVariants.find((variant) => variant.stock > 0);
+							const productPrice = product.productVariants.length
+								? Math.min(...product.productVariants.map((variant) => variant.price))
+								: 0;
+							const inStock = product.productStatus === ProductStatus.ACTIVE && Boolean(availableVariant);
+							const imagePath = product.productImages[0]
+								? `${REACT_APP_API_URL}/${product.productImages[0]}`
+								: '/img/banner/home-hero.png';
+							return (
+								<Box className="my-favorites__row" role="row" key={product._id}>
+									<Box className="my-favorites__item-cell" role="cell">
+										<IconButton className="my-favorites__remove" onClick={() => void removeFavoriteProductHandler(product._id)} disabled={Boolean(removingId)} aria-label={`${t('ui.removeFromFavorites')}: ${product.productName}`}>
+											{removingId === product._id ? <CircularProgress size={18} /> : <CloseRoundedIcon />}
+										</IconButton>
+										<Box component={Link} href={{ pathname: '/product/detail', query: { id: product._id } }} className="my-favorites__product-link">
+											<Image src={imagePath} alt="" width={80} height={80} unoptimized />
+											<Typography component="span">{product.productName}</Typography>
+										</Box>
+									</Box>
+									<Typography className="my-favorites__price" role="cell">₩{formatterStr(productPrice)}</Typography>
+									<Typography className={`my-favorites__stock${inStock ? ' is-available' : ''}`} role="cell">{t(inStock ? 'ui.inStock' : 'ui.soldOut')}</Typography>
+									<Box className="my-favorites__actions" role="cell">
+										<Button
+											variant="contained"
+											startIcon={<ShoppingBagOutlinedIcon />}
+											onClick={() => void addProductToCart(product)}
+											disabled={!inStock || addToCartLoading || Boolean(removingId)}
+										>
+											{addToCartLoading ? t('ui.adding') : product.productVariants.length > 1 ? t('ui.chooseAnOption') : t('ui.addToCart')}
+										</Button>
+									</Box>
+								</Box>
+							);
+						}) : favoritePets.map((pet) => {
+							const imagePath = pet.petImages[0] ? `${REACT_APP_API_URL}/${pet.petImages[0]}` : '/img/banner/home-hero.png';
+							const petPrice = pet.petListingType === PetListingType.ADOPTION ? t('ui.freeAdoption') : `₩${formatterStr(pet.petPrice)}`;
+							return (
+								<Box className="my-favorites__row my-favorites__row--pet" role="row" key={pet._id}>
+									<Box className="my-favorites__item-cell" role="cell">
+										<IconButton className="my-favorites__remove" onClick={() => void removeFavoriteHandler(pet._id)} disabled={Boolean(removingId)} aria-label={`${t('ui.removeFromFavorites')}: ${pet.petName}`}>
+											{removingId === pet._id ? <CircularProgress size={18} /> : <CloseRoundedIcon />}
+										</IconButton>
+										<Box component={Link} href={{ pathname: '/pet/detail', query: { id: pet._id } }} className="my-favorites__product-link">
+											<Image src={imagePath} alt="" width={80} height={80} unoptimized />
+											<Stack component="span" className="my-favorites__pet-name">
+												<Typography component="span">{pet.petName}</Typography>
+												<Typography component="span">{pet.petTitle}</Typography>
+											</Stack>
+										</Box>
+									</Box>
+									<Typography className="my-favorites__price" role="cell">{petPrice}</Typography>
+									<Typography className="my-favorites__stock" role="cell">{label(pet.petStatus)}</Typography>
+									<Box className="my-favorites__actions" role="cell">
+										<Button component={Link} href={`/pet/detail?id=${encodeURIComponent(pet._id)}`} variant="outlined">{t('ui.view')}</Button>
+									</Box>
+								</Box>
+							);
+						})}
 					</Box>
 					{totalPages > 0 && (
 						<Stack direction="row" className="my-favorites__pagination">
@@ -172,29 +222,15 @@ const MyFavorites = () => {
 		</>
 	);
 
-	if (device === 'mobile') {
-		/** RENDER MOBILE **/
-		return (
-			<Box className="my-favorites my-favorites--mobile">
-				<Box className="my-favorites__heading">
-					<Typography component="h1">{t('ui.myFavorites')}</Typography>
-					<Typography>{t('ui.productsAndPetListingsYouSaved')}</Typography>
-				</Box>
-				{favoritesContent}
+	return (
+		<Box className="my-favorites">
+			<Box className="my-favorites__heading">
+				<Typography component="h1">{t('ui.myFavorites')}</Typography>
+				<Typography>{t('ui.productsAndPetListingsYouSaved')}</Typography>
 			</Box>
-		);
-	} else {
-		/** RENDER PC **/
-		return (
-			<Box className="my-favorites my-favorites--pc">
-				<Box className="my-favorites__heading">
-					<Typography component="h1">{t('ui.myFavorites')}</Typography>
-					<Typography>{t('ui.productsAndPetListingsYouSaved')}</Typography>
-				</Box>
-				{favoritesContent}
-			</Box>
-		);
-	}
+			{favoritesContent}
+		</Box>
+	);
 };
 
 export default MyFavorites;

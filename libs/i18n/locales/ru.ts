@@ -120,6 +120,7 @@ const ru: Dictionary = {
 	'nav.openMenu': 'Открыть меню',
 	'nav.closeMenu': 'Закрыть меню',
 	'nav.search': 'Поиск товаров',
+	'nav.closeSearch': 'Закрыть поиск товаров',
 	'nav.searchPlaceholder': 'Поиск товаров...',
 	'nav.submitSearch': 'Найти',
 
@@ -174,6 +175,10 @@ const ru: Dictionary = {
 	'ui.yourCartIsEmpty': 'Корзина пуста',
 	'ui.exploreOurProductsAndFindSomethingYourPet': 'Найдите среди наших товаров то, что понравится питомцу.',
 	'ui.inStock': 'В наличии',
+	'ui.product': 'Товар',
+	'ui.rating': 'Оценка',
+	'ui.stockStatus': 'Наличие',
+	'ui.actions': 'Действия',
 	'ui.unavailable': 'Недоступно',
 	'ui.decreaseQuantity': 'Уменьшить количество',
 	'ui.increaseQuantity': 'Увеличить количество',

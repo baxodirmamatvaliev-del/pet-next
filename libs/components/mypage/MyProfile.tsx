@@ -3,7 +3,6 @@ import { useMutation, useQuery, useReactiveVar } from '@apollo/client';
 import axios from 'axios';
 import CloudUploadOutlinedIcon from '@mui/icons-material/CloudUploadOutlined';
 import PetsRoundedIcon from '@mui/icons-material/PetsRounded';
-import SaveOutlinedIcon from '@mui/icons-material/SaveOutlined';
 import {
 	Alert,
 	Avatar,
@@ -21,7 +20,6 @@ import { GET_MEMBER } from '../../../apollo/user/query';
 import { getValidAccessToken, setJwtToken } from '../../auth';
 import { REACT_APP_API_GRAPHQL_URL, REACT_APP_API_URL } from '../../config';
 import { Message } from '../../enums/common.enum';
-import useDeviceDetect from '../../hooks/useDeviceDetect';
 import { sweetMixinErrorAlert, sweetTopSmallSuccessAlert } from '../../sweetAlert';
 import { T } from '../../types/common';
 import { Member } from '../../types/member/member';
@@ -39,7 +37,6 @@ const MAX_PROFILE_IMAGE_SIZE = 15_000_000;
 
 const MyProfile = () => {
 	const { t, errorText } = useTranslation();
-	const device = useDeviceDetect();
 
 	/** STATES **/
 	const [member, setMember] = useState<Member | null>(null);
@@ -73,6 +70,16 @@ const MyProfile = () => {
 	/** HANDLERS **/
 	const inputChangeHandler = (name: keyof MemberUpdateInput, value: string) => {
 		setMemberUpdate((prev) => ({ ...prev, [name]: value }));
+	};
+
+	const cancelChangesHandler = () => {
+		if (!member) return;
+		setMemberUpdate({
+			memberFullName: member.memberFullName ?? '',
+			memberImage: member.memberImage ?? '',
+			memberAddress: member.memberAddress ?? '',
+			memberDesc: member.memberDesc ?? '',
+		});
 	};
 
 	const uploadImageHandler = async (event: ChangeEvent<HTMLInputElement>) => {
@@ -173,7 +180,7 @@ const MyProfile = () => {
 
 	if (getMemberLoading && !member) {
 		return (
-			<Stack className="my-profile__state">
+			<Stack className="my-profile__state" role="status" aria-live="polite">
 				<CircularProgress color="primary" />
 			</Stack>
 		);
@@ -183,56 +190,44 @@ const MyProfile = () => {
 		return <Alert severity="error">{t('ui.profileInformationCouldNotBeLoaded')}</Alert>;
 	}
 
-	if (device === 'mobile') {
-		/** RENDER MOBILE **/
-		return (
-			<Box className="my-profile my-profile--mobile">
-				<Box className="my-profile__heading">
-					<Typography component="h1">{t('ui.myProfile')}</Typography>
-					<Typography>{t('ui.keepYourDeliveryAndAccountInformationUpTo')}</Typography>
-				</Box>
-				<Stack component="form" className="profile-form" onSubmit={updateMemberHandler}>
-					<Stack className="profile-photo profile-photo--mobile">
-						<Avatar src={imagePath} alt={member.memberNick}><PetsRoundedIcon /></Avatar>
-						<Box>
-							<Typography component="strong">{t('ui.profilePhoto')}</Typography>
-							<Typography>{t('ui.jpgJpegOrPngImage')}</Typography>
-							<Button component="label" variant="outlined" startIcon={<CloudUploadOutlinedIcon />} disabled={imageUploaderLoading}>
-								{imageUploaderLoading ? t('ui.uploading') : t('ui.uploadImage')}
-								<Box component="input" className="profile-photo__input" type="file" accept="image/jpeg,image/png" onChange={uploadImageHandler} />
-							</Button>
-						</Box>
-					</Stack>
-					<Box className="profile-fields profile-fields--mobile">
-						<TextField label={t('ui.nickname')} value={member.memberNick} disabled fullWidth />
-						<TextField label={t('ui.phoneNumber')} value={member.memberPhone} disabled fullWidth />
-						<TextField label={t('ui.fullName')} value={memberUpdate.memberFullName} onChange={(event) => inputChangeHandler('memberFullName', event.target.value)} slotProps={{ htmlInput: { minLength: 2, maxLength: 100 } }} fullWidth />
-						<TextField label={t('ui.address')} value={memberUpdate.memberAddress} onChange={(event) => inputChangeHandler('memberAddress', event.target.value)} fullWidth />
-						<TextField className="profile-fields__wide" label={t('ui.aboutMe')} value={memberUpdate.memberDesc} onChange={(event) => inputChangeHandler('memberDesc', event.target.value)} multiline rows={4} fullWidth />
-					</Box>
-					<Button type="submit" variant="contained" startIcon={<SaveOutlinedIcon />} disabled={isUpdateDisabled}>
-						{updateMemberLoading ? t('ui.saving') : t('ui.saveChanges')}
-					</Button>
-				</Stack>
-			</Box>
-		);
-	} else {
-		/** RENDER PC **/
-		return (
-			<Box className="my-profile">
-				<Box className="my-profile__heading">
-					<Typography component="h1">{t('ui.myProfile')}</Typography>
-					<Typography>{t('ui.keepYourDeliveryAndAccountInformationUpTo')}</Typography>
-				</Box>
-
-				<Stack component="form" className="profile-form" onSubmit={updateMemberHandler}>
-					<Stack direction="row" className="profile-photo">
-						<Avatar src={imagePath} alt={member.memberNick}>
+	return (
+		<Box className="my-profile">
+			<Stack component="form" className="profile-form" onSubmit={updateMemberHandler}>
+				<Box className="my-profile__hero">
+					<Stack direction="row" className="my-profile__hero-content">
+						<Avatar className="my-profile__avatar" src={imagePath} alt={member.memberNick}>
 							<PetsRoundedIcon />
 						</Avatar>
-						<Box>
+						<Box className="my-profile__identity">
+							<Typography component="h1">{t('ui.myProfile')}</Typography>
+							<Typography>{t('ui.keepYourDeliveryAndAccountInformationUpTo')}</Typography>
+						</Box>
+						<Stack direction="row" className="my-profile__actions">
+							<Button
+								type="button"
+								variant="outlined"
+								onClick={cancelChangesHandler}
+								disabled={updateMemberLoading || imageUploaderLoading}
+							>
+								{t('ui.cancel')}
+							</Button>
+							<Button type="submit" variant="contained" disabled={isUpdateDisabled}>
+								{updateMemberLoading ? t('ui.saving') : t('ui.saveChanges')}
+							</Button>
+						</Stack>
+					</Stack>
+				</Box>
+
+				<Box className="profile-fields">
+					<Box className="profile-fields__row profile-fields__photo">
+						<Box className="profile-fields__label">
 							<Typography component="strong">{t('ui.profilePhoto')}</Typography>
 							<Typography>{t('ui.jpgJpegOrPngImage')}</Typography>
+						</Box>
+						<Stack direction="row" className="profile-fields__photo-control">
+							<Avatar src={imagePath} alt={member.memberNick}>
+								<PetsRoundedIcon />
+							</Avatar>
 							<Button
 								component="label"
 								variant="outlined"
@@ -248,48 +243,60 @@ const MyProfile = () => {
 									onChange={uploadImageHandler}
 								/>
 							</Button>
-						</Box>
-					</Stack>
+						</Stack>
+					</Box>
 
-					<Box className="profile-fields">
-						<TextField label={t('ui.nickname')} value={member.memberNick} disabled fullWidth />
-						<TextField label={t('ui.phoneNumber')} value={member.memberPhone} disabled fullWidth />
+					<Box className="profile-fields__row">
+						<Typography component="label" htmlFor="profile-nickname">{t('ui.nickname')}</Typography>
+						<TextField id="profile-nickname" value={member.memberNick} disabled fullWidth size="small" />
+					</Box>
+					<Box className="profile-fields__row">
+						<Typography component="label" htmlFor="profile-phone">{t('ui.phoneNumber')}</Typography>
+						<TextField id="profile-phone" value={member.memberPhone} disabled fullWidth size="small" />
+					</Box>
+					<Box className="profile-fields__row">
+						<Typography component="label" htmlFor="profile-full-name">
+							{t('ui.fullName')}
+						</Typography>
 						<TextField
-							label={t('ui.fullName')}
+							id="profile-full-name"
 							value={memberUpdate.memberFullName}
 							onChange={(event) => inputChangeHandler('memberFullName', event.target.value)}
 							slotProps={{ htmlInput: { minLength: 2, maxLength: 100 } }}
 							fullWidth
+							size="small"
 						/>
+					</Box>
+					<Box className="profile-fields__row">
+						<Typography component="label" htmlFor="profile-address">
+							{t('ui.address')}
+						</Typography>
 						<TextField
-							label={t('ui.address')}
+							id="profile-address"
 							value={memberUpdate.memberAddress}
 							onChange={(event) => inputChangeHandler('memberAddress', event.target.value)}
 							fullWidth
+							size="small"
 						/>
+					</Box>
+					<Box className="profile-fields__row profile-fields__row--about">
+						<Typography component="label" htmlFor="profile-about">
+							{t('ui.aboutMe')}
+						</Typography>
 						<TextField
-							className="profile-fields__wide"
-							label={t('ui.aboutMe')}
+							id="profile-about"
 							value={memberUpdate.memberDesc}
 							onChange={(event) => inputChangeHandler('memberDesc', event.target.value)}
 							multiline
 							rows={4}
 							fullWidth
+							size="small"
 						/>
 					</Box>
-
-					<Button
-						type="submit"
-						variant="contained"
-						startIcon={<SaveOutlinedIcon />}
-						disabled={isUpdateDisabled}
-					>
-						{updateMemberLoading ? t('ui.saving') : t('ui.saveChanges')}
-					</Button>
-				</Stack>
-			</Box>
-		);
-	}
+				</Box>
+			</Stack>
+		</Box>
+	);
 };
 
 export default MyProfile;
