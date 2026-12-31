@@ -12,6 +12,8 @@ body {
 	background: var(--pet-canvas);
 	color: var(--pet-ink);
 	font-family: var(--pet-font-body);
+	font-size: var(--pet-text-body);
+	line-height: var(--pet-leading-body);
 	-webkit-font-smoothing: antialiased;
 }
 

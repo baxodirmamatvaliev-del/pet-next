@@ -1,7 +1,7 @@
 // Bitta tugma desktop, mobil va admin headerida ishlatiladi.
 .theme-toggle.MuiIconButton-root {
-	width: 40px;
-	height: 40px;
+	width: var(--pet-control-height-sm);
+	height: var(--pet-control-height-sm);
 	flex-shrink: 0;
 	border: 1px solid var(--pet-border);
 	background: var(--pet-surface);
@@ -11,14 +11,14 @@
 	}
 
 	&:focus-visible {
-		outline: 2px solid var(--pet-primary);
+		outline: var(--pet-focus-ring);
 		outline-offset: 3px;
 	}
 }
 
 .language-switcher.MuiInputBase-root {
 	width: 76px;
-	height: 40px;
+	height: var(--pet-control-height-sm);
 	flex-shrink: 0;
 	background: var(--pet-surface);
 	color: var(--pet-primary);
@@ -53,11 +53,15 @@
 }
 
 .language-option.MuiMenuItem-root {
-	min-height: 44px;
+	min-height: var(--pet-control-height-md);
 	justify-content: center;
 	padding: 8px 14px;
 	border: 1px solid var(--pet-border);
-	border-radius: 8px;
+	border-radius: var(--pet-radius-control);
+	&:focus-visible {
+		outline: var(--pet-focus-ring);
+		outline-offset: 2px;
+	}
 	background: var(--pet-surface);
 	transition: background-color 160ms ease, border-color 160ms ease;
 

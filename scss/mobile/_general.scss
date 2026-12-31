@@ -14,17 +14,17 @@
 	}
 
 	.header-main {
-		height: 72px;
+		height: 68px;
 		grid-template-columns: 1fr auto auto;
-		gap: 8px;
+		gap: var(--pet-space-2);
 		.brand {
 			.brand__mark {
-				font-size: 34px !important;
+				font-size: 30px !important;
 			}
 
 			.brand__text {
 				strong {
-					font-size: 22px;
+					font-size: 21px;
 				}
 
 				small {

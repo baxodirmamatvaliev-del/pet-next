@@ -608,7 +608,7 @@ export function LiquidNavbar({
 			ref={navRef}
 			className={[styles['nimbus-nav'], className].filter(Boolean).join(' ')}
 			data-tone={tone}
-			data-gl="off"
+			data-gl={layout === 'desktop' ? 'on' : 'off'}
 			data-layout={layout}
 			data-active={current}
 			data-refract="off"

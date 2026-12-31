@@ -7,6 +7,23 @@
 		border-bottom: 1px solid var(--pet-border);
 	}
 
+	@media (min-width: 761px) {
+		.site-header--pc.site-header--home {
+			background: transparent;
+			border: 0;
+			box-shadow: none;
+			backdrop-filter: none;
+			-webkit-backdrop-filter: none;
+			.brand,
+			.home-header-right,
+			.home-header-tools,
+			.home-header-account > a,
+			.home-header-tools .theme-toggle,
+			.home-header-tools .language-switcher { color: var(--pet-ink); }
+			.home-header-account { border-color: rgb(var(--pet-ink-rgb) / 24%); background: rgb(var(--pet-surface-rgb) / 12%); }
+		}
+	}
+
 	.brand,
 	.brand--footer,
 	.header-actions,

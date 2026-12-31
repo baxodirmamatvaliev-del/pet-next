@@ -383,16 +383,32 @@
 
 .nimbus-nav[data-layout='mobile'] {
 	display: flex;
-	padding: 6px;
+	padding: 0;
 	gap: 2px;
+	border-radius: 0;
+
+	.nimbus-glass {
+		background: transparent;
+		box-shadow: none;
+		-webkit-backdrop-filter: none;
+		backdrop-filter: none;
+	}
+
+	.nimbus-water { opacity: 0.45; }
+
+	.nimbus-drop { opacity: 0.45; }
 
 	.nimbus-item {
 		flex: 1 1 0;
 		flex-direction: column;
 		gap: 4px;
-		min-height: 56px;
+		min-height: 60px;
 		padding: 4px 2px;
+		border-radius: var(--pet-radius-control);
 		font-size: 10px;
+		&:hover { background: var(--pet-sage); }
+		&:active { background: var(--pet-cream); }
+		&[aria-current='page'] { color: var(--pet-primary); }
 	}
 
 	.nv-ico svg {
@@ -404,5 +420,59 @@
 	.nimbus-label {
 		max-width: 100%;
 		line-height: 1.15;
+	}
+}
+
+.nimbus-nav[data-layout='desktop'] {
+	width: 100%;
+	justify-content: space-evenly;
+	gap: 0;
+	padding: 6px 12px;
+	border-radius: 999px;
+	background: transparent;
+	border: 0;
+	box-shadow: none;
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+
+	.nimbus-glass {
+		background: rgb(var(--pet-surface-rgb) / 13%);
+		box-shadow: inset 0 1px 0 rgb(255 255 255 / 28%), inset 0 0 0 1px rgb(255 255 255 / 20%), 0 5px 14px rgb(20 30 40 / 7%);
+		-webkit-backdrop-filter: blur(4px) saturate(1.28);
+		backdrop-filter: blur(4px) saturate(1.28);
+	}
+
+	.nimbus-water { opacity: 0.35; }
+
+	.nimbus-drop { opacity: 0.35; }
+
+	.nimbus-item {
+		flex: 1 1 0;
+		min-height: 46px;
+		height: 46px;
+		min-width: 0;
+		padding: 0 12px;
+		border-radius: 999px;
+		color: var(--pet-ink);
+		font-size: clamp(12px, 0.95vw, 14px);
+		font-weight: 600;
+		white-space: nowrap;
+		transition: color 160ms ease, background-color 160ms ease;
+
+		&:hover {
+			background: var(--pet-sage);
+			color: var(--pet-primary-dark);
+		}
+
+		&:active {
+			transform: none;
+			background: var(--pet-cream);
+		}
+
+		&[aria-current='page'] {
+			background: rgb(var(--pet-surface-rgb) / 34%);
+			box-shadow: inset 0 -2px var(--pet-primary);
+			color: var(--pet-primary);
+		}
 	}
 }

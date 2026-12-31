@@ -2,6 +2,7 @@
 export const colors = {
 	primary: '#b94712',
 	'primary-fill': '#c94c12',
+	'filled-action-text': '#ffffff',
 	'primary-dark': '#3d261f',
 	'primary-hover': '#ac3d0b',
 	secondary: '#94553b',
@@ -42,6 +43,7 @@ export const darkColors: Record<keyof typeof colors, string> = {
 	...colors,
 	primary: '#f59e42',
 	'primary-fill': '#f59e42',
+	'filled-action-text': '#121212',
 	'primary-dark': '#181818',
 	'primary-hover': '#ffb667',
 	secondary: '#d9b89a',

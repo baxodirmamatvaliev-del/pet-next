@@ -12,7 +12,7 @@ const palette = (values: Record<keyof typeof colors, string>): PaletteOptions =>
 	info: { main: values['info-text'] },
 	primary: {
 		main: values.primary,
-		contrastText: values.canvas,
+		contrastText: values['filled-action-text'],
 	},
 	secondary: {
 		main: values.secondary,
@@ -36,6 +36,14 @@ export const createAppTheme = (t: ReturnType<typeof useTranslation>['t']) => cre
 	},
 	typography: {
 		fontFamily: '"Apple SD Gothic Neo", "Malgun Gothic", Arial, sans-serif',
+		fontWeightRegular: 400,
+		fontWeightMedium: 500,
+		fontWeightBold: 700,
+		body1: { fontSize: 16, lineHeight: 1.5 },
+		body2: { fontSize: 14, lineHeight: 1.5 },
+		h1: { fontSize: 'clamp(32px, 3vw, 48px)', fontWeight: 700, lineHeight: 1.2 },
+		h2: { fontSize: 'clamp(26px, 2.5vw, 34px)', fontWeight: 700, lineHeight: 1.25 },
+		h3: { fontSize: 24, fontWeight: 600, lineHeight: 1.3 },
 	},
 	components: {
 		// Sahifalash va yulduzli bahoning screen reader matnlari ham joriy tilda.
@@ -61,10 +69,13 @@ export const createAppTheme = (t: ReturnType<typeof useTranslation>['t']) => cre
 				root: {
 					textTransform: 'none',
 					boxShadow: 'none',
+					borderRadius: 'var(--pet-radius-control)',
+					minHeight: 'var(--pet-control-height-md)',
+					'&:focus-visible': { outline: 'var(--pet-focus-ring)', outlineOffset: 2 },
 				},
 				containedPrimary: {
 					backgroundColor: 'var(--pet-primary-fill)',
-					color: 'var(--pet-on-dark)',
+					color: 'var(--pet-filled-action-text)',
 					'&:hover': { backgroundColor: 'var(--pet-primary-hover)' },
 				},
 				containedSecondary: {
@@ -76,7 +87,7 @@ export const createAppTheme = (t: ReturnType<typeof useTranslation>['t']) => cre
 		MuiOutlinedInput: {
 			styleOverrides: {
 				root: {
-					borderRadius: 8,
+					borderRadius: 'var(--pet-radius-control)',
 				},
 			},
 		},

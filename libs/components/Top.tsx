@@ -96,6 +96,16 @@ const Top = () => {
 		</form>
 	);
 
+	const compactSearch = (
+		<form className="storefront-search storefront-search--compact" role="search" onSubmit={(event: FormEvent<HTMLFormElement>) => {
+			event.preventDefault();
+			searchProductsHandler(String(new FormData(event.currentTarget).get('search') ?? ''));
+		}}>
+			<input name="search" type="search" aria-label={t('nav.search')} placeholder={t('nav.search')} />
+			<button type="submit" aria-label={t('nav.submitSearch')}><SearchRoundedIcon /></button>
+		</form>
+	);
+
 	const categoryNavigation = (
 		<Box className="header-liquid-nav">
 			<LiquidNavbar
@@ -147,7 +157,7 @@ const Top = () => {
 		/** RENDER PC **/
 		return (
 			<Stack component="header" ref={headerRef} className={`site-header site-header--pc${isHome ? ' site-header--home' : ''} site-header--inline`}>
-				<Box className="header-main container">
+				<Box className={`header-main container${isHome ? ' header-main--home' : ''}`}>
 					{isHome && ['left', 'right'].map(side => (
 						<Image
 							key={side}
@@ -168,26 +178,39 @@ const Top = () => {
 							<Typography component="small">Korea</Typography>
 						</Stack>
 					</Stack>
-					{searchForm}
-					{categoryNavigation}
-					<Stack direction="row" component="nav" className="header-actions" aria-label={t('nav.accountNavigation')}>
-						<ThemeToggle />
-						<LanguageSwitcher />
-						<NotificationBell />
-						<Stack component={Link} href="/mypage?category=myFavorites" aria-label={t('nav.favorites')}>
-							<FavoriteBorderRoundedIcon />
-							<Typography component="span">{t('nav.favorites')}</Typography>
-						</Stack>
-						<Stack component={Link} href={user?.sub ? '/mypage' : '/account/join'} aria-label={t(user?.sub ? 'nav.account' : 'nav.login')}>
-							<PersonOutlineRoundedIcon />
-							<Typography component="span">{t(user?.sub ? 'nav.account' : 'nav.login')}</Typography>
-						</Stack>
-						<Stack component={Link} href="/cart" aria-label={t('nav.shoppingCart')} className="cart-link">
-							<ShoppingCartOutlinedIcon />
-							<Typography component="span">{t('nav.cart')}</Typography>
-							<Typography component="b">{cartCount}</Typography>
-						</Stack>
-					</Stack>
+					{isHome ? (
+						<>
+							<div className="home-header-center">{categoryNavigation}</div>
+							<div className="home-header-right">
+								<div className="home-header-tools">
+									{compactSearch}
+									<ThemeToggle />
+									<LanguageSwitcher />
+								</div>
+								<Stack direction="row" component="nav" className="header-actions home-header-account" aria-label={t('nav.accountNavigation')}>
+									<Stack component={Link} href="/mypage?category=myFavorites" aria-label={t('nav.favorites')}>
+										<FavoriteBorderRoundedIcon /><Typography component="span">{t('nav.favorites')}</Typography>
+									</Stack>
+									<Stack component={Link} href={user?.sub ? '/mypage' : '/account/join'} aria-label={t(user?.sub ? 'nav.account' : 'nav.login')}>
+										<PersonOutlineRoundedIcon /><Typography component="span">{t(user?.sub ? 'nav.account' : 'nav.login')}</Typography>
+									</Stack>
+									<Stack component={Link} href="/cart" aria-label={t('nav.shoppingCart')} className="cart-link">
+										<ShoppingCartOutlinedIcon /><Typography component="span">{t('nav.cart')}</Typography><Typography component="b">{cartCount}</Typography>
+									</Stack>
+								</Stack>
+							</div>
+						</>
+					) : (
+						<>
+							{searchForm}{categoryNavigation}
+							<Stack direction="row" component="nav" className="header-actions" aria-label={t('nav.accountNavigation')}>
+								<ThemeToggle /><LanguageSwitcher /><NotificationBell />
+								<Stack component={Link} href="/mypage?category=myFavorites" aria-label={t('nav.favorites')}><FavoriteBorderRoundedIcon /><Typography component="span">{t('nav.favorites')}</Typography></Stack>
+								<Stack component={Link} href={user?.sub ? '/mypage' : '/account/join'} aria-label={t(user?.sub ? 'nav.account' : 'nav.login')}><PersonOutlineRoundedIcon /><Typography component="span">{t(user?.sub ? 'nav.account' : 'nav.login')}</Typography></Stack>
+								<Stack component={Link} href="/cart" aria-label={t('nav.shoppingCart')} className="cart-link"><ShoppingCartOutlinedIcon /><Typography component="span">{t('nav.cart')}</Typography><Typography component="b">{cartCount}</Typography></Stack>
+							</Stack>
+						</>
+					)}
 				</Box>
 			</Stack>
 		);

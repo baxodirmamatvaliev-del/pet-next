@@ -20,10 +20,11 @@
 	display: flex;
 	gap: var(--pet-space-2);
 	min-width: 0;
-	padding: 5px;
+	padding: 4px;
 	border: 1px solid var(--pet-border);
 	border-radius: var(--pet-radius-control);
 	background: var(--pet-surface);
+	min-height: var(--pet-control-height-lg);
 	transition: border-color 160ms ease, box-shadow 160ms ease;
 
 	&:hover {
@@ -33,7 +34,7 @@
 	input {
 		min-width: 0;
 		width: 100%;
-		padding: 8px 12px;
+		padding: 8px 14px;
 		border: 0;
 		background: transparent;
 		color: var(--pet-ink);
@@ -46,14 +47,14 @@
 
 	button {
 		border: 0;
-		border-radius: 6px;
+		border-radius: 8px;
 		padding: 8px;
 		display: grid;
 		place-items: center;
 		min-width: 44px;
 		min-height: 44px;
 		background: var(--pet-primary-fill);
-		color: var(--pet-on-dark);
+		color: var(--pet-filled-action-text);
 		font: inherit;
 		white-space: nowrap;
 		cursor: pointer;
@@ -89,14 +90,21 @@
 }
 
 .site-header--pc.site-header--inline .header-main {
-	grid-template-columns: 180px minmax(180px, 1fr) auto;
-	grid-template-rows: 80px auto;
+	grid-template-columns: 184px minmax(220px, 1fr) auto;
+	grid-template-rows: 76px 48px;
 	height: auto;
-	gap: 8px 24px;
+	column-gap: var(--pet-space-6);
+	row-gap: 0;
 
 	.storefront-search {
 		grid-column: 2;
 		grid-row: 1;
+		width: min(100%, 540px);
+		justify-self: stretch;
+		min-height: 48px;
+		border-color: var(--pet-border);
+		background: var(--pet-canvas);
+		box-shadow: none;
 	}
 
 	.header-liquid-nav {
@@ -104,7 +112,78 @@
 		grid-row: 2;
 		width: 100%;
 		max-width: none;
-		padding-bottom: 12px;
+		justify-self: stretch;
+		padding: 0;
+	}
+}
+
+.site-header--pc {
+	background: var(--pet-surface);
+	border-bottom: 1px solid var(--pet-border);
+	box-shadow: none;
+
+	.brand {
+		gap: var(--pet-space-2);
+		width: max-content;
+		padding: var(--pet-space-2);
+		border-radius: var(--pet-radius-control);
+		&:focus-visible { outline: var(--pet-focus-ring); outline-offset: 2px; }
+		.brand__mark { font-size: 36px !important; }
+		.brand__text strong { font-size: 26px; letter-spacing: -0.04em; }
+		.brand__text small { letter-spacing: 0.16em; }
+	}
+
+	.header-actions {
+		gap: var(--pet-space-1);
+		> a {
+			min-width: 50px;
+			min-height: 48px;
+			justify-content: center;
+			padding: 4px 6px;
+			font-size: 11px;
+			line-height: 1.2;
+		}
+		> a svg { font-size: 24px; }
+		.theme-toggle.MuiIconButton-root,
+		.language-switcher.MuiInputBase-root {
+			background: var(--pet-surface);
+			border-color: transparent;
+		}
+	}
+}
+
+@media (min-width: 761px) {
+	.site-header--pc.site-header--home {
+		.header-main.header-main--home {
+			.storefront-search--compact {
+				width: 44px;
+				min-height: 44px;
+				padding: 0;
+				border: 0;
+				border-radius: 50%;
+				background: transparent;
+				box-shadow: none;
+
+				input { position: absolute; width: 1px; height: 1px; padding: 0; opacity: 0; pointer-events: none; }
+				button { width: 44px; min-width: 44px; min-height: 44px; border-radius: 50%; background: rgb(var(--pet-surface-rgb) / 48%); color: var(--pet-primary-dark); }
+				&:focus-within { outline: none; box-shadow: none; }
+				&:focus-within input { position: fixed; z-index: 1200; top: 74px; left: 50%; width: min(560px, calc(100vw - 32px)); height: 48px; padding: 8px 14px; opacity: 1; transform: translateX(-50%); border: 1px solid var(--pet-border); border-radius: 12px; background: var(--pet-surface); }
+			}
+		}
+	}
+}
+
+@media (min-width: 761px) and (max-width: 1100px) {
+	.site-header--pc.site-header--inline .header-main {
+		grid-template-columns: 150px minmax(150px, 1fr) auto;
+		grid-template-rows: 68px 48px;
+		column-gap: var(--pet-space-4);
+	}
+	.site-header--pc .brand .brand__mark { font-size: 34px !important; }
+	.site-header--pc .brand .brand__text strong { font-size: 24px; }
+	.site-header--pc .header-actions > a {
+		min-width: 40px;
+		min-height: 44px;
 	}
 }
 
@@ -382,7 +461,7 @@
 
 @media (min-width: 761px) and (max-width: 1100px) {
 	.site-header--pc.site-header--inline .header-main {
-		grid-template-columns: 150px minmax(120px, 1fr) auto;
-		column-gap: 12px;
+		grid-template-columns: 150px minmax(150px, 1fr) auto;
+		column-gap: var(--pet-space-4);
 	}
 }

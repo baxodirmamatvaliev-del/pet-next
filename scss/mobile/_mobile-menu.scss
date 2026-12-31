@@ -4,13 +4,13 @@
 	.mobile-drawer {
 		width: min(88vw, 360px);
 		background: var(--pet-surface);
+		overflow-wrap: anywhere;
 		.mobile-drawer__header {
-			height: 82px;
+			height: 72px;
 			display: flex;
 			align-items: center;
 			justify-content: space-between;
 			padding: 0 20px;
-			border-bottom: 1px solid $border;
 			> a {
 				display: flex;
 				align-items: center;
@@ -48,15 +48,15 @@
 		}
 
 		.mobile-drawer__search {
-			padding: 20px;
+			padding: var(--pet-space-4) var(--pet-space-6);
 			.MuiOutlinedInput-root {
-				border-radius: 10px;
+				border-radius: var(--pet-radius-control);
 				background: var(--pet-canvas);
 			}
 		}
 
 		.mobile-drawer__label {
-			padding: 8px 20px;
+			padding: var(--pet-space-2) var(--pet-space-6);
 			color: $muted;
 			font-size: 11px;
 			font-weight: 800;
@@ -67,7 +67,7 @@
 			padding: 4px 10px 18px;
 			.MuiListItemButton-root {
 				min-height: 48px;
-				border-radius: 10px;
+				border-radius: var(--pet-radius-control);
 				color: $ink;
 				.MuiListItemIcon-root {
 					min-width: 42px;
@@ -86,6 +86,8 @@
 				&:hover {
 					background: $sage;
 				}
+				&:active { background: var(--pet-cream); }
+				&:focus-visible { outline: var(--pet-focus-ring); outline-offset: -2px; }
 			}
 		}
 
