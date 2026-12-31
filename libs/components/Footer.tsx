@@ -7,12 +7,16 @@ import { useTranslation } from '../i18n';
 
 const FuzzyCritterFooter = dynamic(() => import('./common/FuzzyCritterFooter'));
 
-const Footer = () => {
+interface FooterProps {
+	showSupportNav?: boolean;
+}
+
+const Footer = ({ showSupportNav = false }: FooterProps) => {
 	const { t } = useTranslation();
 
 	return (
 		<>
-		<nav className="footer-support" aria-label={t('nav.help')}>
+		{showSupportNav && <nav className="footer-support" aria-label={t('nav.help')}>
 			<Link href="/cs?tab=ask" className="footer-support__item">
 				<span className="footer-support__icon" aria-hidden="true"><LocalShippingOutlinedIcon /></span>
 				<span>{t('benefits.deliveryTitle')}</span>
@@ -25,7 +29,7 @@ const Footer = () => {
 				<span className="footer-support__icon" aria-hidden="true"><HeadphonesOutlinedIcon /></span>
 				<span>{t('nav.help')}</span>
 			</Link>
-		</nav>
+		</nav>}
 		<FuzzyCritterFooter
 			wordmark="PetNest"
 			name="PetNest Korea"

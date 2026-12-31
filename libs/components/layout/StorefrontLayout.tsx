@@ -42,7 +42,7 @@ const StorefrontLayout = ({ children, title, home = false }: StorefrontLayoutPro
 				</Stack>
 				<Chat />
 				<Stack id="footer">
-					<Footer />
+					<Footer showSupportNav={home} />
 				</Stack>
 				{isMobile && <MobileBottomNav />}
 			</Stack>
