@@ -184,19 +184,22 @@
 	}
 
 	.product-detail-page {
-		padding-top: 18px;
+		padding-block: 20px 40px;
 		.product-detail {
 			grid-template-columns: 1fr;
-			gap: 28px;
+			gap: 24px;
 		}
 
 		.product-gallery {
-			grid-template-columns: 1fr;
+			width: 100%;
+			max-width: 440px;
+			gap: 10px;
 			.product-gallery__thumbs {
-				order: 2;
 				flex-direction: row;
 				overflow-x: auto;
+				gap: 8px;
 				.MuiButton-root {
+					flex-basis: 68px;
 					min-width: 68px;
 					width: 68px;
 				}
@@ -204,13 +207,14 @@
 		}
 
 		.product-detail__info {
-			padding-top: 0;
+			max-width: none;
 			h1 {
-				font-size: 30px;
+				font-size: clamp(26px, 7vw, 30px);
 			}
 
 			.product-detail__cart-action {
 				flex-direction: column;
+				gap: 10px;
 				.product-detail__quantity {
 					width: 100%;
 				}
@@ -222,6 +226,10 @@
 				.product-detail__favorite {
 					align-self: flex-end;
 				}
+			}
+
+			.product-detail__accordions {
+				margin-top: 22px;
 			}
 		}
 
@@ -246,22 +254,45 @@
 
 		.product-reviews {
 			margin-top: 42px;
-			padding: 20px 16px;
-			.product-reviews__heading {
+			.product-reviews__layout {
+				grid-template-columns: minmax(0, 1fr);
+				gap: 24px;
+			}
+
+			.product-reviews__summary {
+				padding: 20px 16px;
 				h2 {
 					font-size: 23px;
 				}
+			}
 
-				> span {
-					white-space: nowrap;
+			.product-reviews__average {
+				font-size: 36px;
+			}
+
+			.product-reviews__overview {
+				gap: 12px;
+			}
+
+			.product-reviews__distribution {
+				gap: 10px;
+				margin-top: 20px;
+			}
+
+			.product-reviews__write {
+				margin-top: 26px;
+				padding-top: 20px;
+				h3 {
+					font-size: 18px;
 				}
 			}
 
 			.product-reviews__form {
 				align-items: stretch;
-				padding: 16px;
+				gap: 12px;
 				> .MuiButton-root {
 					width: 100%;
+					align-self: stretch;
 				}
 			}
 
@@ -271,11 +302,29 @@
 			}
 
 			.product-reviews__item {
-				.product-reviews__author {
-					align-items: flex-start;
-					flex-direction: column;
-					gap: 4px;
+				padding: 16px;
+				gap: 12px;
+			}
+
+			.product-reviews__item-heading {
+				gap: 8px;
+			}
+
+			.product-reviews__identity {
+				gap: 10px;
+				.MuiAvatar-root {
+					flex-basis: 40px;
+					width: 40px;
+					height: 40px;
 				}
+			}
+
+			.product-reviews__feedback h2 {
+				font-size: 23px;
+			}
+
+			.product-reviews__empty {
+				padding: 22px 18px;
 			}
 		}
 	}

@@ -1,14 +1,12 @@
 import { useState } from 'react';
 import { useMutation, useQuery, useReactiveVar } from '@apollo/client';
-import { Alert, Box, Button, CircularProgress, IconButton, Stack, Typography } from '@mui/material';
+import { Accordion, AccordionDetails, AccordionSummary, Alert, Box, Button, CircularProgress, IconButton, Stack, Typography } from '@mui/material';
 import AddRoundedIcon from '@mui/icons-material/AddRounded';
+import ExpandMoreRoundedIcon from '@mui/icons-material/ExpandMoreRounded';
 import FavoriteBorderRoundedIcon from '@mui/icons-material/FavoriteBorderRounded';
 import FavoriteRoundedIcon from '@mui/icons-material/FavoriteRounded';
-import LocalShippingOutlinedIcon from '@mui/icons-material/LocalShippingOutlined';
 import RemoveRoundedIcon from '@mui/icons-material/RemoveRounded';
-import ReplayRoundedIcon from '@mui/icons-material/ReplayRounded';
 import ShoppingBagOutlinedIcon from '@mui/icons-material/ShoppingBagOutlined';
-import VerifiedUserOutlinedIcon from '@mui/icons-material/VerifiedUserOutlined';
 import { NextPage } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -33,7 +31,7 @@ import { formatterStr } from '../../libs/utils';
 import { useTranslation } from '../../libs/i18n';
 
 const ProductDetail: NextPage = () => {
-	const { t, label, errorText } = useTranslation();
+	const { t, errorText } = useTranslation();
 	const router = useRouter();
 	const device = useDeviceDetect();
 	const productId = typeof router.query.id === 'string' ? router.query.id : '';
@@ -178,6 +176,91 @@ const ProductDetail: NextPage = () => {
 		);
 	}
 
+	const productInfo = (
+		<Stack className="product-detail__info">
+			<Typography component="h1">{product.productName}</Typography>
+			<Typography className="product-detail__rating">
+				<Box component="span" aria-hidden="true">★</Box> {product.productRating.toFixed(1)} ({t('counts.reviews', { count: product.productReviews })})
+			</Typography>
+			{product.productDesc && <Typography className="product-detail__summary">{product.productDesc}</Typography>}
+			<Typography component="strong" className="product-detail__price">
+				₩{formatterStr(activeVariant?.price ?? 0)}
+			</Typography>
+			<Typography className="product-detail__seller">
+				{t('ui.soldBy')} <Link href={`/member/detail?id=${product.memberId}&category=products`}>{sellerName}</Link>
+			</Typography>
+
+			<Box className="product-variants">
+				<Typography component="strong">{t('ui.chooseAnOption')}</Typography>
+				<Stack direction="row">
+					{product.productVariants.map((variant) => (
+						<Button
+							variant={variant.sku === activeVariant?.sku ? 'contained' : 'outlined'}
+							onClick={() => variantSelectHandler(variant.sku)}
+							key={variant.sku}
+						>
+							{[variant.color, variant.size].filter(Boolean).join(' / ') || variant.sku}
+						</Button>
+					))}
+				</Stack>
+				<Typography className="product-detail__stock" aria-live="polite">
+					{t('counts.inStock', { count: activeVariant?.stock ?? 0 })}
+				</Typography>
+			</Box>
+
+			<Stack direction="row" className="product-detail__cart-action">
+				<Stack direction="row" className="product-detail__quantity">
+					<IconButton onClick={decreaseQuantityHandler} disabled={quantity === 1 || isOutOfStock} aria-label={t('ui.decreaseQuantity')}>
+						<RemoveRoundedIcon />
+					</IconButton>
+					<Typography>{quantity}</Typography>
+					<IconButton onClick={() => increaseQuantityHandler(activeVariant?.stock ?? 0)} disabled={quantity >= (activeVariant?.stock ?? 0)} aria-label={t('ui.increaseQuantity')}>
+						<AddRoundedIcon />
+					</IconButton>
+				</Stack>
+				<Button variant="contained" startIcon={<ShoppingBagOutlinedIcon />} onClick={addToCartHandler} disabled={isOutOfStock || addToCartLoading}>
+					{addToCartLoading ? t('ui.adding') : t('ui.addToCart')}
+				</Button>
+				<IconButton className={`product-detail__favorite ${isFavorite ? 'active' : ''}`} onClick={() => void likeProductHandler(user, productId)} disabled={likeTargetProductLoading} aria-label={isFavorite ? t('ui.removeFromFavorites') : t('ui.addToFavorites')}>
+					{isFavorite ? <FavoriteRoundedIcon /> : <FavoriteBorderRoundedIcon />}
+				</IconButton>
+			</Stack>
+
+			<Box className="product-detail__accordions">
+				<Accordion disableGutters>
+					<AccordionSummary expandIcon={<ExpandMoreRoundedIcon />}>
+						{t('ui.productInformation')}
+					</AccordionSummary>
+					<AccordionDetails>
+						<Typography>{product.productDesc || t('ui.productDetailsUnavailable')}</Typography>
+					</AccordionDetails>
+				</Accordion>
+				<Accordion disableGutters>
+					<AccordionSummary expandIcon={<ExpandMoreRoundedIcon />}>
+						{t('ui.shipping')}
+					</AccordionSummary>
+					<AccordionDetails>
+						<Typography>{t('benefits.deliveryDescription')}</Typography>
+					</AccordionDetails>
+				</Accordion>
+				<Accordion disableGutters>
+					<AccordionSummary expandIcon={<ExpandMoreRoundedIcon />}>
+						{t('benefits.returnsTitle')}
+					</AccordionSummary>
+					<AccordionDetails>
+						<Typography>{t('benefits.returnsDescription')}</Typography>
+					</AccordionDetails>
+				</Accordion>
+			</Box>
+
+			{user?.sub === product.memberId && (
+				<Button component={Link} href={`/product/edit?id=${product._id}`} variant="outlined" className="product-detail__edit">
+					{t('ui.editProduct')}
+				</Button>
+			)}
+		</Stack>
+	);
+
 	/** RENDER MOBILE **/
 	if (device === 'mobile') {
 		return (
@@ -191,76 +274,24 @@ const ProductDetail: NextPage = () => {
 						<Box className="product-gallery__main">
 							<Image src={imagePath} alt={product.productName} fill sizes="100vw" priority unoptimized />
 						</Box>
-						<Stack className="product-gallery__thumbs">
-							{product.productImages.map((image) => (
+						<Stack component="div" role="group" aria-label={t('ui.productImages')} className="product-gallery__thumbs">
+							{product.productImages.map((image, index) => (
 								<Button
 									className={image === slideImage ? 'active' : ''}
 									onClick={() => changeImageHandler(image)}
+									aria-label={`${product.productName} ${index + 1}`}
+									aria-pressed={image === slideImage}
 									key={image}
 								>
-									<Image src={`${REACT_APP_API_URL}/${image}`} alt="" fill sizes="68px" unoptimized />
+									<Image src={`${REACT_APP_API_URL}/${image}`} alt="" fill sizes="72px" unoptimized />
 								</Button>
 							))}
 						</Stack>
 					</Box>
 
-					<Stack className="product-detail__info">
-						<Typography className="product-detail__category">
-							{label(product.productCategory)} / {label(product.productType)}
-						</Typography>
-						<Typography component="h1">{product.productName}</Typography>
-						<Typography className="product-detail__rating">
-							<Box component="span">★</Box> {product.productRating.toFixed(1)} ({t('counts.reviews', { count: product.productReviews })})</Typography>
-						<Typography component="strong" className="product-detail__price">
-							₩{formatterStr(activeVariant?.price ?? 0)}
-						</Typography>
-						<Typography className="product-detail__seller">{t('ui.soldBy')} <Link href={`/member/detail?id=${product.memberId}&category=products`}>{sellerName}</Link></Typography>
-						<Box className="product-variants">
-							<Typography component="strong">{t('ui.chooseAnOption')}</Typography>
-							<Stack direction="row">
-								{product.productVariants.map((variant) => (
-									<Button
-										variant={variant.sku === activeVariant?.sku ? 'contained' : 'outlined'}
-										onClick={() => variantSelectHandler(variant.sku)}
-										key={variant.sku}
-									>
-										{[variant.color, variant.size].filter(Boolean).join(' / ') || variant.sku}
-									</Button>
-								))}
-							</Stack>
-							<Typography>{t('counts.inStock', { count: activeVariant?.stock ?? 0 })}</Typography>
-						</Box>
-						<Stack direction="row" className="product-detail__cart-action">
-							<Stack direction="row" className="product-detail__quantity">
-								<IconButton onClick={decreaseQuantityHandler} disabled={quantity === 1 || isOutOfStock} aria-label={t('ui.decreaseQuantity')}>
-									<RemoveRoundedIcon />
-								</IconButton>
-								<Typography>{quantity}</Typography>
-								<IconButton onClick={() => increaseQuantityHandler(activeVariant?.stock ?? 0)} disabled={quantity >= (activeVariant?.stock ?? 0)} aria-label={t('ui.increaseQuantity')}>
-									<AddRoundedIcon />
-								</IconButton>
-							</Stack>
-							<Button variant="contained" startIcon={<ShoppingBagOutlinedIcon />} onClick={addToCartHandler} disabled={isOutOfStock || addToCartLoading}>
-								{addToCartLoading ? t('ui.adding') : t('ui.addToCart')}
-							</Button>
-							<IconButton className={`product-detail__favorite ${isFavorite ? 'active' : ''}`} onClick={() => void likeProductHandler(user, productId)} disabled={likeTargetProductLoading} aria-label={isFavorite ? t('ui.removeFromFavorites') : t('ui.addToFavorites')}>
-								{isFavorite ? <FavoriteRoundedIcon /> : <FavoriteBorderRoundedIcon />}
-							</IconButton>
-						</Stack>
-						{product.productDesc && (
-							<Box className="product-detail__description">
-								<Typography component="strong">{t('ui.productInformation')}</Typography>
-								<Typography>{product.productDesc}</Typography>
-							</Box>
-						)}
-						{user?.sub === product.memberId && (
-							<Button component={Link} href={`/product/edit?id=${product._id}`} variant="outlined" className="product-detail__edit">
-								{t('ui.editProduct')}
-							</Button>
-						)}
-					</Stack>
+					{productInfo}
 				</Box>
-				<ProductReviews productId={product._id} ownerId={product.memberId} onReviewCreated={reviewCreatedHandler} />
+				<ProductReviews productId={product._id} ownerId={product.memberId} averageRating={product.productRating} onReviewCreated={reviewCreatedHandler} />
 				{visibleRelatedProducts.length > 0 && (
 					<Box component="section" className="product-related">
 						<Stack direction="row" className="product-related__heading">
@@ -284,118 +315,34 @@ const ProductDetail: NextPage = () => {
 
 				<Box className="product-detail">
 					<Box className="product-gallery">
-						<Stack className="product-gallery__thumbs">
-							{product.productImages.map((image) => (
-								<Button
-									className={image === slideImage ? 'active' : ''}
-									onClick={() => changeImageHandler(image)}
-									key={image}
-								>
-									<Image src={`${REACT_APP_API_URL}/${image}`} alt="" fill sizes="80px" unoptimized />
-								</Button>
-							))}
-						</Stack>
-
 						<Box className="product-gallery__main">
 							<Image
 								src={imagePath}
 								alt={product.productName}
 								fill
-								sizes="(max-width: 760px) 100vw, 620px"
+								sizes="(max-width: 1023px) 100vw, 440px"
 								priority
 								unoptimized
 							/>
 						</Box>
+						<Stack component="div" role="group" aria-label={t('ui.productImages')} className="product-gallery__thumbs">
+							{product.productImages.map((image, index) => (
+								<Button
+									className={image === slideImage ? 'active' : ''}
+									onClick={() => changeImageHandler(image)}
+									aria-label={`${product.productName} ${index + 1}`}
+									aria-pressed={image === slideImage}
+									key={image}
+								>
+									<Image src={`${REACT_APP_API_URL}/${image}`} alt="" fill sizes="72px" unoptimized />
+								</Button>
+							))}
+						</Stack>
 					</Box>
 
-					<Stack className="product-detail__info">
-						<Typography className="product-detail__category">
-							{label(product.productCategory)} / {label(product.productType)}
-						</Typography>
-						<Typography component="h1">{product.productName}</Typography>
-						<Typography className="product-detail__rating">
-							<Box component="span">★</Box> {product.productRating.toFixed(1)} ({t('counts.reviews', { count: product.productReviews })})</Typography>
-						<Typography component="strong" className="product-detail__price">
-							₩{formatterStr(activeVariant?.price ?? 0)}
-						</Typography>
-						<Typography className="product-detail__seller">{t('ui.soldBy')} <Link href={`/member/detail?id=${product.memberId}&category=products`}>{sellerName}</Link></Typography>
-
-						<Stack className="product-detail__benefits">
-							<Stack direction="row">
-								<LocalShippingOutlinedIcon />
-								<Typography>{t('benefits.deliveryDescription')}</Typography>
-							</Stack>
-							<Stack direction="row">
-								<ReplayRoundedIcon />
-								<Typography>{t('benefits.returnsDescription')}</Typography>
-							</Stack>
-							<Stack direction="row">
-								<VerifiedUserOutlinedIcon />
-								<Typography>{t('ui.secureCheckout')}</Typography>
-							</Stack>
-						</Stack>
-
-						<Box className="product-variants">
-							<Typography component="strong">{t('ui.chooseAnOption')}</Typography>
-							<Stack direction="row">
-								{product.productVariants.map((variant) => (
-									<Button
-										variant={variant.sku === activeVariant?.sku ? 'contained' : 'outlined'}
-										onClick={() => variantSelectHandler(variant.sku)}
-										key={variant.sku}
-									>
-										{[variant.color, variant.size].filter(Boolean).join(' / ') || variant.sku}
-									</Button>
-								))}
-							</Stack>
-							<Typography>{t('counts.inStock', { count: activeVariant?.stock ?? 0 })}</Typography>
-						</Box>
-
-						<Stack direction="row" className="product-detail__cart-action">
-							<Stack direction="row" className="product-detail__quantity">
-								<IconButton
-									onClick={decreaseQuantityHandler}
-									disabled={quantity === 1 || isOutOfStock}
-									aria-label={t('ui.decreaseQuantity')}
-								>
-									<RemoveRoundedIcon />
-								</IconButton>
-								<Typography>{quantity}</Typography>
-								<IconButton
-									onClick={() => increaseQuantityHandler(activeVariant?.stock ?? 0)}
-									disabled={quantity >= (activeVariant?.stock ?? 0)}
-									aria-label={t('ui.increaseQuantity')}
-								>
-									<AddRoundedIcon />
-								</IconButton>
-							</Stack>
-							<Button
-								variant="contained"
-								startIcon={<ShoppingBagOutlinedIcon />}
-								onClick={addToCartHandler}
-								disabled={isOutOfStock || addToCartLoading}
-							>
-								{addToCartLoading ? t('ui.adding') : t('ui.addToCart')}
-							</Button>
-							<IconButton className={`product-detail__favorite ${isFavorite ? 'active' : ''}`} onClick={() => void likeProductHandler(user, productId)} disabled={likeTargetProductLoading} aria-label={isFavorite ? t('ui.removeFromFavorites') : t('ui.addToFavorites')}>
-								{isFavorite ? <FavoriteRoundedIcon /> : <FavoriteBorderRoundedIcon />}
-							</IconButton>
-						</Stack>
-
-						{product.productDesc && (
-							<Box className="product-detail__description">
-								<Typography component="strong">{t('ui.productInformation')}</Typography>
-								<Typography>{product.productDesc}</Typography>
-							</Box>
-						)}
-						{user?.sub === product.memberId && (
-							<Button component={Link} href={`/product/edit?id=${product._id}`} variant="outlined" className="product-detail__edit">
-								{t('ui.editProduct')}
-							</Button>
-						)}
-					</Stack>
+					{productInfo}
 				</Box>
-				<ProductReviews productId={product._id} ownerId={product.memberId} onReviewCreated={reviewCreatedHandler} />
+				<ProductReviews productId={product._id} ownerId={product.memberId} averageRating={product.productRating} onReviewCreated={reviewCreatedHandler} />
 				{visibleRelatedProducts.length > 0 && (
 					<Box component="section" className="product-related">
 						<Stack direction="row" className="product-related__heading">

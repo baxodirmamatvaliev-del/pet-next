@@ -10,6 +10,7 @@ const errors: Record<string, TranslationKey> = {
 	'Upload failed!': 'error.upload',
 	'Bad Request!': 'error.generic',
 	'Already used member nick or phone': 'error.duplicateAccount',
+	'You have already reviewed this product.': 'error.duplicateReview',
 	'You have already subscribed': 'error.alreadyFollowed',
 	'You have not subscribed to this user': 'error.notFollowed',
 	'No member with that member nick!': 'error.memberNotFound',
