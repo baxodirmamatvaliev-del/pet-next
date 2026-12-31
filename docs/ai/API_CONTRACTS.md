@@ -23,7 +23,11 @@ Frontend sends user intent and renders responses. Backend owns authentication ve
 
 ## Operation inventory
 
-Source inventory: **60 central documents (28 queries, 32 mutations)** and **three inline upload definitions**. The three uploads use two root field names, so 63 operation definitions reference 62 distinct backend roots. A static root/argument-name comparison found no mismatches during analysis/bootstrap; it does not establish complete SDL/input/selection compatibility, authorization correctness or live delivery.
+Source inventory at the 2026-11-24 bootstrap: **60 central documents (28 queries, 32 mutations)** and **three inline upload definitions**. The three uploads use two root field names, so 63 operation definitions reference 62 distinct backend roots. Current auth operations are additionally listed below. A static root/argument-name comparison found no mismatches during analysis/bootstrap; it does not establish complete SDL/input/selection compatibility, authorization correctness or live delivery.
+
+## Authentication additions (2027-01-01)
+
+`apollo/user/mutation.ts` now calls `requestSignupVerification` / `verifySignupEmail`, `createGoogleAuthState` / `completeGoogleSignIn` / `completeGoogleOnboarding`, `requestPasswordReset` / `verifyPasswordReset` / `resetPassword`, and authenticated `requestMemberEmailVerification` / `verifyMemberEmail`. `getMyEmail` is authenticated. Google authorization code and ID-token verification remain backend responsibilities; the browser receives only the access token already used by the existing in-memory session flow and the existing HttpOnly refresh cookie. New challenge responses are not session tokens. No live backend, provider, mail-delivery or database persistence verification is implied by these source contracts.
 
 | Source | Queries | Mutations |
 | --- | --- | --- |

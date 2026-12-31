@@ -467,6 +467,22 @@
 					}
 				}
 
+				.profile-email-control {
+					width: 100%;
+					min-width: 0;
+					align-items: center;
+					.MuiButton-root {
+						min-height: 40px;
+						white-space: nowrap;
+					}
+			}
+
+			.profile-email-status {
+				color: var(--pet-primary);
+				font-size: var(--pet-text-small);
+				font-weight: var(--pet-weight-semibold);
+			}
+
 				.profile-photo__input {
 					display: none;
 				}

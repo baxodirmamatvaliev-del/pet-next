@@ -2,6 +2,32 @@
 
 Record actual completed work, dates, scope, changed files, executed/skipped verification and remaining issues. Distinguish source observations from new features and historical results from fresh execution.
 
+## 2027-01-01 — Passwordless Google sign-in for existing members
+
+The backend now links eligible verified Gmail and Google Workspace addresses to existing active accounts. The frontend still handles the conflict response for accounts requiring manual linking. Backend typecheck, focused lint and 25 unit tests passed with mocked Google responses. No real member login was performed.
+
+## 2027-01-01 — Guide existing members to Google linking
+
+An email match during Google sign-in now opens nickname login and directs successful sign-ins to My Profile for explicit Google linking. The login form accepts non-empty legacy passwords. Signup retains its eight-character minimum. Updated four locales and Google linking errors.
+
+Typecheck, focused ESLint and 34 frontend tests passed. Chrome enabled the login button with a short synthetic password. Real account linking was not performed.
+
+## 2027-01-01 — Fix Google sign-in and signup configuration and recovery
+
+Docker now accepts the public Google client ID at build time. The account and profile screens handle popup cancellation without a false error. Google onboarding trims submitted fields, checks the nickname minimum and allows restarting an expired challenge. The account page reports Google script failures and translates backend errors in all four locales.
+
+Verified with `yarn typecheck`, focused ESLint, 34 frontend tests and 10 backend identity unit tests. Local GraphQL returned a Google state and allowed the popup request headers. Chrome opened the PetNest Google account chooser from both modes and restored the buttons after cancellation. No Google account was selected. Token exchange, account creation, Docker build and deployment remain unverified.
+
+## 2027-01-01 — Add Google identity, email verification and password reset flows
+
+**Scope:** Added the authorized frontend account flows and backend GraphQL/service support while retaining nickname/password login, existing JWT/HttpOnly refresh sessions, localization dictionaries and profile upload. Google authentication is based on verified Google subject and server-checked token claims; it does not add OTP to Google sign-in or auto-link by matching email. New traditional signups require a Resend-delivered six-digit OTP. Existing signed-in members can add/verify an email. Password reset challenges are short-lived, single-use and revoke refresh sessions after password update. Auth challenges retain only keyed digests for codes/grants and hashed challenge identifiers; signup password material is bcrypt-hashed before challenge persistence. Existing Member fields remain optional for backward compatibility.
+
+**Changed frontend files:** `.env.example`, `.env.production.example`, `apollo/user/mutation.ts`, `apollo/user/query.ts`, `libs/auth/index.ts`, `libs/components/mypage/MyProfile.tsx`, `libs/i18n/locales/{en,ko,ru,uz}.ts`, `pages/account/join.tsx`, and profile SCSS in `scss/mobile/_mypage.scss` and `scss/pc/mypage/_mypage.scss`.
+
+**Backend files changed by this task:** `.env.example`, `package.json`, `package-lock.json`, `apps/pat-nest-api/src/components/auth/auth.service.ts`, member module/resolver/service, new `identity-auth.service.ts`, new identity DTO and `AuthChallenge` schema, Member schema and member auth enum. Other backend modified/untracked files (README, image-upload service/config, main bootstrap, AGENTS and docs) were pre-existing worktree changes and are not claimed as part of this auth task.
+
+**Verification limits:** Mocked unit suites, typechecks and builds do not verify Google Cloud, Resend delivery, MongoDB persistence, real cookies, browser OAuth or session behavior. No account or database records were created or modified. Frontend production build used command-scoped documented local API endpoint values because this shell has no configured production API URL; no API URL was invented or written to an environment file. Full backend lint remains blocked by pre-existing formatting in `image-upload.service.ts`; focused auth-file lint was used. See the final implementation report for the checks rerun after the last code changes.
+
 ## 2026-12-31 — Simplify the homepage Services section
 
 **Scope:** Restyled the homepage Shopping, Community and Customer Support feature section using a minimal three-column feature-list composition informed by Flowbite's public Feature Sections examples. No Flowbite/Tailwind dependency or service content/data was added.

@@ -47,36 +47,67 @@ export const LOGOUT = gql`
 	}
 `;
 
-export const SIGN_UP = gql`
-	mutation Signup($input: MemberInput!) {
-		signup(input: $input) {
-			_id
-			memberNick
-			memberPhone
-			memberType
-			memberStatus
-			memberAuthType
-			memberFullName
-			memberImage
-			memberAddress
-			memberDesc
-			memberPets
-			memberArticles
-			memberFollowers
-			memberFollowings
-			memberPoints
-			memberLikes
-			memberViews
-			memberComments
-			memberRank
-			memberWarnings
-			memberBlocks
-			deletedAt
-			createdAt
-			updatedAt
-			accessToken
+export const REQUEST_SIGNUP_VERIFICATION = gql`
+	mutation RequestSignupVerification($input: SignupVerificationInput!) {
+		requestSignupVerification(input: $input) { accepted challengeId retryAfterSeconds }
+	}
+`;
+
+export const VERIFY_SIGNUP_EMAIL = gql`
+	mutation VerifySignupEmail($input: VerificationInput!) {
+		verifySignupEmail(input: $input) { accessToken member { _id memberNick memberPhone memberType memberStatus memberAuthType memberImage } }
+	}
+`;
+
+export const CREATE_GOOGLE_AUTH_STATE = gql`
+	mutation CreateGoogleAuthState { createGoogleAuthState }
+`;
+
+export const COMPLETE_GOOGLE_SIGN_IN = gql`
+	mutation CompleteGoogleSignIn($input: GoogleCodeInput!) {
+		completeGoogleSignIn(input: $input) {
+			auth { accessToken member { _id memberNick memberPhone memberType memberStatus memberAuthType memberImage } }
+			onboardingChallengeId emailConflict
 		}
 	}
+`;
+
+export const COMPLETE_GOOGLE_ONBOARDING = gql`
+	mutation CompleteGoogleOnboarding($input: GoogleOnboardingInput!) {
+		completeGoogleOnboarding(input: $input) { accessToken member { _id memberNick memberPhone memberType memberStatus memberAuthType memberImage } }
+	}
+`;
+
+export const LINK_GOOGLE_ACCOUNT = gql`
+	mutation LinkGoogleAccount($input: GoogleLinkInput!) {
+		linkGoogleAccount(input: $input)
+	}
+`;
+
+export const REQUEST_PASSWORD_RESET = gql`
+	mutation RequestPasswordReset($input: EmailInput!) {
+		requestPasswordReset(input: $input) { accepted retryAfterSeconds }
+	}
+`;
+
+export const VERIFY_PASSWORD_RESET = gql`
+	mutation VerifyPasswordReset($input: PasswordResetCodeInput!) {
+		verifyPasswordReset(input: $input) { grant }
+	}
+`;
+
+export const RESET_PASSWORD = gql`
+	mutation ResetPassword($input: PasswordResetInput!) { resetPassword(input: $input) }
+`;
+
+export const REQUEST_MEMBER_EMAIL_VERIFICATION = gql`
+	mutation RequestMemberEmailVerification($input: EmailInput!) {
+		requestMemberEmailVerification(input: $input) { accepted challengeId retryAfterSeconds }
+	}
+`;
+
+export const VERIFY_MEMBER_EMAIL = gql`
+	mutation VerifyMemberEmail($input: VerificationInput!) { verifyMemberEmail(input: $input) }
 `;
 
 export const LOGIN = gql`

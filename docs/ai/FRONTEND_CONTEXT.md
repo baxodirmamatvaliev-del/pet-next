@@ -63,9 +63,10 @@ Frontend development defaults to port 3000; no live listener was checked. Backen
 | Four locales and light/dark themes | Implemented with documented localization limits |
 | Liquid Glass interactive test card, water/3D/glass effects | Implemented visual demo, not external payment collection |
 | Internal payment record and admin confirmation | Implemented, not an external charge |
-| Kakao/Google/Apple login | Unavailable preview buttons on the redesigned account page; no provider authentication |
-| Email login | Historical implementation/setup proposals; no active account-page email flow |
-| Google/Apple/other provider auth, real card/Kakao charge, refunds/webhooks | No implementation found; no approved integration inferred |
+| Google sign-in/sign-up | GIS authorization-code flow calls backend identity verification; new members complete required profile onboarding. Requires environment configuration and live provider verification |
+| Traditional signup email verification | Six-digit email challenge before account creation; requires backend Resend configuration |
+| Password reset and existing-member email verification | Short-lived email challenges and authenticated account email verification; requires configured Resend delivery |
+| Kakao/Apple auth, real card/Kakao charge, refunds/webhooks | No implementation found; no approved integration inferred |
 | SSR product data, sitemap/structured data, browser checkout regression suite | Not found in the inspected implementation |
 
 Use [API_CONTRACTS.md](API_CONTRACTS.md), [UI_UX_RULES.md](UI_UX_RULES.md) and [SECURITY_RULES.md](SECURITY_RULES.md) for source evidence. A capability's absence is not an approved plan to implement it.

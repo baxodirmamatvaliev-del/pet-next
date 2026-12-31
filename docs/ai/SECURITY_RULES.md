@@ -15,7 +15,7 @@ Known limits:
 - Initial restoration catches network failure and retains its completed startup promise; no automatic recovery retry was found.
 - Web Locks fallback only coordinates within a tab. Browser/cookie behaviour needs actual browser verification when authorized.
 - Some account/cart/checkout branches use user identity without waiting for auth readiness, so temporary guest UI is possible.
-- Kakao/Google/Apple have unavailable preview buttons; email has historical proposals without an active account-page flow. Provider authentication is not implemented. Do not fake successful authentication.
+- Google GIS sign-in uses backend code exchange, ID-token verification and origin-bound one-use state. A verified Gmail or Google Workspace email can link to an active PetNest member with a matching verified email and no other Google subject. New members complete profile onboarding. Traditional signup and password reset use backend email OTPs. Kakao/Apple remain unavailable. Do not fake successful authentication.
 
 See the existing [refresh guide](../../libs/docs/REFRESH_TOKENS.md) for detailed flow; historical pass claims are not new verification.
 

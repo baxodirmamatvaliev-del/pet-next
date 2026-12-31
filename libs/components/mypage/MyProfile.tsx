@@ -1,5 +1,6 @@
 import { ChangeEvent, FormEvent, useState } from 'react';
 import { useMutation, useQuery, useReactiveVar } from '@apollo/client';
+import Script from 'next/script';
 import axios from 'axios';
 import CloudUploadOutlinedIcon from '@mui/icons-material/CloudUploadOutlined';
 import PetsRoundedIcon from '@mui/icons-material/PetsRounded';
@@ -15,9 +16,9 @@ import {
 } from '@mui/material';
 
 import { userVar } from '../../../apollo/store';
-import { UPDATE_MEMBER } from '../../../apollo/user/mutation';
-import { GET_MEMBER } from '../../../apollo/user/query';
-import { getValidAccessToken, setJwtToken } from '../../auth';
+import { REQUEST_MEMBER_EMAIL_VERIFICATION, UPDATE_MEMBER, VERIFY_MEMBER_EMAIL } from '../../../apollo/user/mutation';
+import { GET_MEMBER, GET_MY_EMAIL } from '../../../apollo/user/query';
+import { createGoogleAuthState, getValidAccessToken, linkGoogleAccount, setJwtToken } from '../../auth';
 import { REACT_APP_API_GRAPHQL_URL, REACT_APP_API_URL } from '../../config';
 import { Message } from '../../enums/common.enum';
 import { sweetMixinErrorAlert, sweetTopSmallSuccessAlert } from '../../sweetAlert';
@@ -25,6 +26,26 @@ import { T } from '../../types/common';
 import { Member } from '../../types/member/member';
 import { MemberUpdateInput } from '../../types/member/member.update';
 import { useTranslation } from '../../i18n';
+
+interface GoogleCodeClient {
+	requestCode: () => void;
+}
+
+type GoogleWindow = Window & {
+	google?: {
+		accounts: {
+			oauth2: {
+				initCodeClient: (options: {
+					client_id: string;
+					scope: string;
+					ux_mode: 'popup';
+					callback: (response: { code?: string; error?: string }) => void;
+					error_callback: (error: { type?: string }) => void;
+				}) => GoogleCodeClient;
+			};
+		};
+	};
+};
 
 const initialMemberUpdate: MemberUpdateInput = {
 	memberFullName: '',
@@ -42,10 +63,22 @@ const MyProfile = () => {
 	const [member, setMember] = useState<Member | null>(null);
 	const [memberUpdate, setMemberUpdate] = useState<MemberUpdateInput>(initialMemberUpdate);
 	const [imageUploaderLoading, setImageUploaderLoading] = useState(false);
+	const [emailInput, setEmailInput] = useState('');
+	const [emailChallengeId, setEmailChallengeId] = useState('');
+	const [emailCode, setEmailCode] = useState('');
+	const [googleLinkLoading, setGoogleLinkLoading] = useState(false);
+	const [googleScriptReady, setGoogleScriptReady] = useState(false);
 	const user = useReactiveVar(userVar);
 
 	/** APOLLO REQUESTS **/
 	const [updateMember, { loading: updateMemberLoading }] = useMutation(UPDATE_MEMBER);
+	const [requestEmailVerification, { loading: emailRequestLoading }] = useMutation(REQUEST_MEMBER_EMAIL_VERIFICATION);
+	const [verifyMemberEmail, { loading: emailVerifyLoading }] = useMutation(VERIFY_MEMBER_EMAIL);
+	const { data: emailData, refetch: refetchMyEmail } = useQuery(GET_MY_EMAIL, {
+		fetchPolicy: 'network-only',
+		skip: !user?.sub,
+		onCompleted: (data) => setEmailInput(data?.getMyEmail?.email ?? ''),
+	});
 	const {
 		loading: getMemberLoading,
 		error: getMemberError,
@@ -146,6 +179,79 @@ const MyProfile = () => {
 		}
 	};
 
+	const requestEmailCodeHandler = async () => {
+		try {
+			const result = await requestEmailVerification({ variables: { input: { email: emailInput.trim() } } });
+			const challengeId = result.data?.requestMemberEmailVerification?.challengeId;
+			if (challengeId) {
+				setEmailChallengeId(challengeId);
+				setEmailCode('');
+			} else {
+				await sweetMixinErrorAlert(t('auth.codeCooldown', { seconds: result.data?.requestMemberEmailVerification?.retryAfterSeconds ?? 60 }));
+				return;
+			}
+			await sweetTopSmallSuccessAlert(t('auth.checkEmail'), 1000);
+		} catch (err) {
+			const message = err instanceof Error ? err.message : Message.SOMETHING_WENT_WRONG;
+			await sweetMixinErrorAlert(errorText(message));
+		}
+	};
+
+	const verifyEmailCodeHandler = async () => {
+		try {
+			await verifyMemberEmail({ variables: { input: { challengeId: emailChallengeId, code: emailCode } } });
+			setEmailChallengeId('');
+			setEmailCode('');
+			await refetchMyEmail();
+			await sweetTopSmallSuccessAlert(t('auth.emailVerified'), 1000);
+		} catch (err) {
+			const message = err instanceof Error ? err.message : Message.SOMETHING_WENT_WRONG;
+			await sweetMixinErrorAlert(errorText(message));
+		}
+	};
+
+	const linkGoogleHandler = async () => {
+		const clientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID;
+		const google = (window as GoogleWindow).google;
+		if (!clientId || !googleScriptReady || !google) {
+			await sweetMixinErrorAlert(t('auth.googleNotConfigured'));
+			return;
+		}
+		try {
+			setGoogleLinkLoading(true);
+			const state = await createGoogleAuthState();
+			const client = google.accounts.oauth2.initCodeClient({
+				client_id: clientId,
+				scope: 'openid email profile',
+				ux_mode: 'popup',
+				callback: (result) => {
+					void (async () => {
+						try {
+							if (result.error || !result.code) throw new Error(Message.SOMETHING_WENT_WRONG);
+							await linkGoogleAccount(result.code, state);
+							await sweetTopSmallSuccessAlert(t('auth.googleLinked'), 1000);
+						} catch (error) {
+							const message = error instanceof Error ? error.message : Message.SOMETHING_WENT_WRONG;
+							await sweetMixinErrorAlert(errorText(message));
+						} finally {
+							setGoogleLinkLoading(false);
+						}
+					})();
+				},
+				error_callback: ({ type }) => {
+					setGoogleLinkLoading(false);
+					if (type === 'popup_closed') return;
+					void sweetMixinErrorAlert(t('auth.googlePopupUnavailable'));
+				},
+			});
+			client.requestCode();
+		} catch (error) {
+			setGoogleLinkLoading(false);
+			const message = error instanceof Error ? error.message : Message.SOMETHING_WENT_WRONG;
+			await sweetMixinErrorAlert(errorText(message));
+		}
+	};
+
 	const updateMemberHandler = async (event: FormEvent<HTMLFormElement>) => {
 		event.preventDefault();
 
@@ -192,6 +298,7 @@ const MyProfile = () => {
 
 	return (
 		<Box className="my-profile">
+			{process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID && <Script src="https://accounts.google.com/gsi/client" strategy="afterInteractive" onReady={() => setGoogleScriptReady(true)} onError={() => setGoogleScriptReady(false)} />}
 			<Stack component="form" className="profile-form" onSubmit={updateMemberHandler}>
 				<Box className="my-profile__hero">
 					<Stack direction="row" className="my-profile__hero-content">
@@ -243,6 +350,29 @@ const MyProfile = () => {
 									onChange={uploadImageHandler}
 								/>
 							</Button>
+						</Stack>
+					</Box>
+
+					<Box className="profile-fields__row">
+						<Typography component="label" htmlFor="profile-email">{t('auth.emailAddress')}</Typography>
+						<Stack className="profile-email-control" direction={{ xs: 'column', sm: 'row' }} spacing={1}>
+							<TextField id="profile-email" type="email" autoComplete="email" value={emailInput} onChange={(event) => setEmailInput(event.target.value)} disabled={emailData?.getMyEmail?.verified || emailRequestLoading || emailVerifyLoading} fullWidth size="small" />
+							{emailData?.getMyEmail?.verified ? (
+				<Stack direction={{ xs: 'column', sm: 'row' }} alignItems={{ sm: 'center' }} spacing={1}>
+					<Typography className="profile-email-status" role="status">{t('auth.emailVerified')}</Typography>
+					<Button variant="outlined" onClick={linkGoogleHandler} disabled={googleLinkLoading || !googleScriptReady}>
+						{googleLinkLoading ? t('ui.pleaseWait') : t('auth.linkGoogle')}
+					</Button>
+				</Stack>
+							) : emailChallengeId ? (
+								<>
+									<TextField label={t('auth.verificationCode')} value={emailCode} onChange={(event) => setEmailCode(event.target.value.replace(/\D/g, '').slice(0, 6))} size="small" slotProps={{ htmlInput: { inputMode: 'numeric', autoComplete: 'one-time-code', maxLength: 6 } }} />
+									<Button variant="outlined" onClick={verifyEmailCodeHandler} disabled={!/^\d{6}$/.test(emailCode) || emailVerifyLoading}>{t('auth.verifyEmail')}</Button>
+					<Button variant="text" onClick={requestEmailCodeHandler} disabled={emailRequestLoading}>{t('auth.resendCode')}</Button>
+								</>
+							) : (
+								<Button variant="outlined" onClick={requestEmailCodeHandler} disabled={!emailInput.includes('@') || emailRequestLoading}>{emailRequestLoading ? t('ui.pleaseWait') : t('auth.addEmail')}</Button>
+							)}
 						</Stack>
 					</Box>
 
