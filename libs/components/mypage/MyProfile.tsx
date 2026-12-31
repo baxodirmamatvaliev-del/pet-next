@@ -35,6 +35,8 @@ const initialMemberUpdate: MemberUpdateInput = {
 	memberDesc: '',
 };
 
+const MAX_PROFILE_IMAGE_SIZE = 15_000_000;
+
 const MyProfile = () => {
 	const { t, errorText } = useTranslation();
 	const device = useDeviceDetect();
@@ -74,13 +76,22 @@ const MyProfile = () => {
 	};
 
 	const uploadImageHandler = async (event: ChangeEvent<HTMLInputElement>) => {
+		const input = event.currentTarget;
 		try {
-			const image = event.target.files?.[0];
+			const image = input.files?.[0];
 			if (!image) return;
+			setImageUploaderLoading(true);
+
+			if (!['image/jpeg', 'image/png'].includes(image.type)) {
+				throw new Error(t('ui.pleaseChooseJpgJpegOrPngImages'));
+			}
+			if (image.size > MAX_PROFILE_IMAGE_SIZE) {
+				throw new Error(t('ui.profileImageMustBe15MbOrLess'));
+			}
+
 			const token = await getValidAccessToken();
 			if (!token) throw new Error(Message.NOT_AUTHENTICATED);
 
-			setImageUploaderLoading(true);
 			const formData = new FormData();
 			formData.append('operations', JSON.stringify({
 				query: `mutation ImageUploader($file: Upload!, $target: String!) {
@@ -102,6 +113,7 @@ const MyProfile = () => {
 					'apollo-require-preflight': true,
 					Authorization: `Bearer ${token}`,
 				},
+				timeout: 60_000,
 			});
 			const responseImage = response.data?.data?.imageUploader;
 			if (!responseImage) {
@@ -111,9 +123,18 @@ const MyProfile = () => {
 			setMemberUpdate((prev) => ({ ...prev, memberImage: responseImage }));
 			await sweetTopSmallSuccessAlert(t('ui.profileImageUploaded'), 800);
 		} catch (err) {
-			const message = err instanceof Error ? err.message : Message.SOMETHING_WENT_WRONG;
+			let message = err instanceof Error ? err.message : Message.SOMETHING_WENT_WRONG;
+			if (axios.isAxiosError(err)) {
+				const responseMessage = (err.response?.data as { errors?: { message?: string }[] } | undefined)
+					?.errors?.[0]?.message;
+				message = responseMessage
+					?? (err.code === 'ECONNABORTED' || err.code === 'ETIMEDOUT'
+						? t('ui.profileImageUploadTimedOut')
+						: t('ui.profileImageUploadFailed'));
+			}
 			await sweetMixinErrorAlert(errorText(message));
 		} finally {
+			input.value = '';
 			setImageUploaderLoading(false);
 		}
 	};
