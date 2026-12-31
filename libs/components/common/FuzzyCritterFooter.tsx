@@ -29,8 +29,6 @@ export type FuzzyCritterFooterProps = {
   name?: string
   tagline?: string
   columns?: FooterColumn[]
-  legal?: FooterLink[]
-  copyright?: string
   /** The creatures that drop in, left to right */
   critters?: Critter[]
   /** Fall acceleration, stage px/s² */
@@ -48,8 +46,6 @@ export type FuzzyCritterFooterProps = {
   curve?: boolean
   /** Now and then a resting creature hops on its own */
   idleHops?: boolean
-  /** Label of the re-drop button. Empty string hides it. */
-  dropLabel?: string
   onDrop?: () => void
   onCritterClick?: (shape: CritterShape) => void
   footerLabel: string
@@ -388,8 +384,6 @@ export default function FuzzyCritterFooter({
   name = "PetNest Korea",
   tagline = "",
   columns = [],
-  legal = [],
-  copyright = "",
   critters = DEFAULT_CRITTERS,
   gravity = 2600,
   bounce = 0.32,
@@ -399,7 +393,6 @@ export default function FuzzyCritterFooter({
   volume = 0.4,
   curve = true,
   idleHops = true,
-  dropLabel = "",
   onDrop,
   onCritterClick,
   footerLabel,
@@ -410,7 +403,6 @@ export default function FuzzyCritterFooter({
   const wordRef = React.useRef(null as HTMLDivElement | null)
   const stageRef = React.useRef(null as HTMLDivElement | null)
   const hazeRef = React.useRef(null as HTMLDivElement | null)
-  const dropRef = React.useRef(() => {})
   const live = React.useRef({ onDrop, onCritterClick, sound, volume })
   React.useEffect(() => { live.current = { onDrop, onCritterClick, sound, volume } }, [onDrop, onCritterClick, sound, volume])
   const [enabled, setEnabled] = React.useState(false)
@@ -446,7 +438,7 @@ export default function FuzzyCritterFooter({
     let unit = 100
 
     const place = () => {
-      const row = root.querySelector(".fcf-bottom") as HTMLElement | null
+      const row = root.querySelector(".fcf-top") as HTMLElement | null
       const word = wordRef.current, haze = hazeRef.current
       if (row) {
         const top = row.offsetTop + row.offsetHeight + 6
@@ -638,7 +630,6 @@ export default function FuzzyCritterFooter({
       r.sq = r.sqV = 0
     }
     const leaving = bodies.map(() => 0)
-    dropRef.current = drop
     let dropped = false
     const watch = () => {
       if (dropped) return
@@ -907,7 +898,6 @@ export default function FuzzyCritterFooter({
       gl.domElement.remove()
       if (audio) void audio.close()
       stage.classList.remove("fcf-ready")
-      dropRef.current = () => {}
     }
   }, [critters, gravity, bounce, wind, density, idleHops, curve, enabled, reduced])
 
@@ -975,7 +965,7 @@ export default function FuzzyCritterFooter({
         <nav className="fcf-cols" aria-label={footerLabel}>
           {columns.map((col) => (
             <div key={col.title}>
-              <p className="fcf-ct">{col.title}</p>
+              <p className="fcf-name fcf-ct">{col.title}</p>
               <ul className="fcf-list">
                 {col.links.map((l) => (
                   <li key={l.label}>
@@ -986,17 +976,6 @@ export default function FuzzyCritterFooter({
             </div>
           ))}
         </nav>
-      </div>
-      <div className="fcf-bottom">
-        <span>{copyright}</span>
-        <span className="fcf-legal">
-          {legal.map((l) => (
-            <Link key={l.label} className="fcf-link" href={l.href}>{l.label}</Link>
-          ))}
-          {dropLabel ? (
-            <button type="button" className="fcf-again" onClick={() => dropRef.current()}>{dropLabel}</button>
-          ) : null}
-        </span>
       </div>
       <div ref={wordRef} className="fcf-word" aria-label={wordmark} role="img">
         {Array.from(wordmark).map((ch, i) => (

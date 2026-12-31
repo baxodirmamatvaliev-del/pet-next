@@ -1,4 +1,12 @@
 @media (max-width:760px) {
+	.fcf-name {
+		font-size: 26px;
+	}
+
+	.fcf-tag {
+		font-size: 18px;
+	}
+
 	.fcf-top {
 		grid-template-columns: minmax(0,1fr);
 		gap: 36px;
@@ -7,6 +15,10 @@
 	.fcf-cols {
 		grid-template-columns: repeat(2,minmax(0,1fr));
 		row-gap: 32px;
+	}
+
+	.fcf-link {
+		font-size: 15px;
 	}
 
 }

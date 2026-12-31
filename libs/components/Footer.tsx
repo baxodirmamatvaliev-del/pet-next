@@ -18,10 +18,8 @@ const Footer = () => {
 			wordmark="PetNest"
 			name="PetNest Korea"
 			tagline={`${t('ui.everythingTheyLove')} ${t('ui.happyPetsHappyFamilies')}`}
-			copyright={t('ui.2026PetnestKoreaAllRightsReserved')}
 			footerLabel={t('footer.navigation')}
 			instructions={t('footer.critterInstructions')}
-			dropLabel={t('footer.dropAgain')}
 			columns={[
 				{ title: t('ui.shop'), links: [
 					{ label: t('nav.dogs'), href: '/product?category=DOG' },
