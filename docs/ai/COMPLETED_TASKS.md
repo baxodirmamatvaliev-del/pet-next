@@ -2,6 +2,12 @@
 
 Record actual completed work, dates, scope, changed files, executed/skipped verification and remaining issues. Distinguish source observations from new features and historical results from fresh execution.
 
+## 2027-01-01 — Mobile homepage photo
+
+The mobile homepage now shows the cat photo behind the header up to the viewport edge. The heading remains available to screen readers. The two hero links are hidden on mobile, where product categories remain accessible via navigation. The homepage uses viewport-fit and safe-area padding for header controls.
+
+Checked Chrome with Playwright at 320, 390, 760, 768, 1024 and 1440px, including light and dark mobile views, search and menu controls. Typecheck, focused ESLint and 34 tests passed. No physical iPhone was used.
+
 ## 2027-01-01 — Passwordless Google sign-in for existing members
 
 The backend now links eligible verified Gmail and Google Workspace addresses to existing active accounts. The frontend still handles the conflict response for accounts requiring manual linking. Backend typecheck, focused lint and 25 unit tests passed with mocked Google responses. No real member login was performed.

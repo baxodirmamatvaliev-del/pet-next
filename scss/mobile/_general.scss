@@ -77,52 +77,43 @@
 		to { opacity: 1; transform: translateY(0); }
 	}
 
+	.site-header--mobile.site-header--home {
+		--header-start-ink: var(--pet-monochrome-action);
+		padding-top: env(safe-area-inset-top, 0px);
+		padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
+		background-color: rgb(var(--pet-surface-rgb) / calc(var(--header-progress) * 96%));
+		border-bottom: 0;
+
+		.brand,
+		.mobile-search-toggle {
+			color: var(--header-ink);
+		}
+	}
+
 	.home-page {
 		.home-hero {
 			--hero-wave-height: 56px;
-			min-height: 570px;
-			padding: 112px 0 250px;
+			min-height: clamp(340px, 108vw, 580px);
+			padding: 0;
 
 			&::before {
-				background-image: linear-gradient(180deg, rgb(var(--pet-surface-rgb) / 96%) 0%, rgb(var(--pet-surface-rgb) / 86%) 34%, transparent 74%), linear-gradient(90deg, rgb(var(--pet-surface-rgb) / 26%), transparent 74%), url('/img/hero-cat.png');
-				background-size: cover, cover, auto 290px;
-				background-position: center, center, right bottom;
+				background-color: var(--pet-hero-background);
+				background-image: url('/img/hero-cat.png');
+				background-position: 80% center;
 			}
 
 			.home-hero__content {
-				align-items: flex-start;
-				text-align: left;
-			}
-
-			h1 {
-				max-width: min(100%, 560px);
-				overflow-wrap: anywhere;
-				font-size: clamp(34px, 10vw, 46px);
-				font-weight: 500;
-				line-height: 0.98;
-				letter-spacing: -0.045em;
-				transform: none;
+				position: absolute;
+				width: 1px;
+				height: 1px;
+				overflow: hidden;
+				clip-path: inset(50%);
 			}
 
 			.home-hero__actions {
-				justify-content: flex-start;
-				margin-top: 20px;
-				gap: 8px;
-
-				.button {
-					min-width: 0;
-					min-height: 44px;
-					height: auto;
-					padding: 11px 13px;
-					font-size: 13px;
-					line-height: 1.2;
-				}
+				display: none;
 			}
 		}
-
-		.home-hero--ko h1 { font-size: clamp(33px, 9.5vw, 43px); }
-		.home-hero--uz h1,
-		.home-hero--ru h1 { font-size: clamp(32px, 9vw, 42px); }
 
 		.best-sellers,
 		.community-pets {
@@ -169,17 +160,6 @@
 
 @media (max-width: 359px) {
 	.site-header--mobile .brand__text strong { font-size: 18px; }
-	.home-page .home-hero {
-		padding-top: 104px;
-		padding-bottom: 230px;
-		&::before { background-size: cover, cover, auto 260px; }
-		h1 { font-size: clamp(32px, 10vw, 36px); }
-		&.home-hero--ko h1 { font-size: clamp(31px, 9.6vw, 35px); }
-		&.home-hero--uz h1,
-		&.home-hero--ru h1 { font-size: clamp(30px, 9.3vw, 34px); }
-		.home-hero__actions { gap: 6px; }
-		.home-hero__actions .button { padding-inline: 10px; font-size: 12px; }
-	}
 	.home-page .best-sellers .product-grid { grid-template-columns: minmax(0, 1fr); }
 }
 

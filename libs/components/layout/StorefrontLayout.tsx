@@ -25,7 +25,7 @@ const StorefrontLayout = ({ children, title, home = false }: StorefrontLayoutPro
 			<Head>
 				<title>{title}</title>
 				<meta name="title" content={title} />
-				{home && <meta name="viewport" content="width=device-width, initial-scale=1" />}
+				{home && <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />}
 			</Head>
 			<Stack
 				id={isMobile ? 'mobile-wrap' : 'pc-wrap'}

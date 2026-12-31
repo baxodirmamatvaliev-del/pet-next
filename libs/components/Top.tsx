@@ -38,6 +38,7 @@ const Top = () => {
 	const [searchPointerFocus, setSearchPointerFocus] = useState(false);
 	const headerRef = useRef<HTMLElement>(null);
 	const isHome = router.pathname === '/';
+	const showSearch = router.pathname !== '/account/join';
 
 	useEffect(() => {
 		let frame = 0;
@@ -94,11 +95,10 @@ const Top = () => {
 
 	useEffect(() => {
 		if (!resolvedMode) return;
-		document.querySelector('meta[name="theme-color"]')?.setAttribute(
-			'content',
-			resolvedMode === 'dark' ? darkColors.canvas : colors.canvas,
-		);
-	}, [resolvedMode]);
+		const palette = resolvedMode === 'dark' ? darkColors : colors;
+		const themeColor = isHome && device === 'mobile' ? palette['hero-background'] : palette.canvas;
+		document.querySelector('meta[name="theme-color"]')?.setAttribute('content', themeColor);
+	}, [resolvedMode, isHome, device]);
 
 	const searchForm = (
 		<form className="storefront-search" role="search"
@@ -161,15 +161,17 @@ const Top = () => {
 						</Stack>
 					</Stack>
 					<Stack direction="row" component="nav" className="header-actions" aria-label={t('nav.shoppingActions')}>
-						<IconButton
-							className="mobile-search-toggle"
-							onClick={() => setMobileSearchOpen((open) => !open)}
-							aria-label={t(mobileSearchOpen ? 'nav.closeSearch' : 'nav.search')}
-							aria-expanded={mobileSearchOpen}
-							aria-controls="mobile-product-search"
-						>
-							<SearchRoundedIcon />
-						</IconButton>
+						{showSearch && (
+							<IconButton
+								className="mobile-search-toggle"
+								onClick={() => setMobileSearchOpen((open) => !open)}
+								aria-label={t(mobileSearchOpen ? 'nav.closeSearch' : 'nav.search')}
+								aria-expanded={mobileSearchOpen}
+								aria-controls="mobile-product-search"
+							>
+								<SearchRoundedIcon />
+							</IconButton>
+						)}
 						<ThemeToggle />
 						<NotificationBell />
 					</Stack>
@@ -177,7 +179,7 @@ const Top = () => {
 						<MenuRoundedIcon />
 					</IconButton>
 				</Box>
-				{mobileSearchOpen && searchForm}
+				{showSearch && mobileSearchOpen && searchForm}
 				<MobileMenu
 					open={mobileMenuOpen}
 					authenticated={Boolean(user?.sub)}
@@ -236,7 +238,8 @@ const Top = () => {
 						</>
 					) : (
 						<>
-							{searchForm}{categoryNavigation}
+							{showSearch && searchForm}
+							{categoryNavigation}
 							<Stack direction="row" component="nav" className="header-actions" aria-label={t('nav.accountNavigation')}>
 								<ThemeToggle /><LanguageSwitcher /><NotificationBell />
 								<Stack component={Link} href="/mypage?category=myFavorites" aria-label={t('nav.favorites')}><FavoriteBorderRoundedIcon /><Typography component="span">{t('nav.favorites')}</Typography></Stack>
