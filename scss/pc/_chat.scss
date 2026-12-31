@@ -2,6 +2,12 @@
 	--chat-accent: var(--pet-primary-fill);
 	--chat-highlight: var(--pet-primary);
 	--chat-tint: color-mix(in srgb, var(--chat-accent) 12%, var(--pet-surface));
+	--chat-heading-surface: color-mix(in srgb, #7dc9fa 40%, #fff);
+	--chat-content-surface: #fff;
+	--chat-incoming-surface: #f1f3f5;
+	--chat-outgoing-surface: #dcefff;
+	--chat-outgoing-ink: #183f59;
+	--chat-input-surface: #f5faff;
 	font-family: var(--pet-font-body);
 	color: var(--pet-ink);
 
@@ -22,22 +28,32 @@
 		z-index: 999;
 		display: grid;
 		place-items: center;
-		width: 58px;
-		height: 58px;
+		width: 64px;
+		height: 64px;
 		border: 1px solid #ffffff24;
 		border-radius: 20px;
-		background: var(--chat-accent);
-		color: #fff;
-		box-shadow: 0 8px 28px rgb(var(--pet-primary-rgb) / 25%);
+		background: linear-gradient(135deg, #FFFFFF 0%, #FFFFFF 60%, #7DC9FA 100%);
+		color: #183F59;
+		box-shadow: 0 8px 28px rgb(125 201 250 / 26%);
 		transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
 		&:hover {
 			transform: translateY(-3px);
-			box-shadow: 0 12px 32px rgb(var(--pet-primary-rgb) / 31%);
+			box-shadow: 0 12px 32px rgb(125 201 250 / 34%);
 		}
 
 		svg {
 			width: 25px;
 			height: 25px;
+		}
+
+		.chat-launcher-icon {
+			width: 32px;
+			height: 32px;
+			fill: none;
+			stroke: currentColor;
+			stroke-width: 1.8px;
+			stroke-linecap: round;
+			stroke-linejoin: round;
 		}
 	}
 
@@ -62,7 +78,7 @@
 		position: fixed;
 		right: 28px;
 		bottom: 100px;
-		z-index: 998;
+		z-index: 1201;
 		width: 380px;
 		height: min(540px, calc(100dvh - 128px));
 		max-width: calc(100vw - 40px);
@@ -89,7 +105,8 @@
 		align-items: center;
 		gap: 12px;
 		padding: 22px 20px;
-		border-bottom: 1px solid var(--pet-border);
+		border-bottom: 1px solid color-mix(in srgb, #183f59 12%, transparent);
+		background: var(--chat-heading-surface);
 		flex-shrink: 0;
 	}
 
@@ -173,7 +190,7 @@
 		overscroll-behavior: contain;
 		scrollbar-width: thin;
 		scrollbar-color: var(--pet-border) transparent;
-		background: color-mix(in srgb, var(--chat-accent) 4%, var(--pet-canvas));
+		background: var(--chat-content-surface);
 	}
 
 	.chat-main {
@@ -240,15 +257,16 @@
 	}
 
 	.msg-left {
-		background: var(--pet-surface);
+		background: var(--chat-incoming-surface);
 		color: var(--pet-ink);
-		border: 1px solid var(--pet-border);
+		border: 1px solid color-mix(in srgb, var(--pet-border) 70%, transparent);
 		border-bottom-left-radius: 5px;
 	}
 
 	.msg-right {
-		background: var(--chat-accent);
-		color: #fff;
+		background: var(--chat-outgoing-surface);
+		color: var(--chat-outgoing-ink);
+		border: 1px solid color-mix(in srgb, #7dc9fa 35%, transparent);
 		border-bottom-right-radius: 5px;
 	}
 
@@ -258,6 +276,7 @@
 		align-items: center;
 		padding: 16px;
 		border-top: 1px solid var(--pet-border);
+		background: var(--chat-heading-surface);
 		flex-shrink: 0;
 	}
 
@@ -269,7 +288,7 @@
 		padding: 0 14px;
 		border: 1px solid var(--pet-border);
 		border-radius: 13px;
-		background: color-mix(in srgb, var(--chat-accent) 4%, var(--pet-canvas));
+		background: var(--chat-input-surface);
 		color: var(--pet-ink);
 		caret-color: var(--chat-highlight);
 		font: inherit;
@@ -294,16 +313,23 @@
 		height: 44px;
 		flex-shrink: 0;
 		border-radius: 13px;
-		background: var(--chat-accent);
-		color: #fff;
+		background: #7dc9fa;
+		color: #183f59;
+		border: 1px solid color-mix(in srgb, #183f59 12%, transparent);
 		transition: opacity 0.2s, transform 0.2s;
 		svg {
 			width: 19px;
 			height: 19px;
+			fill: none;
+			stroke: currentColor;
+			stroke-width: 1.8px;
+			stroke-linecap: round;
+			stroke-linejoin: round;
 		}
 
 		&:hover:not(:disabled) {
 			transform: translateY(-1px);
+			background: #69bff2;
 		}
 
 		&:disabled {
@@ -311,6 +337,15 @@
 			cursor: default;
 		}
 	}
+}
+
+[data-mui-color-scheme='dark'] :is(#pc-wrap, #mobile-wrap) .chatting {
+	--chat-heading-surface: color-mix(in srgb, #7dc9fa 24%, var(--pet-surface));
+	--chat-content-surface: color-mix(in srgb, #7dc9fa 5%, var(--pet-surface));
+	--chat-incoming-surface: #292d31;
+	--chat-outgoing-surface: #24465a;
+	--chat-outgoing-ink: #eef8ff;
+	--chat-input-surface: #20272c;
 }
 
 @media (prefers-reduced-motion: reduce) {

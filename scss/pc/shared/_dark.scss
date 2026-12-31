@@ -56,15 +56,6 @@
 		--hero-top: 55%;
 	}
 
-	.community-pets .pet-card--homepage-community .pet-card__view-details.MuiButton-root {
-		background: #fff;
-		color: #171717;
-
-		&:hover {
-			background: #e5e5e5;
-		}
-	}
-
 	.product-card__favorite,
 	.pet-care-tips__card,
 	.pet-care-tips__card:hover,
@@ -147,7 +138,11 @@
 	}
 
 	:is(#pc-wrap, #mobile-wrap) .chatting {
-		.chat-button,
+		.chat-button {
+			color: #183F59;
+			box-shadow: none;
+		}
+
 		.send-msg-btn,
 		.msg-right {
 			color: var(--pet-on-dark);

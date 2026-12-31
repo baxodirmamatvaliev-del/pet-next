@@ -1,12 +1,12 @@
-import { FormEvent, useState } from 'react';
+import { FormEvent, useId, useState } from 'react';
 import SearchRoundedIcon from '@mui/icons-material/SearchRounded';
+import FilterAltOutlinedIcon from '@mui/icons-material/FilterAltOutlined';
+import CloseRoundedIcon from '@mui/icons-material/CloseRounded';
 import {
 	Box,
 	Button,
-	Checkbox,
+	Drawer,
 	FormControl,
-	FormControlLabel,
-	FormGroup,
 	FormLabel,
 	IconButton,
 	InputAdornment,
@@ -42,6 +42,8 @@ const Filter = (props: FilterType) => {
 
 	const { searchFilter, updateSearchFilter, initialInput } = props;
 	const device = useDeviceDetect();
+	const [filtersOpen, setFiltersOpen] = useState(false);
+	const filterPanelId = useId();
 
 	/** STATES **/
 	const [searchText, setSearchText] = useState(searchFilter.search.text ?? '');
@@ -96,114 +98,100 @@ const Filter = (props: FilterType) => {
 		updateSearchFilter(initialInput);
 	};
 
+	const renderOptions = (
+		options: { label: string; value: string }[],
+		selected: string[],
+		onSelect: (value: string) => void,
+	) => (
+		<Stack className="product-filter__options" role="group">
+			{options.map(({ label, value }) => {
+				const isSelected = selected.includes(value);
+				return (
+					<Button
+						key={value}
+						variant={isSelected ? 'contained' : 'outlined'}
+						className={isSelected ? 'product-filter__option is-selected' : 'product-filter__option'}
+						aria-pressed={isSelected}
+						onClick={() => onSelect(value)}
+					>
+						{label}
+					</Button>
+				);
+			})}
+		</Stack>
+	);
+
+	const renderGroups = () => (
+		<>
+			<FormControl className="product-filter__group">
+				<FormLabel>{t('ui.pet')}</FormLabel>
+				{renderOptions(categoryOptions, searchFilter.search.categoryList ?? [], (value) => categorySelectHandler(value as ProductCategory))}
+			</FormControl>
+			<FormControl className="product-filter__group">
+				<FormLabel>{t('ui.productType')}</FormLabel>
+				{renderOptions(typeOptions, searchFilter.search.typeList ?? [], (value) => typeSelectHandler(value as ProductType))}
+			</FormControl>
+		</>
+	);
+
+	const renderSearch = () => (
+		<Box component="form" className="product-filter__search" onSubmit={searchHandler}>
+			<TextField
+				fullWidth
+				size="small"
+				type="search"
+				value={searchText}
+				onChange={(event) => setSearchText(event.target.value)}
+				placeholder={t('nav.search')}
+				slotProps={{
+					htmlInput: { 'aria-label': t('nav.search') },
+					input: { endAdornment: <InputAdornment position="end"><IconButton type="submit" edge="end" aria-label={t('nav.submitSearch')}><SearchRoundedIcon /></IconButton></InputAdornment> },
+				}}
+			/>
+		</Box>
+	);
+
 	if (device === 'mobile') {
 		/** RENDER MOBILE **/
 		return (
 			<Stack component="aside" className="product-filter product-filter--mobile">
-				<Box component="form" className="product-filter__search" onSubmit={searchHandler}>
-					<TextField
-						fullWidth
-						size="small"
-						type="search"
-						value={searchText}
-						onChange={(event) => setSearchText(event.target.value)}
-						placeholder={t('nav.search')}
-						slotProps={{
-							htmlInput: { 'aria-label': t('nav.search') },
-							input: { endAdornment: <InputAdornment position="end"><IconButton type="submit" edge="end" aria-label={t('nav.submitSearch')}><SearchRoundedIcon /></IconButton></InputAdornment> },
-						}}
-					/>
-				</Box>
-				<Box component="details" className="product-filter__disclosure">
-					<Box component="summary">
+				<Stack className="product-filter__mobile-toolbar" direction="row">
+					{renderSearch()}
+					<Button
+						className="product-filter__open"
+						variant="outlined"
+						startIcon={<FilterAltOutlinedIcon />}
+						aria-expanded={filtersOpen}
+						aria-controls={filterPanelId}
+						onClick={() => setFiltersOpen(true)}
+					>
 						{t('ui.filtersCount', { count: (searchFilter.search.categoryList?.length ?? 0) + (searchFilter.search.typeList?.length ?? 0) })}
-					</Box>
-					<Stack direction="row" className="product-filter__mobile-groups">
-						<FormControl className="product-filter__group">
-							<FormLabel>{t('ui.pet')}</FormLabel>
-							<FormGroup>
-								{categoryOptions.map(({ label, value }) => (
-									<FormControlLabel key={value} label={label} control={<Checkbox size="small" checked={searchFilter.search.categoryList?.includes(value) ?? false} onChange={() => categorySelectHandler(value)} />} />
-								))}
-							</FormGroup>
-						</FormControl>
-						<FormControl className="product-filter__group">
-							<FormLabel>{t('ui.productType')}</FormLabel>
-							<FormGroup>
-								{typeOptions.map(({ label, value }) => (
-									<FormControlLabel key={value} label={label} control={<Checkbox size="small" checked={searchFilter.search.typeList?.includes(value) ?? false} onChange={() => typeSelectHandler(value)} />} />
-								))}
-							</FormGroup>
-						</FormControl>
+					</Button>
+				</Stack>
+				<Drawer
+					anchor="left"
+					open={filtersOpen}
+					onClose={() => setFiltersOpen(false)}
+					className="product-filter__drawer"
+					aria-labelledby={`${filterPanelId}-title`}
+				>
+					<Stack id={filterPanelId} className="product-filter__drawer-content">
+						<Stack direction="row" className="product-filter__drawer-heading">
+							<FormLabel id={`${filterPanelId}-title`}>{t('ui.filtersCount', { count: (searchFilter.search.categoryList?.length ?? 0) + (searchFilter.search.typeList?.length ?? 0) })}</FormLabel>
+							<IconButton aria-label={t('ui.close')} onClick={() => setFiltersOpen(false)}><CloseRoundedIcon /></IconButton>
+						</Stack>
+						{renderGroups()}
+						<Button className="product-filter__reset" variant="outlined" onClick={resetFilterHandler}>{t('ui.resetFilters')}</Button>
 					</Stack>
-					<Button className="product-filter__reset" variant="outlined" onClick={resetFilterHandler}>{t('ui.resetFilters')}</Button>
-				</Box>
+				</Drawer>
 			</Stack>
 		);
 	} else {
 		/** RENDER PC **/
 		return (
 			<Box component="aside" className="product-filter">
-				<Box component="form" className="product-filter__search" onSubmit={searchHandler}>
-					<TextField
-						fullWidth
-						size="small"
-						type="search"
-						value={searchText}
-						onChange={(event) => setSearchText(event.target.value)}
-						placeholder={t('nav.search')}
-						slotProps={{
-							htmlInput: { 'aria-label': t('nav.search') },
-							input: {
-								endAdornment: (
-									<InputAdornment position="end">
-										<IconButton type="submit" edge="end" aria-label={t('nav.submitSearch')}>
-											<SearchRoundedIcon />
-										</IconButton>
-									</InputAdornment>
-								),
-							},
-						}}
-					/>
-				</Box>
-
-				<FormControl className="product-filter__group">
-					<FormLabel>{t('ui.pet')}</FormLabel>
-					<FormGroup>
-						{categoryOptions.map(({ label, value }) => (
-							<FormControlLabel
-								key={value}
-								label={label}
-								control={(
-									<Checkbox
-										size="small"
-										checked={searchFilter.search.categoryList?.includes(value) ?? false}
-										onChange={() => categorySelectHandler(value)}
-									/>
-								)}
-							/>
-						))}
-					</FormGroup>
-				</FormControl>
-
-				<FormControl className="product-filter__group">
-					<FormLabel>{t('ui.productType')}</FormLabel>
-					<FormGroup>
-						{typeOptions.map(({ label, value }) => (
-							<FormControlLabel
-								key={value}
-								label={label}
-								control={(
-									<Checkbox
-										size="small"
-										checked={searchFilter.search.typeList?.includes(value) ?? false}
-										onChange={() => typeSelectHandler(value)}
-									/>
-								)}
-							/>
-						))}
-					</FormGroup>
-				</FormControl>
+				{renderSearch()}
+				{renderGroups()}
 
 				<Button className="product-filter__reset" variant="outlined" onClick={resetFilterHandler}>
 					{t('ui.resetFilters')}

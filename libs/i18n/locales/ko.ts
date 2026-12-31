@@ -82,7 +82,7 @@ const ko: Dictionary = {
 	'auth.socialUnavailable': '{provider} 로그인은 준비 중입니다',
 	"ui.or": "또는",
 
-	"chat.title": "함께 나누는 이야기",
+	"chat.title": "실시간 채팅",
 	"chat.open": "채팅 열기",
 	"chat.close": "채팅 닫기",
 	"chat.online": "{count}명 접속 중",

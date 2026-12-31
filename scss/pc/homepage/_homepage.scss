@@ -251,13 +251,13 @@
 				min-height: 44px;
 				margin-top: auto;
 				border-radius: 10px;
-				background: #171717;
-				color: #ffffff;
+				background: var(--pet-monochrome-action);
+				color: var(--pet-on-monochrome-action);
 				font-size: 13px;
 				font-weight: var(--pet-weight-semibold);
 				box-shadow: none;
 
-				&:hover { background: #333333; box-shadow: none; }
+				&:hover { background: var(--pet-monochrome-action-hover); box-shadow: none; }
 				&:active { transform: translateY(1px); }
 				&:focus-visible { outline: 2px solid var(--pet-primary); outline-offset: 3px; }
 				&.Mui-disabled { color: var(--pet-muted); background: var(--pet-surface-muted); }
@@ -412,15 +412,15 @@
 					min-height: 44px;
 					margin-top: auto;
 					border-radius: var(--pet-radius-control);
-					background: #171717;
-					color: #fff;
+					background: var(--pet-monochrome-action);
+					color: var(--pet-on-monochrome-action);
 					font-size: 14px;
 					font-weight: 600;
 					text-transform: none;
 					transition: background-color 180ms ease, transform 120ms ease;
 
 					&:hover {
-						background: #333;
+						background: var(--pet-monochrome-action-hover);
 					}
 
 					&:active {
@@ -484,13 +484,6 @@
 			font-size: 28px;
 		}
 	}
-}
-
-[data-mui-color-scheme='dark'] .home-page .best-sellers .best-seller-card__add {
-	background: #ffffff;
-	color: #171717;
-
-	&:hover { background: #e6e6e6; }
 }
 
 .home-page .home-hero {

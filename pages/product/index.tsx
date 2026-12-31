@@ -1,6 +1,6 @@
 import ListingError from '../../libs/components/common/ListingError';
 import { ChangeEvent, useMemo, useState } from 'react';
-import { useMutation, useQuery } from '@apollo/client';
+import { useQuery } from '@apollo/client';
 import {
 	Box,
 	FormControl,
@@ -14,18 +14,16 @@ import {
 import { useRouter } from 'next/router';
 
 import { GET_PRODUCTS } from '../../apollo/user/query';
-import { LIKE_TARGET_PRODUCT } from '../../apollo/user/mutation';
 import withLayoutBasic from '../../libs/components/layout/LayoutBasic';
 import Filter from '../../libs/components/product/Filter';
 import ProductCard from '../../libs/components/product/ProductCard';
-import { Direction, Message } from '../../libs/enums/common.enum';
+import { Direction } from '../../libs/enums/common.enum';
 import { ProductCategory, ProductType } from '../../libs/enums/product.enum';
 import useDeviceDetect from '../../libs/hooks/useDeviceDetect';
+import useAddToCart from '../../libs/hooks/useAddToCart';
 import { T } from '../../libs/types/common';
 import { ProductsInquiry } from '../../libs/types/product/product.input';
 import { Product } from '../../libs/types/product/product';
-import { CustomJwtPayload } from '../../libs/types/customJwtPayload';
-import { sweetMixinErrorAlert, sweetTopSmallSuccessAlert } from '../../libs/sweetAlert';
 import { useTranslation } from '../../libs/i18n';
 
 interface ProductListProps {
@@ -36,7 +34,7 @@ const PRODUCTS_PER_PAGE = 6;
 const productSorts = ['createdAt', 'productSold', 'productRating', 'productName'];
 
 const ProductList = (props: ProductListProps) => {
-	const { t, errorText } = useTranslation();
+	const { t } = useTranslation();
 	const { initialInput = ProductList.defaultProps.initialInput } = props;
 	const router = useRouter();
 	const device = useDeviceDetect();
@@ -99,7 +97,7 @@ const ProductList = (props: ProductListProps) => {
 	}, [initialInput, router.query.category, router.query.input, router.query.sort, router.query.text]);
 
 	/** APOLLO REQUESTS **/
-	const [likeTargetProduct] = useMutation(LIKE_TARGET_PRODUCT);
+	const { addProductToCart, addToCartLoading } = useAddToCart();
 	const {
 		loading: getProductsLoading,
 		error: getProductsError,
@@ -131,19 +129,6 @@ const ProductList = (props: ProductListProps) => {
 	const paginationChangeHandler = (_event: ChangeEvent<unknown>, page: number) => {
 		const input = { ...searchFilter, page };
 		updateSearchFilterHandler(input);
-	};
-
-	const likeProductHandler = async (user: CustomJwtPayload | null, productId: string) => {
-		try {
-			if (!productId) return;
-			if (!user?.sub) throw new Error(Message.NOT_AUTHENTICATED);
-			await likeTargetProduct({ variables: { productId } });
-			await getProductsRefetch({ input: searchFilter });
-			await sweetTopSmallSuccessAlert(t('ui.favoritesUpdated'), 800);
-		} catch (err) {
-			const message = err instanceof Error ? err.message : Message.SOMETHING_WENT_WRONG;
-			await sweetMixinErrorAlert(errorText(message));
-		}
 	};
 
 	/** COMPUTED VALUES **/
@@ -184,7 +169,15 @@ const ProductList = (props: ProductListProps) => {
 						<ListingError className="product-results__message product-results__message--error" message={t('ui.productsCouldNotBeLoaded')} onRetry={() => getProductsRefetch()} />
 					) : products.length ? (
 						<Box className="product-results__grid">
-							{products.map((product) => <ProductCard product={product} likeTargetProduct={likeProductHandler} key={product._id} />)}
+							{products.map((product) => (
+								<ProductCard
+									key={product._id}
+									product={product}
+									catalog
+									adding={addToCartLoading}
+									onAddToCart={addProductToCart}
+								/>
+							))}
 						</Box>
 					) : (
 						<Typography className="product-results__message">{t('ui.noProductsMatchYourFilters')}</Typography>
@@ -235,7 +228,15 @@ const ProductList = (props: ProductListProps) => {
 							<ListingError className="product-results__message product-results__message--error" message={t('ui.productsCouldNotBeLoaded')} onRetry={() => getProductsRefetch()} />
 						) : products.length ? (
 							<Box className="product-results__grid">
-								{products.map((product) => <ProductCard product={product} likeTargetProduct={likeProductHandler} key={product._id} />)}
+								{products.map((product) => (
+									<ProductCard
+										key={product._id}
+										product={product}
+										catalog
+										adding={addToCartLoading}
+										onAddToCart={addProductToCart}
+									/>
+								))}
 							</Box>
 						) : (
 							<Typography className="product-results__message">{t('ui.noProductsMatchYourFilters')}</Typography>

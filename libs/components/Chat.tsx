@@ -1,10 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { useReactiveVar } from '@apollo/client';
-import { Avatar, Box, Stack } from '@mui/material';
-import SendIcon from '@mui/icons-material/Send';
+import { Avatar, Box, Stack, SvgIcon } from '@mui/material';
 import CloseRoundedIcon from '@mui/icons-material/CloseRounded';
 import PetsRoundedIcon from '@mui/icons-material/PetsRounded';
-import MarkChatUnreadIcon from '@mui/icons-material/MarkChatUnread';
 import { useTranslation } from '../i18n';
 import { authReadyVar, userVar } from '../../apollo/store';
 import { getValidAccessToken } from '../auth';
@@ -127,7 +125,14 @@ export default function Chat() {
 	return (
 		<Stack className={`chatting${scrolling && !open ? ' is-scrolling' : ''}`}>
 			<button className="chat-button" onClick={() => { setScrolling(false); setOpen((value) => !value); }} aria-label={open ? t('chat.close') : t('chat.open')} aria-expanded={open} aria-controls="live-chat">
-				{open ? <CloseRoundedIcon /> : <MarkChatUnreadIcon />}
+				{open ? <CloseRoundedIcon /> : (
+					<SvgIcon className="chat-launcher-icon" viewBox="0 0 24 24" aria-hidden="true">
+						<path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" />
+						<path d="M8 12h.01" />
+						<path d="M12 12h.01" />
+						<path d="M16 12h.01" />
+					</SvgIcon>
+				)}
 				{!open && <span className="chat-launcher-dot" />}
 			</button>
 			<Stack id="live-chat" className={`chat-frame ${open ? 'open' : ''}`} inert={!open} aria-hidden={!open}>
@@ -156,7 +161,12 @@ export default function Chat() {
 				</Box>
 				<Box className="chat-bott" component="form" onSubmit={(event) => { event.preventDefault(); sendMessage(); }}>
 					<input className="msg-input" name="message" aria-label={t('chat.message')} type="text" placeholder={t('chat.message')} value={messageInput} onChange={(event) => setMessageInput(event.target.value)} />
-					<button type="submit" className="send-msg-btn" aria-label={t('chat.send')} disabled={!connected || !messageInput.trim()}><SendIcon /></button>
+					<button type="submit" className="send-msg-btn" aria-label={t('chat.send')} disabled={!connected || !messageInput.trim()}>
+						<SvgIcon viewBox="0 0 24 24" aria-hidden="true">
+							<path d="m22 2-7 20-4-9-9-4Z" />
+							<path d="M22 2 11 13" />
+						</SvgIcon>
+					</button>
 				</Box>
 			</Stack>
 		</Stack>

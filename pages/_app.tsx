@@ -8,6 +8,7 @@
 
 import { useEffect, useMemo } from 'react';
 import { FallingLeaves } from 'falling-leaves/react';
+import WinterSnowfall from '../libs/components/WinterSnowfall';
 import { restoreSession, clearAuthSession } from '../libs/auth/session';
 import { ApolloProvider } from '@apollo/client';
 import { CssBaseline } from '@mui/material';
@@ -25,6 +26,7 @@ import '../scss/mobile/main.scss';
 import { useTranslation } from '../libs/i18n';
 
 const socialImage = 'https://koreapet.tech/og-petnest-korea.jpg';
+const winterSeason = process.env.NEXT_PUBLIC_PETNEST_SEASON === 'winter';
 
 const App = ({ Component, pageProps }: AppProps) => {
 	const router = useRouter();
@@ -73,18 +75,22 @@ const App = ({ Component, pageProps }: AppProps) => {
 				<CssBaseline />
 				<Component {...pageProps} />
 				{!router.pathname.startsWith('/_admin') && (
-					<FallingLeaves
-						fullScreen
-						count={20}
-						size={[14, 26]}
-						speed={[0.4, 0.9]}
-						wind={[-0.2, 0.6]}
-						shapes={['maple', 'oak', 'ginkgo']}
-						colors={['#d97706', '#b45309', '#ca8a04', '#c2410c']}
-						opacity={0.65}
-						zIndex={1200}
-						respectReducedMotion
-					/>
+					winterSeason ? (
+						<WinterSnowfall />
+					) : (
+						<FallingLeaves
+							fullScreen
+							count={20}
+							size={[14, 26]}
+							speed={[0.4, 0.9]}
+							wind={[-0.2, 0.6]}
+							shapes={['maple', 'oak', 'ginkgo']}
+							colors={['#d97706', '#b45309', '#ca8a04', '#c2410c']}
+							opacity={0.65}
+							zIndex={1200}
+							respectReducedMotion
+						/>
+					)
 				)}
 			</ThemeProvider>
 		</ApolloProvider>

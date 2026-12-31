@@ -47,11 +47,12 @@ export default function CardCarousel({ children, label, kind, showControls = tru
 				display: 'flex', gap: { xs: '12px', md: '18px' }, overflowX: 'auto',
 				scrollSnapType: 'x mandatory', scrollPaddingInline: '2px',
 				overscrollBehaviorX: 'contain',
-				scrollbarWidth: kind === 'products' ? 'none' : 'thin',
-				scrollbarColor: kind === 'products' ? 'transparent transparent' : 'var(--pet-border) transparent',
-				'&::-webkit-scrollbar': kind === 'products' ? { display: 'none' } : undefined,
-				msOverflowStyle: kind === 'products' ? 'none' : 'auto',
-				pb: kind === 'products' ? 0 : 1.5, pt: 0.5,
+				scrollbarWidth: 'none',
+				'&::-webkit-scrollbar': { display: 'none' },
+				msOverflowStyle: 'none',
+				mx: kind === 'pets' ? '-2px' : 0,
+				px: kind === 'pets' ? '2px' : 0,
+				pb: 0, pt: 0.5,
 				'&:focus-visible': { outline: '2px solid var(--pet-primary)', outlineOffset: 2 },
 			}}>
 				{Children.map(children, child => (
