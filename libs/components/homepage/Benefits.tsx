@@ -1,5 +1,3 @@
-// Adapted from the user-supplied 21st.dev Tabbed Feature Categories source.
-// Original pill/card color transitions retained; no separate license notice was supplied.
 import AccountCircleOutlinedIcon from '@mui/icons-material/AccountCircleOutlined';
 import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
 import AssignmentReturnOutlinedIcon from '@mui/icons-material/AssignmentReturnOutlined';
@@ -131,9 +129,9 @@ const Benefits = () => {
 									<span className="petnest-services__action">{t(href ? 'services.viewDetails' : 'services.openChat')}<ArrowForwardRoundedIcon aria-hidden="true" /></span>
 								</>;
 								return href ? (
-									<Link key={id} href={href} className="petnest-services__card">{content}</Link>
+									<Link key={id} href={href} className="petnest-services__item">{content}</Link>
 								) : (
-									<button key={id} type="button" onClick={action} aria-controls="live-chat" className="petnest-services__card">{content}</button>
+									<button key={id} type="button" onClick={action} aria-controls="live-chat" className="petnest-services__item">{content}</button>
 								);
 							})}
 						</div>

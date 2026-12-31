@@ -2,6 +2,21 @@
 
 Record actual completed work, dates, scope, changed files, executed/skipped verification and remaining issues. Distinguish source observations from new features and historical results from fresh execution.
 
+## 2026-12-31 — Simplify the homepage Services section
+
+**Scope:** Restyled the homepage Shopping, Community and Customer Support feature section using a minimal three-column feature-list composition informed by Flowbite's public Feature Sections examples. No Flowbite/Tailwind dependency or service content/data was added.
+
+**Changes:**
+
+- `libs/components/homepage/Benefits.tsx`: retained all three category tabs, existing localized copy, routes, and the live-chat trigger. Renamed the linked/button feature surface class from `__card` to `__item` to reflect its borderless presentation.
+- `scss/pc/homepage/_services.scss`: removed the filled, bordered and shadowed card styling; aligned the section heading and tabs in one desktop row; retained a three-column desktop feature grid and added restrained icon/action hover feedback with reduced-motion handling.
+- `scss/pc/shared/_premium.scss` and `scss/pc/shared/_dark.scss`: removed old section background/border and card-shadow overrides that conflicted with the flat design.
+- `scss/mobile/_homepage.scss`: kept the three tabs, stacked the heading/tabs and feature items on mobile; the desktop stylesheet uses two columns at tablet widths.
+
+**Verification executed:** `yarn typecheck` passed; `yarn lint` passed with 0 errors and 3 existing warnings in generated `output/playwright` scripts; `yarn test` passed all 32 tests; `yarn test:i18n` passed all 3 tests; `git diff --check` passed.
+
+**Visual verification limitation:** The local Next.js development server started on `127.0.0.1:3000`, but the browser access host was unavailable and the native Chrome interaction returned an unrelated page and did not provide a controllable PetNest tab. The Playwright CLI wrapper did not return help output and was stopped. Therefore desktop/mobile rendered appearance and tab/chat interactions were not browser-verified. No production build was requested or run.
+
 ## 2026-11-24 — Establish frontend-specific agent documentation
 
 **Scope:** Documentation-only bootstrap authorized by the user, based on completed source analysis and backend instructions. This task's restrictions prohibited dependency installation, application startup, API/database access, backend/environment changes, commits, pushes and deployment. They do not permanently prohibit future authorized implementation work.

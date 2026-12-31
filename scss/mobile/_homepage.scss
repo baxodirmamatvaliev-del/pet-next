@@ -50,21 +50,53 @@
 
 @media (max-width: 760px) {
 	.petnest-services {
-		margin-top: 42px;
-		padding-block: 48px;
+		padding-block: 40px;
 	}
 
-	.petnest-services__header h2 {
-		font-size: 30px;
+	.petnest-services__header {
+		align-items: flex-start;
+		flex-direction: column;
+		gap: 16px;
+
+		h2 {
+			font-size: 28px;
+		}
 	}
 
-	.petnest-services__grid {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
-}
+	.petnest-services__tabs.MuiTabs-root {
+		margin: 0;
+		width: 100%;
 
-@media (max-width: 639px) {
+		.MuiTabs-list {
+			justify-content: flex-start;
+		}
+
+		.MuiTab-root {
+			padding-inline: 12px;
+		}
+	}
+
+	.petnest-services__panel {
+		margin-top: 24px;
+	}
+
 	.petnest-services__grid {
 		grid-template-columns: minmax(0, 1fr);
+		gap: 8px;
+	}
+
+	.petnest-services__item {
+		min-height: 0;
+		padding-block: 16px;
+		gap: 12px;
+		border-bottom: 1px solid var(--pet-border);
+
+		&:last-child {
+			border-bottom: 0;
+		}
+	}
+
+	.petnest-services__action {
+		margin-top: 0;
 	}
 }
