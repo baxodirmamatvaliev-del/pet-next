@@ -1,5 +1,8 @@
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
+import LocalShippingOutlinedIcon from '@mui/icons-material/LocalShippingOutlined';
+import AutorenewOutlinedIcon from '@mui/icons-material/AutorenewOutlined';
+import HeadphonesOutlinedIcon from '@mui/icons-material/HeadphonesOutlined';
 import { useTranslation } from '../i18n';
 
 const FuzzyCritterFooter = dynamic(() => import('./common/FuzzyCritterFooter'));
@@ -10,9 +13,18 @@ const Footer = () => {
 	return (
 		<>
 		<nav className="footer-support" aria-label={t('nav.help')}>
-			<Link href="/cs?tab=ask">{t('benefits.deliveryTitle')}</Link>
-			<Link href="/cs?tab=ask">{t('benefits.returnsTitle')}</Link>
-			<Link href="/cs">{t('nav.help')}</Link>
+			<Link href="/cs?tab=ask" className="footer-support__item">
+				<span className="footer-support__icon" aria-hidden="true"><LocalShippingOutlinedIcon /></span>
+				<span>{t('benefits.deliveryTitle')}</span>
+			</Link>
+			<Link href="/cs?tab=ask" className="footer-support__item">
+				<span className="footer-support__icon" aria-hidden="true"><AutorenewOutlinedIcon /></span>
+				<span>{t('benefits.returnsTitle')}</span>
+			</Link>
+			<Link href="/cs" className="footer-support__item">
+				<span className="footer-support__icon" aria-hidden="true"><HeadphonesOutlinedIcon /></span>
+				<span>{t('nav.help')}</span>
+			</Link>
 		</nav>
 		<FuzzyCritterFooter
 			wordmark="PetNest"
