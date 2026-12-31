@@ -1,5 +1,6 @@
 @media (max-width: 760px) {
 	.pet-list-page {
+		min-width: 0;
 		padding-top: 28px;
 		.pet-list-page__heading {
 			align-items: flex-start;
@@ -94,6 +95,7 @@
 		}
 
 		.pet-detail__info {
+			min-width: 0;
 			padding-top: 0;
 			h1 {
 				font-size: 30px;
@@ -101,6 +103,7 @@
 		}
 
 		.pet-comments {
+			min-width: 0;
 			margin-top: 32px;
 			padding: 20px 16px;
 			.pet-comments__heading {
@@ -199,6 +202,11 @@
 			gap: 20px;
 		}
 	}
+}
+
+@media (max-width: 359px) {
+	.pet-list-page .pet-results .pet-results__grid { grid-template-columns: minmax(0, 1fr); }
+	.pet-detail-page .pet-detail__info h1 { font-size: 27px; }
 }
 
 

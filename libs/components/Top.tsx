@@ -7,6 +7,7 @@ import PersonOutlineRoundedIcon from '@mui/icons-material/PersonOutlineRounded';
 import PetsRoundedIcon from '@mui/icons-material/PetsRounded';
 import { useQuery, useReactiveVar } from '@apollo/client';
 import { Box, IconButton, Stack, Typography } from '@mui/material';
+import { useColorScheme } from '@mui/material/styles';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
@@ -22,14 +23,18 @@ import NotificationBell from './NotificationBell';
 import ThemeToggle from './ThemeToggle';
 import LanguageSwitcher from './LanguageSwitcher';
 import { useTranslation } from '../i18n';
+import { colors, darkColors } from '../theme/colors';
 
 const Top = () => {
 	const router = useRouter();
 	const device = useDeviceDetect();
 	const { t } = useTranslation();
+	const { mode, systemMode } = useColorScheme();
+	const resolvedMode = mode === 'system' ? systemMode : mode;
 
 	/** STATES **/
 	const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+	const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
 	const [searchPointerFocus, setSearchPointerFocus] = useState(false);
 	const headerRef = useRef<HTMLElement>(null);
 	const isHome = router.pathname === '/';
@@ -81,17 +86,37 @@ const Top = () => {
 		setMobileMenuOpen(false);
 	};
 
+	useEffect(() => {
+		const closeSearchOnNavigation = () => setMobileSearchOpen(false);
+		router.events.on('routeChangeStart', closeSearchOnNavigation);
+		return () => router.events.off('routeChangeStart', closeSearchOnNavigation);
+	}, [router.events]);
+
+	useEffect(() => {
+		if (!resolvedMode) return;
+		document.querySelector('meta[name="theme-color"]')?.setAttribute(
+			'content',
+			resolvedMode === 'dark' ? darkColors.canvas : colors.canvas,
+		);
+	}, [resolvedMode]);
+
 	const searchForm = (
 		<form className="storefront-search" role="search"
+			id={device === 'mobile' ? 'mobile-product-search' : undefined}
 			data-pointer-focus={searchPointerFocus ? 'true' : undefined}
 			onPointerDown={() => setSearchPointerFocus(true)}
-			onKeyDown={(event) => { if (event.key === 'Tab') setSearchPointerFocus(false); }}
+			onKeyDown={(event) => {
+				if (event.key === 'Tab') setSearchPointerFocus(false);
+				if (event.key === 'Escape' && device === 'mobile') setMobileSearchOpen(false);
+			}}
 			onBlur={() => setSearchPointerFocus(false)}
 			onSubmit={(event: FormEvent<HTMLFormElement>) => {
-			event.preventDefault();
-			searchProductsHandler(String(new FormData(event.currentTarget).get('search') ?? ''));
-		}}>
-			<input name="search" type="search" aria-label={t('nav.search')} placeholder={t('nav.search')} />
+				event.preventDefault();
+				searchProductsHandler(String(new FormData(event.currentTarget).get('search') ?? ''));
+				if (device === 'mobile') setMobileSearchOpen(false);
+			}}
+		>
+			<input name="search" type="search" aria-label={t('nav.search')} placeholder={t(device === 'mobile' ? 'nav.searchPlaceholder' : 'nav.search')} autoFocus={device === 'mobile' && mobileSearchOpen} />
 			<button type="submit" aria-label={t('nav.submitSearch')}><SearchRoundedIcon /></button>
 		</form>
 	);
@@ -136,6 +161,15 @@ const Top = () => {
 						</Stack>
 					</Stack>
 					<Stack direction="row" component="nav" className="header-actions" aria-label={t('nav.shoppingActions')}>
+						<IconButton
+							className="mobile-search-toggle"
+							onClick={() => setMobileSearchOpen((open) => !open)}
+							aria-label={t(mobileSearchOpen ? 'nav.closeSearch' : 'nav.search')}
+							aria-expanded={mobileSearchOpen}
+							aria-controls="mobile-product-search"
+						>
+							<SearchRoundedIcon />
+						</IconButton>
 						<ThemeToggle />
 						<NotificationBell />
 					</Stack>
@@ -143,7 +177,7 @@ const Top = () => {
 						<MenuRoundedIcon />
 					</IconButton>
 				</Box>
-				{searchForm}
+				{mobileSearchOpen && searchForm}
 				<MobileMenu
 					open={mobileMenuOpen}
 					authenticated={Boolean(user?.sub)}

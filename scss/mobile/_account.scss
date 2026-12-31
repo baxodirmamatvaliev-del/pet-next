@@ -2,13 +2,26 @@
 	.join-page {
 		min-height: calc(100svh - 80px);
 		padding: 28px 16px;
+		min-width: 0;
 
 		.join-background-video {
 			object-position: 62% center;
 		}
 
 		.join-form {
+			min-width: 0;
 			padding: 28px 24px;
+			.MuiTextField-root,
+			.MuiFormControl-root,
+			.MuiButton-root {
+				max-width: 100%;
+			}
+			.MuiButton-root { min-height: 44px; }
 		}
 	}
+}
+
+@media (max-width: 359px) {
+	.join-page { padding-inline: 12px; }
+	.join-page .join-form { padding: 24px 16px; }
 }
