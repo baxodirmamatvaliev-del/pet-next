@@ -47,6 +47,21 @@ function browser({ fetch, upload, locks } = {}) {
   }
   return { session: load('libs/auth/session.ts'), store: load('apollo/store.ts'), load, storage, uploads: () => uploads };
 }
+
+function loadFrontendConfig(hostname, env = {}) {
+  const compiled = ts.transpileModule(fs.readFileSync('libs/config.ts', 'utf8'), {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020, esModuleInterop: true },
+  }).outputText;
+  const context = vm.createContext({
+    process: { env: { NODE_ENV: 'development', ...env } },
+    window: { location: { hostname } },
+    URL,
+  });
+  const loaded = { exports: {} };
+  vm.runInContext(`(function(module,exports){${compiled}\n})`, context)(loaded, loaded.exports);
+  return loaded.exports;
+}
+
 const response = (data, errors, status = 200) => ({ ok: status < 400, status, json: async () => ({ data, errors }) });
 const refreshed = () => response({ refreshToken: { accessToken: token() } });
 const unauthorized = { message: 'Invalid or expired refresh token', extensions: { code: 'UNAUTHENTICATED' } };
@@ -61,6 +76,36 @@ test('startup restores once, includes cookies and removes legacy localStorage to
   assert.equal(b.storage.has('accessToken'), false);
   assert.equal(b.store.userVar().sub, 'member-1');
   assert.equal(b.store.authReadyVar(), true);
+});
+
+test('development API URLs follow the active localhost loopback host', () => {
+  const config = loadFrontendConfig('127.0.0.1');
+  assert.equal(config.REACT_APP_API_URL, 'http://127.0.0.1:3002');
+  assert.equal(config.REACT_APP_API_GRAPHQL_URL, 'http://127.0.0.1:3002/graphql');
+  assert.equal(config.REACT_APP_API_SOCKET_URL, 'http://127.0.0.1:3002');
+});
+
+test('explicit loopback API URLs are aligned while remote API URLs stay unchanged', () => {
+  const loopback = loadFrontendConfig('127.0.0.1', {
+    NEXT_PUBLIC_API_URL: 'http://localhost:3002',
+    NEXT_PUBLIC_API_GRAPHQL_URL: 'http://localhost:3002/graphql',
+    NEXT_PUBLIC_API_SOCKET_URL: 'http://localhost:3002',
+  });
+  assert.equal(loopback.REACT_APP_API_GRAPHQL_URL, 'http://127.0.0.1:3002/graphql');
+
+  const remote = loadFrontendConfig('127.0.0.1', {
+    NEXT_PUBLIC_API_URL: 'https://api.petnest.example',
+    NEXT_PUBLIC_API_GRAPHQL_URL: 'https://api.petnest.example/graphql',
+  });
+  assert.equal(remote.REACT_APP_API_URL, 'https://api.petnest.example');
+  assert.equal(remote.REACT_APP_API_GRAPHQL_URL, 'https://api.petnest.example/graphql');
+
+  const production = loadFrontendConfig('127.0.0.1', {
+    NODE_ENV: 'production',
+    NEXT_PUBLIC_API_URL: 'https://api.petnest.example',
+    NEXT_PUBLIC_API_GRAPHQL_URL: 'http://localhost:3002/graphql',
+  });
+  assert.equal(production.REACT_APP_API_GRAPHQL_URL, 'http://localhost:3002/graphql');
 });
 
 test('parallel refresh calls share one request', async () => {
