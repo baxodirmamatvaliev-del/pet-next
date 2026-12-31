@@ -1,21 +1,18 @@
 import ListingError from '../common/ListingError';
-import CardCarousel from './CardCarousel';
+import BestSellerCard from './BestSellerCard';
 import { useState } from 'react';
-import { useMutation, useQuery } from '@apollo/client';
+import { useQuery } from '@apollo/client';
 import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
 import { Box, Stack, Typography } from '@mui/material';
 import Link from 'next/link';
 
 import { GET_PRODUCTS } from '../../../apollo/user/query';
-import { LIKE_TARGET_PRODUCT } from '../../../apollo/user/mutation';
-import { Direction, Message } from '../../enums/common.enum';
-import { sweetMixinErrorAlert } from '../../sweetAlert';
+import { Direction } from '../../enums/common.enum';
 import { T } from '../../types/common';
-import { CustomJwtPayload } from '../../types/customJwtPayload';
 import { Product } from '../../types/product/product';
 import { ProductsInquiry } from '../../types/product/product.input';
 import useDeviceDetect from '../../hooks/useDeviceDetect';
-import ProductCard from '../product/ProductCard';
+import useAddToCart from '../../hooks/useAddToCart';
 import { useTranslation } from '../../i18n';
 
 interface BestSellersProps {
@@ -23,15 +20,15 @@ interface BestSellersProps {
 }
 
 const BestSellers = (props: BestSellersProps) => {
-	const { t, errorText } = useTranslation();
+	const { t } = useTranslation();
 	const { initialInput = BestSellers.defaultProps.initialInput } = props;
 	const device = useDeviceDetect();
+	const { addProductToCart, addToCartLoading } = useAddToCart();
 
 	/** STATES **/
 	const [products, setProducts] = useState<Product[]>([]);
 
 	/** APOLLO REQUESTS **/
-	const [likeTargetProduct] = useMutation(LIKE_TARGET_PRODUCT);
 	const {
 		loading: getProductsLoading,
 		error: getProductsError,
@@ -45,28 +42,17 @@ const BestSellers = (props: BestSellersProps) => {
 		},
 	});
 
-	/** HANDLERS **/
-	const likeProductHandler = async (user: CustomJwtPayload | null, productId: string) => {
-		try {
-			if (!productId) return;
-			if (!user?.sub) throw new Error(Message.NOT_AUTHENTICATED);
-			await likeTargetProduct({ variables: { productId } });
-			await getProductsRefetch({ input: initialInput });
-		} catch (err) {
-			const message = err instanceof Error ? err.message : Message.SOMETHING_WENT_WRONG;
-			await sweetMixinErrorAlert(errorText(message));
-		}
-	};
-
 	/** COMPUTED VALUES **/
 	const productContent = getProductsLoading && !products.length ? (
 		<Typography className="product-message">{t('ui.loadingProducts')}</Typography>
 	) : getProductsError ? (
 		<ListingError className="product-message product-message--error" message={t('ui.productsCouldNotBeLoaded')} onRetry={() => getProductsRefetch()} />
 	) : products.length ? (
-		<CardCarousel label={t('nav.best')} kind="products" showControls={false}>
-			{products.map((product) => <ProductCard product={product} favoritePlacement="details" likeTargetProduct={likeProductHandler} key={product._id} />)}
-		</CardCarousel>
+		<Box className="best-sellers__grid">
+			{products.slice(0, 4).map((product) => (
+				<BestSellerCard product={product} adding={addToCartLoading} onAddToCart={addProductToCart} key={product._id} />
+			))}
+		</Box>
 	) : (
 		<Typography className="product-message">{t('ui.noProductsAvailableYet')}</Typography>
 	);
@@ -109,7 +95,7 @@ const BestSellers = (props: BestSellersProps) => {
 BestSellers.defaultProps = {
 	initialInput: {
 		page: 1,
-		limit: 5,
+		limit: 4,
 		sort: 'productSold',
 		direction: Direction.DESC,
 		search: {},
