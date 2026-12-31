@@ -304,6 +304,137 @@
 			}
 		}
 
+		.pet-card--homepage-community {
+			min-height: 100%;
+			border-color: var(--pet-border);
+			border-radius: var(--pet-radius-card);
+			box-shadow: none;
+
+			&:hover {
+				box-shadow: 0 8px 24px rgb(var(--pet-primary-rgb) / 8%);
+			}
+
+			.pet-card__image {
+				aspect-ratio: 4 / 3;
+
+				.pet-card__status {
+					top: 12px;
+					left: 12px;
+					padding-inline: 8px;
+					border: 1px solid var(--pet-border);
+					border-radius: 999px;
+					background: rgb(var(--pet-surface-rgb) / 94%);
+					color: var(--pet-ink);
+					font-size: 12px;
+					font-weight: 600;
+				}
+			}
+
+			.pet-card__content {
+				flex: 1;
+				gap: 12px;
+				padding: 16px;
+
+				.pet-card__heading {
+					align-items: flex-start;
+					gap: 12px;
+
+					.pet-card__identity {
+						min-width: 0;
+						color: inherit;
+						text-decoration: none;
+
+						h2 {
+							font-family: var(--pet-font-body);
+							font-size: 18px;
+							font-weight: 600;
+							line-height: 1.35;
+							overflow-wrap: anywhere;
+						}
+
+						p {
+							margin-top: 4px;
+							font-size: 13px;
+						}
+					}
+
+					strong {
+						max-width: 48%;
+						color: var(--pet-ink);
+						font-size: 15px;
+						font-weight: 600;
+						line-height: 1.4;
+						text-align: right;
+						white-space: normal;
+					}
+				}
+
+				.pet-card__title {
+					min-height: 2.9em;
+					margin-top: 0;
+					display: -webkit-box;
+					-webkit-box-orient: vertical;
+					-webkit-line-clamp: 2;
+					overflow: hidden;
+					color: var(--pet-muted);
+					font-size: 13px;
+					font-weight: 400;
+					line-height: 1.45;
+					text-overflow: unset;
+					white-space: normal;
+				}
+
+				.pet-card__meta {
+					align-items: flex-start;
+					flex-direction: column;
+					gap: 6px;
+					margin-top: 0;
+
+					p {
+						font-size: 12px;
+						line-height: 1.4;
+					}
+				}
+
+				.pet-card__stats {
+					gap: 12px;
+					margin-top: 0;
+					padding-top: 12px;
+
+					.pet-card__owner {
+						font-size: 12px;
+						font-weight: 600;
+					}
+				}
+
+				.pet-card__view-details.MuiButton-root {
+					width: 100%;
+					min-height: 44px;
+					margin-top: auto;
+					border-radius: var(--pet-radius-control);
+					background: #171717;
+					color: #fff;
+					font-size: 14px;
+					font-weight: 600;
+					text-transform: none;
+					transition: background-color 180ms ease, transform 120ms ease;
+
+					&:hover {
+						background: #333;
+					}
+
+					&:active {
+						transform: translateY(1px);
+					}
+
+					&:focus-visible {
+						outline: var(--pet-focus-ring);
+						outline-offset: 3px;
+					}
+				}
+			}
+		}
+
 		@media (min-width: 761px) and (max-width: 1100px) {
 			.community-pets__grid {
 				grid-template-columns: repeat(2, minmax(0, 1fr));

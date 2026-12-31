@@ -48,7 +48,7 @@ const CommunityPets = () => {
 					<ListingError className="community-pets__message community-pets__message--error" message={t('ui.communityListingsCouldNotBeLoadedPleaseTry')} onRetry={() => refetch()} />
 				) : pets.length ? (
 					<CardCarousel label={t('nav.community')} kind="pets">
-						{pets.map((pet) => <PetCard pet={pet} key={pet._id} />)}
+						{pets.map((pet) => <PetCard pet={pet} variant="homepage-community" key={pet._id} />)}
 					</CardCarousel>
 				) : (
 					<Typography className="community-pets__message">{t('ui.noDogOrCatListingsYetCheckBack')}</Typography>

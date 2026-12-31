@@ -1,4 +1,55 @@
 @media (max-width: 760px) {
+	.community-pets .pet-card--homepage-community {
+		.pet-card__image {
+			aspect-ratio: 4 / 3;
+
+			.pet-card__status {
+				top: 10px;
+				left: 10px;
+				font-size: 11px;
+			}
+		}
+
+		.pet-card__content {
+			gap: 10px;
+			padding: 16px;
+
+			.pet-card__heading {
+				flex-direction: row;
+				align-items: flex-start;
+				gap: 8px;
+
+				.pet-card__identity h2 {
+					font-size: 17px;
+				}
+
+				strong {
+					font-size: 14px;
+				}
+			}
+
+			.pet-card__title {
+				min-height: 0;
+				-webkit-line-clamp: 3;
+				font-size: 13px;
+			}
+
+			.pet-card__meta {
+				flex-direction: row;
+				flex-wrap: wrap;
+				gap: 6px 12px;
+			}
+
+			.pet-card__stats {
+				gap: 10px;
+
+				.pet-card__owner {
+					margin-left: auto;
+				}
+			}
+		}
+	}
+
 	.about-petnest {
 		grid-template-columns: minmax(0, 1fr);
 		gap: 24px;

@@ -56,9 +56,11 @@ export default function CardCarousel({ children, label, kind, showControls = tru
 			}}>
 				{Children.map(children, child => (
 					<Box sx={{
-						flex: { xs: '0 0 calc((100% - 12px) / 2)', sm: '0 0 calc((100% - 24px) / 3)',
+						flex: { xs: kind === 'pets' ? '0 0 86%' : '0 0 calc((100% - 12px) / 2)',
+							sm: kind === 'pets' ? '0 0 calc((100% - 18px) / 2)' : '0 0 calc((100% - 24px) / 3)',
 							md: kind === 'products' ? '0 0 calc((100% - 54px) / 4)' : '0 0 calc((100% - 36px) / 3)' },
-						minWidth: 0, display: 'flex', scrollSnapAlign: 'start', '& > article': { width: '100%' },
+						minWidth: 0, display: 'flex', scrollSnapAlign: 'start',
+						'& > article': { width: '100%', height: kind === 'pets' ? '100%' : undefined },
 					}}>{child}</Box>
 				))}
 			</Box>
