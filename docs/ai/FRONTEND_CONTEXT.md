@@ -48,7 +48,7 @@ No repository Playwright configuration, test dependency or browser-test script w
 
 [Configuration](../../libs/config.ts) consumes `NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_API_GRAPHQL_URL` and `NEXT_PUBLIC_API_SOCKET_URL`. Development API fallback is localhost:3002; GraphQL derives `/graphql`, Socket.IO derives the origin and raw chat converts HTTP(S) to WS(S). Production requires a nonempty base URL. Public URL format/HTTPS is not comprehensively validated there.
 
-Frontend development defaults to port 3000; no live listener was checked. Backend is the sibling `/Users/user/Desktop/pet-nest`; its rules use npm, not frontend Yarn. Report variable names and safe configuration facts, never secrets or backup contents.
+Frontend development defaults to port 3000; no live listener was checked. Backend is the sibling `../../../pet-nest`; its rules use npm, not frontend Yarn. Report variable names and safe configuration facts, never secrets or backup contents.
 
 [Dockerfile](../../Dockerfile) installs/builds with Yarn, passes public API build arguments, and runs standalone output as a non-root user on 3000 with a health check. [Compose](../../compose.prod.yml) runs frontend/backend/Caddy, persists uploads and Caddy state, and does not define MongoDB or the batch app. [Caddy](../../deploy/Caddyfile) routes the storefront to 3000 and API to 3002. Configuration does not prove the hosting state. Public browser settings require a rebuild to change existing bundles. Build-context risks are tracked in [SECURITY_RULES.md](SECURITY_RULES.md#deployment-and-secrets).
 
@@ -74,8 +74,8 @@ Use [API_CONTRACTS.md](API_CONTRACTS.md), [UI_UX_RULES.md](UI_UX_RULES.md) and [
 
 | Existing reference | Verified current interpretation |
 | --- | --- |
-| `/Users/user/Desktop/AGENTS.md` | Petoria migration/port 3007 assumptions do not describe this frontend. The explicit user rules and backend-local instructions establish PetNest boundaries. Referenced sibling `petoria/docs/ai` was not found at the inspected path. |
-| [README links](../../README.md) | Links use `docs/REFRESH_TOKENS.md`, `docs/APPEARANCE_AND_LANGUAGES.md` and `docs/LIVE_CHAT.md`; actual existing files are in `libs/docs/`. Use the valid links below without rewriting README in this task. |
+| Ancestor agent instructions | Petoria migration/port 3007 assumptions do not describe this frontend. The explicit user rules and backend-local instructions establish PetNest boundaries. Referenced sibling `petoria/docs/ai` was not found during the earlier audit. |
+| [README](../../README.md) | Session, appearance/language and live-chat references resolve under `libs/docs/`. |
 | [LIVE_CHAT.md](../../libs/docs/LIVE_CHAT.md) | Says mobile chat is absent; StorefrontLayout and chat/layout tests include it on mobile and desktop. Admin remains separate. |
 | [APPEARANCE_AND_LANGUAGES.md](../../libs/docs/APPEARANCE_AND_LANGUAGES.md) | Older green-brand/system-default descriptions differ from current warm orange tokens and explicit `defaultMode="light"` in App/Document. Saved preference still applies. |
 | [INTEGRATION_AUDIT.md](../../libs/docs/INTEGRATION_AUDIT.md) | Historical audit predates Liquid Glass/falling leaves and current ESLint exclusions; its tests/schema validation claims were not rerun here. Social buttons currently have no auth handler and display a coming-soon notice, rather than the old notice-click handler. |

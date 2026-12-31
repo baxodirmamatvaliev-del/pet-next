@@ -4,8 +4,8 @@ Sana: 2026-10-18. Holat: kod auditi tugadi; provayderlar hali ulanmagan.
 
 ## Tekshirilgan loyihalar
 
-- Frontend: `/Users/user/Desktop/pet-next` (Next.js Pages Router, Apollo).
-- Backend: `/Users/user/Desktop/pet-nest/apps/pat-nest-api` (NestJS, GraphQL, Mongoose).
+- Frontend: this repository (Next.js Pages Router, Apollo).
+- Backend: `../pet-nest/apps/pat-nest-api` (NestJS, GraphQL, Mongoose).
 - Audit davomida backend, baza va xizmat sozlamalari o‘zgartirilmadi, maxfiy kalitlar o‘qilmadi.
 - Yuqori darajadagi AGENTS.md tilga olgan `petoria/docs/ai` katalogi va backenddagi `docs/ai` mavjud emas. Ushbu loyiha bo‘yicha natija shu hujjatda saqlanadi.
 

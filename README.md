@@ -31,4 +31,4 @@ Run `yarn start` after building to serve the standalone output, including public
 - Socket.IO delivers member notifications.
 - Native WebSocket handles the public live chat; it shares the backend port with notifications.
 
-See [session documentation](docs/REFRESH_TOKENS.md), [appearance and languages](docs/APPEARANCE_AND_LANGUAGES.md) and [live chat](docs/LIVE_CHAT.md).
+See [session documentation](libs/docs/REFRESH_TOKENS.md), [appearance and languages](libs/docs/APPEARANCE_AND_LANGUAGES.md) and [live chat](libs/docs/LIVE_CHAT.md).

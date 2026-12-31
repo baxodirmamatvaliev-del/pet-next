@@ -10,7 +10,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 # AGENTS.md — PetNest Frontend
 
-Scope: `/Users/user/Desktop/pet-next` and its descendants. Explicit task restrictions take precedence. Do not inherit unrelated Petoria migration assumptions or backend port 3007. Keep frontend and backend responsibilities separate.
+Scope: this repository and its descendants. Explicit task restrictions take precedence. Do not inherit unrelated Petoria migration assumptions or backend port 3007. Keep frontend and backend responsibilities separate.
 
 ## 1. General Rules
 
@@ -65,7 +65,7 @@ Preserve the existing Webpack-based Next.js scripts. These commands are a refere
 
 ## 5. GraphQL and Backend Integration
 
-Backend: `/Users/user/Desktop/pet-nest`. Local API default: `http://localhost:3002`; GraphQL: `http://localhost:3002/graphql`. Frontend development defaults to port 3000. Verify actual runtime configuration when necessary.
+Backend: sibling repository `../pet-nest`. Local API default: `http://localhost:3002`; GraphQL: `http://localhost:3002/graphql`. Frontend development defaults to port 3000. Verify actual runtime configuration when necessary.
 
 - Preserve `ApolloProvider`, `InMemoryCache`, authentication links and upload integration.
 - Preserve queries, mutations, inputs, enums, string IDs, nullable fields, `list` and `metaCounter` arrays.

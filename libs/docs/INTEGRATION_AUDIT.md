@@ -2,7 +2,7 @@
 
 Sana: 2026-11-04, Asia/Seoul.
 
-Frontend: `/Users/user/Desktop/pet-next`. Kontraktlarni solishtirish uchun backendning `/Users/user/Desktop/pet-nest/apps/pat-nest-api/src` va batchning `apps/pet-batch/src` manbalari ham o‘qildi. Quyida `backend/` shu API `src` katalogini bildiradi.
+Frontend: this repository. Kontraktlarni solishtirish uchun sibling backendning `../../../pet-nest/apps/pat-nest-api/src` va batchning `apps/pet-batch/src` manbalari ham o‘qildi. Quyida `backend/` shu API `src` katalogini bildiradi.
 
 Bu kod va lokal tekshiruvlar auditi. Production serverga kirilmadi, haqiqiy akkaunt, to‘lov, upload yoki baza bilan tajriba qilinmadi. Maxfiy environment qiymatlari o‘qilmadi; frontenddagi uchta ochiq API manzili tekshirildi. Ishlaydigan kod borligi servisning jonli ishlashini tasdiqlamaydi. Ilova kodi va backend o‘zgartirilmadi; ushbu hisobot qo‘shildi.
 

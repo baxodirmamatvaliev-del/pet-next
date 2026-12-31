@@ -4,7 +4,7 @@ Holat: foydalanuvchi hozircha faqat UI ko‘rinishini tanladi. KakaoTalk va emai
 
 ## Tayyorlangan fayllar
 
-Backend `/Users/user/Desktop/pet-nest/.env.example` va `.env` ichiga mavjud sozlamalarni almashtirmasdan quyidagi maydonlar qo‘shildi:
+Sibling backend `../../../pet-nest/.env.example` va `.env` ichiga mavjud sozlamalarni almashtirmasdan quyidagi maydonlar qo‘shildi:
 
 | Kalit | Holat |
 | --- | --- |
