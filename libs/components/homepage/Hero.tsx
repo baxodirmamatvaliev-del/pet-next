@@ -3,10 +3,10 @@ import Link from 'next/link';
 import { useTranslation } from '../../i18n';
 
 const Hero = () => {
-	const { t } = useTranslation();
+	const { locale, t } = useTranslation();
 
 	return (
-		<Stack component="section" className="home-hero" aria-labelledby="home-hero-title">
+		<Stack component="section" className={`home-hero home-hero--${locale}`} aria-labelledby="home-hero-title">
 			<Stack className="home-hero__content container">
 				<Typography component="h1" id="home-hero-title">
 					{t('ui.everything')}
