@@ -44,6 +44,11 @@
 		&.active {
 			color: $secondary;
 		}
+
+		&--details {
+			position: static;
+			flex: 0 0 40px;
+		}
 	}
 
 	.product-card__image {
@@ -101,6 +106,17 @@
 			&:hover {
 				color: var(--pet-primary);
 			}
+		}
+
+		.product-card__summary--with-favorite {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 8px;
+		}
+
+		.product-card__summary-content {
+			min-width: 0;
 		}
 
 		strong {

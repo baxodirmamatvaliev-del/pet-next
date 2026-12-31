@@ -64,8 +64,8 @@ const BestSellers = (props: BestSellersProps) => {
 	) : getProductsError ? (
 		<ListingError className="product-message product-message--error" message={t('ui.productsCouldNotBeLoaded')} onRetry={() => getProductsRefetch()} />
 	) : products.length ? (
-		<CardCarousel label={t('nav.best')} kind="products">
-			{products.map((product) => <ProductCard product={product} likeTargetProduct={likeProductHandler} key={product._id} />)}
+		<CardCarousel label={t('nav.best')} kind="products" showControls={false}>
+			{products.map((product) => <ProductCard product={product} favoritePlacement="details" likeTargetProduct={likeProductHandler} key={product._id} />)}
 		</CardCarousel>
 	) : (
 		<Typography className="product-message">{t('ui.noProductsAvailableYet')}</Typography>

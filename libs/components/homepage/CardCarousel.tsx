@@ -9,9 +9,10 @@ interface CardCarouselProps {
 	children: ReactNode;
 	label: string;
 	kind: 'products' | 'pets';
+	showControls?: boolean;
 }
 
-export default function CardCarousel({ children, label, kind }: CardCarouselProps) {
+export default function CardCarousel({ children, label, kind, showControls = true }: CardCarouselProps) {
 	const { t } = useTranslation();
 	const trackRef = useRef<HTMLDivElement>(null);
 	const [edges, setEdges] = useState({ start: true, end: true });
@@ -19,7 +20,7 @@ export default function CardCarousel({ children, label, kind }: CardCarouselProp
 
 	useEffect(() => {
 		const track = trackRef.current;
-		if (!track) return;
+		if (!track || !showControls) return;
 		const update = () => setEdges({
 			start: track.scrollLeft <= 1,
 			end: track.scrollLeft + track.clientWidth >= track.scrollWidth - 1,
@@ -29,7 +30,7 @@ export default function CardCarousel({ children, label, kind }: CardCarouselProp
 		observer.observe(track);
 		track.addEventListener('scroll', update, { passive: true });
 		return () => { observer.disconnect(); track.removeEventListener('scroll', update); };
-	}, [count]);
+	}, [count, showControls]);
 
 	const move = (direction: number) => {
 		const track = trackRef.current;
@@ -45,8 +46,12 @@ export default function CardCarousel({ children, label, kind }: CardCarouselProp
 			<Box ref={trackRef} role="region" aria-label={label} tabIndex={0} sx={{
 				display: 'flex', gap: { xs: '12px', md: '18px' }, overflowX: 'auto',
 				scrollSnapType: 'x mandatory', scrollPaddingInline: '2px',
-				overscrollBehaviorX: 'contain', scrollbarWidth: 'thin',
-				scrollbarColor: 'var(--pet-border) transparent', pb: 1.5, pt: 0.5,
+				overscrollBehaviorX: 'contain',
+				scrollbarWidth: kind === 'products' ? 'none' : 'thin',
+				scrollbarColor: kind === 'products' ? 'transparent transparent' : 'var(--pet-border) transparent',
+				'&::-webkit-scrollbar': kind === 'products' ? { display: 'none' } : undefined,
+				msOverflowStyle: kind === 'products' ? 'none' : 'auto',
+				pb: kind === 'products' ? 0 : 1.5, pt: 0.5,
 				'&:focus-visible': { outline: '2px solid var(--pet-primary)', outlineOffset: 2 },
 			}}>
 				{Children.map(children, child => (
@@ -57,10 +62,12 @@ export default function CardCarousel({ children, label, kind }: CardCarouselProp
 					}}>{child}</Box>
 				))}
 			</Box>
-			<Stack direction="row" justifyContent="flex-end" spacing={1} sx={{ mt: 1 }}>
-				<IconButton aria-label={t('mui.previousPage')} disabled={edges.start} onClick={() => move(-1)} sx={{ border: '1px solid var(--pet-border)' }}><ArrowBackRoundedIcon /></IconButton>
-				<IconButton aria-label={t('mui.nextPage')} disabled={edges.end} onClick={() => move(1)} sx={{ border: '1px solid var(--pet-border)' }}><ArrowForwardRoundedIcon /></IconButton>
-			</Stack>
+			{showControls && (
+				<Stack direction="row" justifyContent="flex-end" spacing={1} sx={{ mt: 1 }}>
+					<IconButton aria-label={t('mui.previousPage')} disabled={edges.start} onClick={() => move(-1)} sx={{ border: '1px solid var(--pet-border)' }}><ArrowBackRoundedIcon /></IconButton>
+					<IconButton aria-label={t('mui.nextPage')} disabled={edges.end} onClick={() => move(1)} sx={{ border: '1px solid var(--pet-border)' }}><ArrowForwardRoundedIcon /></IconButton>
+				</Stack>
+			)}
 		</Box>
 	);
 }

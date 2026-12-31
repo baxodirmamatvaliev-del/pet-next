@@ -175,6 +175,11 @@
 	}
 
 	.best-sellers {
+		.product-card .product-card__content strong {
+			color: var(--pet-product-price);
+			font-weight: var(--pet-weight-semibold);
+		}
+
 		.product-grid {
 			display: grid;
 			grid-template-columns: repeat(5, 1fr);

@@ -16,12 +16,13 @@ import { useTranslation } from '../../i18n';
 interface ProductCardType {
 	product: Product;
 	showFavorite?: boolean;
+	favoritePlacement?: 'image' | 'details';
 	likeTargetProduct?: (user: CustomJwtPayload | null, productId: string) => Promise<void>;
 }
 
 const ProductCard = (props: ProductCardType) => {
 	const { t } = useTranslation();
-	const { product, showFavorite = true, likeTargetProduct } = props;
+	const { product, showFavorite = true, favoritePlacement = 'image', likeTargetProduct } = props;
 	const device = useDeviceDetect();
 	const user = useReactiveVar(userVar);
 
@@ -36,26 +37,42 @@ const ProductCard = (props: ProductCardType) => {
 	const isSoldOut = !product.productVariants.some((variant) => variant.stock > 0);
 	const detailHref = { pathname: '/product/detail', query: { id: product._id } };
 	const ratingLabel = `${product.productRating.toFixed(1)} (${product.productReviews})`;
+	const price = <Typography component="strong">₩{formatterStr(productPrice)}</Typography>;
+	const rating = (
+		<Typography className="product-card__rating" aria-label={`${t('mui.rating', { count: product.productRating })}, ${product.productReviews}`}>
+			<Box component="span" aria-hidden="true">★</Box> {ratingLabel}
+		</Typography>
+	);
+	const favoriteButton = showFavorite && likeTargetProduct ? (
+		<IconButton
+			className={`product-card__favorite${isFavorite ? ' active' : ''}${favoritePlacement === 'details' ? ' product-card__favorite--details' : ''}`}
+			onClick={() => void likeTargetProduct(user, product._id)}
+			aria-label={isFavorite ? t('ui.removeFromFavorites') : t('ui.addToFavorites')}
+		>
+			{isFavorite ? <FavoriteRoundedIcon /> : <FavoriteBorderRoundedIcon />}
+		</IconButton>
+	) : null;
 
 	const isMobile = device === 'mobile';
 
 	return (
 		<Stack component="article" className={`product-card ${isMobile ? 'product-card--mobile' : 'product-card--pc'}`}>
-			{showFavorite && likeTargetProduct && (
-				<IconButton className={`product-card__favorite ${isFavorite ? 'active' : ''}`} onClick={() => void likeTargetProduct(user, product._id)} aria-label={isFavorite ? t('ui.removeFromFavorites') : t('ui.addToFavorites')}>
-					{isFavorite ? <FavoriteRoundedIcon /> : <FavoriteBorderRoundedIcon />}
-				</IconButton>
-			)}
+			{favoritePlacement === 'image' && favoriteButton}
 			<Box component={Link} href={detailHref} className="product-card__image">
 				<Image src={imagePath} alt={product.productName} fill sizes={isMobile ? '50vw' : '(max-width: 1100px) 30vw, 240px'} unoptimized />
 				{isSoldOut && <Chip className="product-card__stock" label={t('ui.soldOut')} size="small" />}
 			</Box>
 			<Stack className="product-card__content">
 				<Typography component={Link} href={detailHref} className="product-card__title">{product.productName}</Typography>
-				<Typography component="strong">₩{formatterStr(productPrice)}</Typography>
-				<Typography className="product-card__rating" aria-label={`${t('mui.rating', { count: product.productRating })}, ${product.productReviews}`}>
-					<Box component="span" aria-hidden="true">★</Box> {ratingLabel}
-				</Typography>
+				{favoritePlacement === 'details' ? (
+					<Box className="product-card__summary--with-favorite">
+						<Box className="product-card__summary-content">
+							{price}
+							{rating}
+						</Box>
+						{favoriteButton}
+					</Box>
+				) : <>{price}{rating}</>}
 				<Button href={`/product/detail?id=${encodeURIComponent(product._id)}`} variant="contained" className="product-card__view">{t('ui.view')}</Button>
 			</Stack>
 		</Stack>
